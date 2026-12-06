@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 
-function ProjectListScreen() {
+const ProjectListScreen = () => {
   const navigate = useNavigate();
   const changePage = () => {
     navigate("/");
@@ -11,6 +11,6 @@ function ProjectListScreen() {
       <button onClick={changePage}>戻る</button>
     </div>
   );
-}
+};
 
 export default ProjectListScreen;

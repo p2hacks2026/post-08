@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 
-function Home() {
+const Home = () => {
   const navigate = useNavigate();
   const changePageTask = () => navigate("/taskList");
   const changePageProject = () => navigate("/projectList");
@@ -12,6 +12,6 @@ function Home() {
       <button onClick={changePageProject}>プロジェクト一覧</button>
     </>
   );
-}
+};
 
 export default Home;

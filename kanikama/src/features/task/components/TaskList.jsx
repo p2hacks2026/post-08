@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 
-function TaskListScreen() {
+const TaskListScreen = () => {
   const navigate = useNavigate();
   const changePage = () => {
     navigate("/");
@@ -11,6 +11,6 @@ function TaskListScreen() {
       <button onClick={changePage}>戻る</button>
     </div>
   );
-}
+};
 
 export default TaskListScreen;
