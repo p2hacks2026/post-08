@@ -1,0 +1,21 @@
+src/
+├── app/
+├── components/
+├── lib/
+├── styles/
+├── features/
+│ ├── home/
+│ │ ├── components/
+│ ├── task/
+│ │ ├── components/
+│ │ │ ├── TaskList.jsx #タスク一覧の機能
+│ │ │ └── TaskAdd.jsx #タスク追加機能
+│ │ ├── hooks/
+│ │ └── useTasks.js #タスク一覧の取得・状態管理
+│ └── project/
+│ │ ├── components/
+│ │ │ ├── ProjectList.jsx #プロジェクト一覧の機能
+│ │ │ └── ProjectAdd.jsx #プロジェクト追加機能
+│ │ ├── hooks/
+│ │ └── useProjects.js #プロジェクト一覧の取得・状態管理
+└── router.jsx
