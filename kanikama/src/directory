@@ -6,6 +6,7 @@ src/
 ├── features/
 │ ├── home/
 │ │ ├── components/
+│ │ │ └── Home.jsx #ホーム画面
 │ ├── task/
 │ │ ├── components/
 │ │ │ ├── TaskList.jsx #タスク一覧の機能
