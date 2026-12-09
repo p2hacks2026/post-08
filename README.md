@@ -1,45 +1,16 @@
-# P2HACKS2025 アピールシート
+# React + Vite
 
-## プロダクト名
-かにかまどん
+This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
-## コンセプト
-ここにはプロダクトのコンセプトを書きます。プロダクトの本質的な考え方、発想などを一文か二文で簡潔にまとめるとよいです。
+Currently, two official plugins are available:
 
-## 対象ユーザ
-ここにはプロダクトがターゲットにしているユーザーを書きます。
-対象としているユーザーの悩みは何でしょうか？どのようなことを楽しみに生きている人でしょうか？潜在的に抱えている問題は？いろいろと考えてみるとよいでしょう。
-属性を具体的に書いてもよいです。
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## 利用の流れ
-プロダクトを起動したり、ランディングした時やその後の流れを書きます。
-手順書のようなものではなくてもよいですが、読んだらプロダクトの使い方がわかるものがよいです。
-必要に応じて、プロダクトを知るまでの流れも書いてよいでしょう。
+## React Compiler
 
-## 推しポイント
-ここにはプロダクトの推しポイントを書きます。
-なぜそのプロダクトはほかのプロダクトより優れているのでしょうか？他のプロダクトにはない特徴は何でしょうか？ほかでもないそのプロダクトによってユーザーはどのような嬉しさを得ますか？
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## スクリーンショット(任意)
-ここにはスクリーンショットを貼ります。そのままでもよいですし、画像を編集しておしゃれにしてもよいです(全くの捏造というのはしないでください)。GitHubのエディタに画像をドロップ&ドロップすると張り付きます。
+## Expanding the Oxlint configuration
 
-## 開発体制
-
-### 役割分担
-ここには開発体制を書きます。誰が何をしましたか？役職名を付けるか、担当した領域（バックエンド、フロントエンド、デザイン、発表資料作成、など）を書いてください。一人が複数を兼任する場合もあるでしょう。
-
-### 開発における工夫した点
-開発における工夫した点を書いてください。チーム開発における工夫、技術的な工夫、スケジュール管理の工夫など、どのようなことでもよいです。
-
-## 開発技術
-
-### 利用したプログラミング言語
-- ここには利用したプログラミング言語を書きます。
-- ハイフン+スペースを最初に書くと箇条書きになります。
-
-### 利用したフレームワーク・ライブラリ
-- ここには利用したフレームワークやライブラリを書きます。
-
-### その他開発に使用したツール・サービス
-- ここにはその他開発に使用したツールやサービスを書きます。
-- 例: GitHub, Figma, Canva, ChatGPT など
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
