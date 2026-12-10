@@ -20,6 +20,9 @@ const ProjectDetail = () => {
           <h1>プロジェクト詳細</h1>
           <h2>{project.title}</h2>
           <p>{project.description}</p>
+          <p>メンバー：{project.members.join("、")}</p>{" "}
+          <p>開始日：{project.startDate}</p>
+          <p>終了日：{project.finishDate}</p>
         </>
       )}
       <button onClick={toProjectList}>戻る</button>
