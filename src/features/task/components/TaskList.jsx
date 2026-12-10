@@ -21,7 +21,7 @@ const TaskList = () => {
         </Grid>
       </div>
 
-      <button onClick={() => navigate("/")}>戻る</button>
+      <button onClick={() => navigate("/project/list")}>戻る</button>
     </div>
   );
 };

@@ -25,6 +25,8 @@ const ProjectDetail = () => {
           <p>終了日：{project.finishDate}</p>
         </>
       )}
+
+      <button onClick={() => navigate("/task/list")}>タスク一覧</button>
       <button onClick={toProjectList}>戻る</button>
     </div>
   );
