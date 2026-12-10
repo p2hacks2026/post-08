@@ -1,0 +1,30 @@
+import { useNavigate, useParams, useOutletContext } from "react-router-dom";
+
+const ProjectDetail = () => {
+  const { projectId } = useParams();
+  const { projects } = useOutletContext();
+
+  const navigate = useNavigate();
+  const toProjectList = () => {
+    navigate("/project/list");
+  };
+
+  const project = projects.find((project) => project.id === Number(projectId));
+
+  return (
+    <div>
+      {project === undefined ? (
+        <h1>プロジェクトが見つかりません</h1>
+      ) : (
+        <>
+          <h1>プロジェクト詳細</h1>
+          <h2>{project.title}</h2>
+          <p>{project.description}</p>
+        </>
+      )}
+      <button onClick={toProjectList}>戻る</button>
+    </div>
+  );
+};
+
+export default ProjectDetail;
