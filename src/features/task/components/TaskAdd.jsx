@@ -8,9 +8,10 @@ const ProjectAdd = () => {
   const [minutes, setMinutes] = useState("");
   const [point, setPoint] = useState("");
 
+  const navigate = useNavigate();
+
   /*
   const { addProject } = useOutletContext();
-  const navigate = useNavigate();
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -102,6 +103,7 @@ const ProjectAdd = () => {
           </div>
         </div>
         <button type="submit">追加</button>
+        <button onClick={() => navigate("/task/list")}>戻る</button>
       </form>
     </div>
   );

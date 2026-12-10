@@ -51,7 +51,6 @@ const ProjectAdd = () => {
       <h1>プロジェクト追加</h1>
 
       <form onSubmit={handleSubmit}>
-        {" "}
         <div>
           <label>プロジェクト名</label>
           <input
@@ -82,7 +81,6 @@ const ProjectAdd = () => {
             type="date"
             value={startDate}
             onChange={(e) => setStartDate(e.target.value)}
-            required
           />
         </div>
         <div>
@@ -91,10 +89,10 @@ const ProjectAdd = () => {
             type="date"
             value={finishDate}
             onChange={(e) => setFinishDate(e.target.value)}
-            required
           />
         </div>
         <button type="submit">追加</button>
+        <button onClick={() => navigate("/project/list")}>戻る</button>
       </form>
     </div>
   );
