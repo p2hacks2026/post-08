@@ -1,0 +1,44 @@
+.ranking-page {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 32px 20px;
+}
+
+.ranking-title {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.ranking-list-container {
+  width: 100%;
+}
+
+.my-ranking {
+  margin-top: 40px;
+  padding: 24px;
+  text-align: center;
+  background-color: #e6f4ea;
+  border: 2px solid #81c995;
+  border-radius: 16px;
+}
+
+.my-ranking-label {
+  font-weight: bold;
+  color: #4b9464;
+}
+
+.my-ranking h2 {
+  font-size: 36px;
+  margin: 12px 0;
+}
+
+.my-ranking h3 {
+  font-size: 24px;
+  margin: 8px 0;
+}
+
+.my-ranking-score {
+  font-size: 28px;
+  font-weight: bold;
+  margin: 12px 0 0;
+}

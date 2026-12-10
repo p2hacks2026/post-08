@@ -1,0 +1,52 @@
+.ranking-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background-color: #f5f5f5;
+}
+
+.ranking-item:hover {
+  background-color: #eeeeee;
+}
+
+.ranking-rank {
+  width: 32px;
+  margin: 0;
+  font-weight: bold;
+  text-align: center;
+}
+
+.ranking-name {
+  flex: 1;
+  margin: 0;
+  font-weight: 600;
+}
+
+.ranking-score {
+  margin: 0;
+  font-weight: bold;
+  color: #555555;
+}
+
+.ranking-first {
+  background-color: #fff4cc;
+  color: #a87900;
+}
+
+.ranking-second {
+  background-color: #f0f1f3;
+  color: #69717d;
+}
+
+.ranking-third {
+  background-color: #f8e8dc;
+  color: #a86639;
+}
+
+.ranking-me {
+  background-color: #e6f4ea;
+  border: 2px solid #81c995;
+}
