@@ -11,6 +11,8 @@ import ProjectAdd from "./features/project/components/ProjectAdd";
 import ProjectPage from "./features/project/pages/ProjectPage.jsx";
 import ProjectDetail from "./features/project/components/ProjectDetail.jsx";
 import RankingPage from "./features/ranking/pages/RankingPage.jsx";
+import PastRankingPage from "./features/ranking/pages/PastRankingPage.jsx";
+import PastRankingDetailPage from "./features/ranking/pages/PastRankingDetailPage.jsx";
 
 export const Router = () => {
   return (
@@ -31,6 +33,11 @@ export const Router = () => {
         </Route>
 
         <Route path="/ranking" element={<RankingPage />} />
+        <Route path="/ranking/history" element={<PastRankingPage />} />
+        <Route
+          path="/ranking/history/:projectId"
+          element={<PastRankingDetailPage />}
+        />
       </Route>
     </Routes>
   );

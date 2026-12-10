@@ -25,6 +25,10 @@ const RankingPage = () => {
         <p className="my-ranking-score">{myData.score} pt</p>
       </div>
 
+      <button onClick={() => navigate("/ranking/history")}>
+        過去のランキングを見る
+      </button>
+
       <button onClick={() => navigate("/task/list")}>戻る</button>
     </div>
   );
