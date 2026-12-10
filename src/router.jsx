@@ -1,4 +1,6 @@
 import { Route, Routes } from "react-router-dom";
+import Layout from "./components/Layout";
+
 import Home from "./features/home/components/Home.jsx";
 import TaskPage from "./features/task/pages/TaskPage";
 import TaskList from "./features/task/components/TaskList";
@@ -13,18 +15,23 @@ import RankingPage from "./features/ranking/pages/RankingPage.jsx";
 export const Router = () => {
   return (
     <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/task" element={<TaskPage />}>
-        <Route path="list" element={<TaskList />} />
-        <Route path="add" element={<TaskAdd />} />
-        <Route path=":taskId" element={<TaskDetail />} />
+      <Route element={<Layout />}>
+        <Route path="/" element={<Home />} />
+
+        <Route path="/task" element={<TaskPage />}>
+          <Route path="list" element={<TaskList />} />
+          <Route path="add" element={<TaskAdd />} />
+          <Route path=":taskId" element={<TaskDetail />} />
+        </Route>
+
+        <Route path="/project" element={<ProjectPage />}>
+          <Route path="list" element={<ProjectList />} />
+          <Route path="add" element={<ProjectAdd />} />
+          <Route path=":projectId" element={<ProjectDetail />} />
+        </Route>
+
+        <Route path="/ranking" element={<RankingPage />} />
       </Route>
-      <Route path="/project" element={<ProjectPage />}>
-        <Route path="list" element={<ProjectList />} />
-        <Route path="add" element={<ProjectAdd />} />
-        <Route path=":projectId" element={<ProjectDetail />} />
-      </Route>
-      <Route path="/RankingPage" element={<RankingPage />} />
     </Routes>
   );
 };
