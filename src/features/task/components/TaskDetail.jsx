@@ -2,14 +2,20 @@ import { useParams, useOutletContext, useNavigate } from "react-router-dom";
 
 const TaskDetail = () => {
   const { taskId } = useParams();
-  const { tasks } = useOutletContext();
+
+  const { tasks, myTasks, completedTasks, acceptTask, completeTask } =
+    useOutletContext();
 
   const navigate = useNavigate();
 
-  // IDから該当するタスクを検索
-  const task = tasks.find((task) => task.id === Number(taskId));
+  const id = Number(taskId);
 
-  // タスクが存在しない場合
+  // すべてのタスクから検索
+  const task =
+    tasks.find((task) => task.id === id) ||
+    myTasks.find((task) => task.id === id) ||
+    completedTasks.find((task) => task.id === id);
+
   if (!task) {
     return (
       <div>
@@ -18,6 +24,20 @@ const TaskDetail = () => {
       </div>
     );
   }
+
+  const isMyTask = myTasks.some((task) => task.id === id);
+
+  const isCompleted = completedTasks.some((task) => task.id === id);
+
+  const handleAccept = () => {
+    acceptTask(task.id);
+    navigate("/task/list");
+  };
+
+  const handleComplete = () => {
+    completeTask(task.id);
+    navigate("/task/list");
+  };
 
   return (
     <div>
@@ -40,7 +60,15 @@ const TaskDetail = () => {
         <p>{task.point}ポイント</p>
       </div>
 
-      <button onClick={() => navigate("/task/list")}>引き受ける</button>
+      {/* 状態によってボタンを変更 */}
+      {isCompleted ? (
+        <p>完了済み</p>
+      ) : isMyTask ? (
+        <button onClick={handleComplete}>完了</button>
+      ) : (
+        <button onClick={handleAccept}>引き受ける</button>
+      )}
+
       <button onClick={() => navigate("/task/list")}>戻る</button>
     </div>
   );

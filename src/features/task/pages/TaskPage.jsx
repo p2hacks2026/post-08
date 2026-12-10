@@ -29,12 +29,52 @@ const TaskPage = () => {
     },
   ]);
 
+  // 自分が引き受けたタスク
+  const [myTasks, setMyTasks] = useState([]);
+
   // タスクを追加する関数
   const addTask = (newTask) => {
     setTasks((prevTasks) => [...prevTasks, newTask]);
   };
 
-  return <Outlet context={{ tasks, addTask }} />;
+  // タスクを引き受ける関数
+  const acceptTask = (taskId) => {
+    const task = tasks.find((task) => task.id === taskId);
+
+    if (!task) return;
+
+    setMyTasks((prevTasks) => [task, ...prevTasks]);
+
+    // 募集中のタスクから削除
+    setTasks((prevTasks) => prevTasks.filter((task) => task.id !== taskId));
+  };
+
+  // 完了したタスク
+  const [completedTasks, setCompletedTasks] = useState([]);
+
+  // タスクを完了する関数
+  const completeTask = (taskId) => {
+    const task = myTasks.find((task) => task.id === taskId);
+
+    if (!task) return;
+
+    setCompletedTasks((prevTasks) => [task, ...prevTasks]);
+
+    setMyTasks((prevTasks) => prevTasks.filter((task) => task.id !== taskId));
+  };
+
+  return (
+    <Outlet
+      context={{
+        tasks,
+        addTask,
+        myTasks,
+        acceptTask,
+        completedTasks,
+        completeTask,
+      }}
+    />
+  );
 };
 
 export default TaskPage;
