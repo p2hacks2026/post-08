@@ -6,6 +6,7 @@ import ProjectList from "./features/project/components/ProjectList.jsx";
 import ProjectAdd from "./features/project/components/ProjectAdd";
 import ProjectPage from "./features/project/components/ProjectPage.jsx";
 import ProjectDetail from "./features/project/components/ProjectDetail.jsx";
+import RankingPage from "./features/ranking/pages/RankingPage.jsx";
 
 export const Router = () => {
   return (
@@ -18,6 +19,7 @@ export const Router = () => {
         <Route path="add" element={<ProjectAdd />} />
         <Route path=":projectId" element={<ProjectDetail />} />
       </Route>
+      <Route path="/RankingPage" element={<RankingPage />} />
     </Routes>
   );
 };
