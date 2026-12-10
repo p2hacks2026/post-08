@@ -9,51 +9,37 @@ const ProjectAdd = () => {
   const [point, setPoint] = useState("");
 
   const navigate = useNavigate();
-
-  /*
-  const { addProject } = useOutletContext();
+  const { addTask } = useOutletContext();
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    // タイトルの最初の空白を無視する
     const trimmedTitle = title.trim();
+
     if (trimmedTitle === "") {
-      alert("プロジェクト名を入力してください");
+      alert("タスク名を入力してください");
       return;
     }
 
-    // メンバーをカンマで区切って配列にする
-    const members = member
-      .split("、")
-      .map((name) => name.trim())
-      .filter((name) => name !== "");
-
-    if (finishDate < startDate) {
-      alert("終了日は開始日以降に設定してください");
-      return;
-    }
-
-    // 新しいプロジェクトを追加する
-    const newProject = {
+    // 新しいタスクを作成
+    const newTask = {
       id: Date.now(),
       title: trimmedTitle,
-      description: description,
-      members: members,
-      startDate: startDate,
-      finishDate: finishDate,
+      description,
+      hours: Number(hours) || 0,
+      minutes: Number(minutes) || 0,
+      point: Number(point) || 0,
     };
 
-    addProject(newProject);
-    navigate("/project/list");
+    addTask(newTask);
+    navigate("/task/list");
   };
-  */
 
   return (
     <div>
       <h1>タスク追加</h1>
 
-      <form>
+      <form onSubmit={handleSubmit}>
         <div>
           <label>タスク名</label>
           <input
@@ -63,6 +49,7 @@ const ProjectAdd = () => {
             required
           />
         </div>
+
         <div>
           <label>説明</label>
           <textarea
@@ -70,6 +57,7 @@ const ProjectAdd = () => {
             onChange={(e) => setDescription(e.target.value)}
           />
         </div>
+
         <div>
           <label>想定作業時間</label>
           <div>
@@ -80,6 +68,7 @@ const ProjectAdd = () => {
               onChange={(e) => setHours(e.target.value)}
             />
             <span>時間</span>
+
             <input
               type="number"
               min="0"
@@ -90,6 +79,7 @@ const ProjectAdd = () => {
             <span>分</span>
           </div>
         </div>
+
         <div>
           <label>ポイント数</label>
           <div>
@@ -102,8 +92,11 @@ const ProjectAdd = () => {
             <span>ポイント</span>
           </div>
         </div>
+
         <button type="submit">追加</button>
-        <button onClick={() => navigate("/task/list")}>戻る</button>
+        <button type="button" onClick={() => navigate("/task/list")}>
+          戻る
+        </button>
       </form>
     </div>
   );

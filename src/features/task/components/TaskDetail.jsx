@@ -40,6 +40,7 @@ const TaskDetail = () => {
         <p>{task.point}ポイント</p>
       </div>
 
+      <button onClick={() => navigate("/task/list")}>引き受ける</button>
       <button onClick={() => navigate("/task/list")}>戻る</button>
     </div>
   );
