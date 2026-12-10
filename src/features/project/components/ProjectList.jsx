@@ -1,13 +1,46 @@
-import { useNavigate } from "react-router-dom";
+import { useOutletContext, useNavigate } from "react-router-dom";
+import Grid from "@mui/material/Grid";
+import ProjectCard from "./ProjectCard";
+import "./ProjectList.css";
 
 const ProjectList = () => {
   const navigate = useNavigate();
+
   const changePage = () => {
     navigate("/");
   };
+
+  // プロジェクト情報
+  const { projects } = useOutletContext();
+
   return (
     <div>
       <h1>プロジェクト一覧</h1>
+
+      <div className="project-grid">
+        <Grid container rowSpacing={1} columnSpacing={2}>
+          {projects.map((project) => (
+            <Grid size={6} key={project.id}>
+              <ProjectCard
+                id={project.id}
+                title={project.title}
+                description={project.description}
+              />
+            </Grid>
+          ))}
+
+          <Grid size={6}>
+            <div
+              className="project-add"
+              onClick={() => navigate("/project/add")}
+            >
+              <span>＋</span>
+              <p>新しいプロジェクト</p>
+            </div>
+          </Grid>
+        </Grid>
+      </div>
+
       <button onClick={changePage}>戻る</button>
     </div>
   );
