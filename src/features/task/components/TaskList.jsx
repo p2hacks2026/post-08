@@ -1,13 +1,11 @@
-import { useNavigate } from "react-router-dom";
+import { useOutletContext, useNavigate } from "react-router-dom";
 import Grid from "@mui/material/Grid";
+import TaskCard from "./TaskCard";
 import "./TaskList.css";
 
 const TaskList = () => {
+  const { tasks } = useOutletContext();
   const navigate = useNavigate();
-
-  const changePage = () => {
-    navigate("/");
-  };
 
   return (
     <div>
@@ -15,30 +13,15 @@ const TaskList = () => {
 
       <div className="task-grid">
         <Grid container rowSpacing={1} columnSpacing={2}>
-          <Grid size={6}>
-            <div className="task-card">
-              <h3>Task A</h3>
-              <p>プロジェクトの説明</p>
-            </div>
-          </Grid>
-
-          <Grid size={6}>
-            <div className="task-card">
-              <h3>Task B</h3>
-              <p>プロジェクトの説明</p>
-            </div>
-          </Grid>
-
-          <Grid size={6}>
-            <div className="task-card">
-              <h3>Task C</h3>
-              <p>プロジェクトの説明</p>
-            </div>
-          </Grid>
+          {tasks.map((task) => (
+            <Grid size={6} key={task.id}>
+              <TaskCard task={task} />
+            </Grid>
+          ))}
         </Grid>
       </div>
 
-      <button onClick={changePage}>戻る</button>
+      <button onClick={() => navigate("/")}>戻る</button>
     </div>
   );
 };
