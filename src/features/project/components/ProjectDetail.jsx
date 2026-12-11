@@ -83,9 +83,6 @@ const ProjectDetail = () => {
       >
         ＋ タスクを追加
       </button>
-
-      <button onClick={() => navigate("/task/list")}>タスク一覧</button>
-
       <button onClick={() => navigate("/project/list")}>戻る</button>
     </div>
   );
