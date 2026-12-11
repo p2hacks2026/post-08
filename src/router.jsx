@@ -1,3 +1,4 @@
+import { AppDataProvider } from "./contexts/AppDataContext";
 import { Route, Routes } from "react-router-dom";
 import Layout from "./components/Layout";
 
@@ -16,29 +17,31 @@ import PastRankingDetailPage from "./features/ranking/pages/PastRankingDetailPag
 
 export const Router = () => {
   return (
-    <Routes>
-      <Route element={<Layout />}>
-        <Route path="/" element={<Home />} />
+    <AppDataProvider>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path="/" element={<Home />} />
 
-        <Route path="/task" element={<TaskPage />}>
-          <Route path="list" element={<TaskList />} />
-          <Route path="add" element={<TaskAdd />} />
-          <Route path=":taskId" element={<TaskDetail />} />
+          <Route path="/task" element={<TaskPage />}>
+            <Route path="list" element={<TaskList />} />
+            <Route path="add" element={<TaskAdd />} />
+            <Route path=":taskId" element={<TaskDetail />} />
+          </Route>
+
+          <Route path="/project" element={<ProjectPage />}>
+            <Route path="list" element={<ProjectList />} />
+            <Route path="add" element={<ProjectAdd />} />
+            <Route path=":projectId" element={<ProjectDetail />} />
+          </Route>
+
+          <Route path="/ranking" element={<RankingPage />} />
+          <Route path="/ranking/history" element={<PastRankingPage />} />
+          <Route
+            path="/ranking/history/:projectId"
+            element={<PastRankingDetailPage />}
+          />
         </Route>
-
-        <Route path="/project" element={<ProjectPage />}>
-          <Route path="list" element={<ProjectList />} />
-          <Route path="add" element={<ProjectAdd />} />
-          <Route path=":projectId" element={<ProjectDetail />} />
-        </Route>
-
-        <Route path="/ranking" element={<RankingPage />} />
-        <Route path="/ranking/history" element={<PastRankingPage />} />
-        <Route
-          path="/ranking/history/:projectId"
-          element={<PastRankingDetailPage />}
-        />
-      </Route>
-    </Routes>
+      </Routes>
+    </AppDataProvider>
   );
 };

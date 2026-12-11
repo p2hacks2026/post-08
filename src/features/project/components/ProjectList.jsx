@@ -1,4 +1,5 @@
-import { useOutletContext, useNavigate } from "react-router-dom";
+import { useAppData } from "../../../contexts/AppDataContext";
+import { useNavigate } from "react-router-dom";
 import Grid from "@mui/material/Grid";
 import ProjectCard from "./ProjectCard";
 import "./ProjectList.css";
@@ -11,7 +12,7 @@ const ProjectList = () => {
   };
 
   // プロジェクト情報
-  const { projects } = useOutletContext();
+  const { projects } = useAppData();
 
   return (
     <div>
@@ -20,9 +21,9 @@ const ProjectList = () => {
       <div className="project-grid">
         <Grid container rowSpacing={1} columnSpacing={2}>
           {projects.map((project) => (
-            <Grid size={6} key={project.id}>
+            <Grid size={6} key={project.projectId}>
               <ProjectCard
-                id={project.id}
+                id={project.projectId}
                 title={project.title}
                 description={project.description}
               />

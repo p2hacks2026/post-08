@@ -1,15 +1,18 @@
-import { useNavigate, useParams, useOutletContext } from "react-router-dom";
+import { useAppData } from "../../../contexts/AppDataContext";
+import { useNavigate, useParams } from "react-router-dom";
 
 const ProjectDetail = () => {
   const { projectId } = useParams();
-  const { projects } = useOutletContext();
+  const { projects } = useAppData();
 
   const navigate = useNavigate();
   const toProjectList = () => {
     navigate("/project/list");
   };
 
-  const project = projects.find((project) => project.id === Number(projectId));
+  const project = projects.find(
+    (project) => project.projectId === Number(projectId),
+  );
 
   return (
     <div>

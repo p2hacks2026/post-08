@@ -1,5 +1,6 @@
+import { useAppData } from "../../../contexts/AppDataContext";
 import { useState } from "react";
-import { useOutletContext, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 const ProjectAdd = () => {
   const [title, setTitle] = useState("");
@@ -8,7 +9,7 @@ const ProjectAdd = () => {
   const [startDate, setStartDate] = useState("");
   const [finishDate, setFinishDate] = useState("");
 
-  const { addProject } = useOutletContext();
+  const { addProject } = useAppData();
   const navigate = useNavigate();
 
   const handleSubmit = (e) => {
@@ -34,7 +35,6 @@ const ProjectAdd = () => {
 
     // 新しいプロジェクトを追加する
     const newProject = {
-      id: Date.now(),
       title: trimmedTitle,
       description: description,
       members: members,

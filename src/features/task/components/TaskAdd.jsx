@@ -1,15 +1,17 @@
 import { useState } from "react";
-import { useOutletContext, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import { useAppData } from "../../../contexts/AppDataContext";
 
-const ProjectAdd = () => {
+const TaskAdd = () => {
+  const [projectId, setProjectId] = useState("");
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [hours, setHours] = useState("");
   const [minutes, setMinutes] = useState("");
-  const [point, setPoint] = useState("");
+  const [points, setPoints] = useState("");
 
+  const { projects, addTask } = useAppData();
   const navigate = useNavigate();
-  const { addTask } = useOutletContext();
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -21,14 +23,20 @@ const ProjectAdd = () => {
       return;
     }
 
-    // 新しいタスクを作成
+    if (projectId === "") {
+      alert("プロジェクトを選択してください");
+      return;
+    }
+
     const newTask = {
-      id: Date.now(),
+      projectId: Number(projectId),
+      createdBy: "user-001",
       title: trimmedTitle,
       description,
       hours: Number(hours) || 0,
       minutes: Number(minutes) || 0,
-      point: Number(point) || 0,
+      points: Number(points) || 0,
+      dueDate: null,
     };
 
     addTask(newTask);
@@ -40,6 +48,22 @@ const ProjectAdd = () => {
       <h1>タスク追加</h1>
 
       <form onSubmit={handleSubmit}>
+        <div>
+          <label>プロジェクト</label>
+          <select
+            value={projectId}
+            onChange={(e) => setProjectId(e.target.value)}
+            required
+          >
+            <option value="">選択してください</option>
+            {projects.map((project) => (
+              <option key={project.projectId} value={project.projectId}>
+                {project.title}
+              </option>
+            ))}
+          </select>
+        </div>
+
         <div>
           <label>タスク名</label>
           <input
@@ -86,8 +110,8 @@ const ProjectAdd = () => {
             <input
               type="number"
               min="0"
-              value={point}
-              onChange={(e) => setPoint(e.target.value)}
+              value={points}
+              onChange={(e) => setPoints(e.target.value)}
             />
             <span>ポイント</span>
           </div>
@@ -102,4 +126,4 @@ const ProjectAdd = () => {
   );
 };
 
-export default ProjectAdd;
+export default TaskAdd;

@@ -5,7 +5,7 @@ const TaskCard = ({ task }) => {
   const navigate = useNavigate();
 
   const changePage = () => {
-    navigate(`/task/${task.id}`);
+    navigate(`/task/${task.taskId}`);
   };
 
   return (
@@ -17,7 +17,7 @@ const TaskCard = ({ task }) => {
         <span>
           想定時間：{task.hours}時間{task.minutes}分
         </span>
-        <span>{task.point}ポイント</span>
+        <span>{task.points}ポイント</span>
       </div>
     </div>
   );

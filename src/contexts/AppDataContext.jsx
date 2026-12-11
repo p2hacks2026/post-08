@@ -1,0 +1,81 @@
+import { createContext, useContext, useState } from "react";
+
+// Contextを作成
+const AppDataContext = createContext(null);
+
+// アプリ全体で共有するデータ
+export const AppDataProvider = ({ children }) => {
+  // プロジェクト一覧
+  const [projects, setProjects] = useState([]);
+
+  // タスク一覧
+  const [tasks, setTasks] = useState([]);
+
+  // プロジェクトを追加
+  const addProject = (project) => {
+    setProjects((prev) => [
+      ...prev,
+      {
+        ...project,
+        projectId: Date.now(),
+      },
+    ]);
+  };
+
+  // タスクを追加
+  const addTask = (task) => {
+    setTasks((prev) => [
+      ...prev,
+      {
+        ...task,
+        taskId: Date.now(),
+        assigneeId: null,
+        status: "not_started",
+        completedAt: null,
+      },
+    ]);
+  };
+
+  // タスクを引き受ける
+  const acceptTask = (taskId, memberId) => {
+    setTasks((prev) =>
+      prev.map((task) =>
+        task.taskId === taskId ? { ...task, assigneeId: memberId } : task,
+      ),
+    );
+  };
+
+  // タスクの状態を変更する
+  const updateTaskStatus = (taskId, status) => {
+    setTasks((prev) =>
+      prev.map((task) =>
+        task.taskId === taskId
+          ? {
+              ...task,
+              status,
+              completedAt: status === "done" ? new Date().toISOString() : null,
+            }
+          : task,
+      ),
+    );
+  };
+
+  // 共有するデータと関数
+  const value = {
+    projects,
+    tasks,
+    addProject,
+    addTask,
+    acceptTask,
+    updateTaskStatus,
+  };
+
+  return (
+    <AppDataContext.Provider value={value}>{children}</AppDataContext.Provider>
+  );
+};
+
+// Contextを利用するためのカスタムHook
+export const useAppData = () => {
+  return useContext(AppDataContext);
+};

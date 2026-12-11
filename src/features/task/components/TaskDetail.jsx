@@ -1,20 +1,17 @@
-import { useParams, useOutletContext, useNavigate } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
+import { useAppData } from "../../../contexts/AppDataContext";
 
 const TaskDetail = () => {
   const { taskId } = useParams();
-
-  const { tasks, myTasks, completedTasks, acceptTask, completeTask } =
-    useOutletContext();
-
   const navigate = useNavigate();
 
+  const { tasks, acceptTask, updateTaskStatus } = useAppData();
+
+  const currentUserId = "user-001";
   const id = Number(taskId);
 
-  // すべてのタスクから検索
-  const task =
-    tasks.find((task) => task.id === id) ||
-    myTasks.find((task) => task.id === id) ||
-    completedTasks.find((task) => task.id === id);
+  // タスクを検索
+  const task = tasks.find((task) => task.taskId === id);
 
   if (!task) {
     return (
@@ -25,17 +22,18 @@ const TaskDetail = () => {
     );
   }
 
-  const isMyTask = myTasks.some((task) => task.id === id);
+  const isMyTask = task.assigneeId === currentUserId;
+  const isCompleted = task.status === "done";
 
-  const isCompleted = completedTasks.some((task) => task.id === id);
-
+  // タスクを引き受ける
   const handleAccept = () => {
-    acceptTask(task.id);
+    acceptTask(task.taskId, currentUserId);
     navigate("/task/list");
   };
 
+  // タスクを完了する
   const handleComplete = () => {
-    completeTask(task.id);
+    updateTaskStatus(task.taskId, "done");
     navigate("/task/list");
   };
 
@@ -57,7 +55,16 @@ const TaskDetail = () => {
 
       <div>
         <h3>ポイント数</h3>
-        <p>{task.point}ポイント</p>
+        <p>{task.points}ポイント</p>
+      </div>
+
+      <div>
+        <h3>状態</h3>
+        <p>
+          {task.status === "not_started" && "Not started"}
+          {task.status === "in_progress" && "In progress"}
+          {task.status === "done" && "Done"}
+        </p>
       </div>
 
       {/* 状態によってボタンを変更 */}
@@ -65,8 +72,10 @@ const TaskDetail = () => {
         <p>完了済み</p>
       ) : isMyTask ? (
         <button onClick={handleComplete}>完了</button>
-      ) : (
+      ) : task.assigneeId === null ? (
         <button onClick={handleAccept}>引き受ける</button>
+      ) : (
+        <p>他のメンバーが担当しています</p>
       )}
 
       <button onClick={() => navigate("/task/list")}>戻る</button>
