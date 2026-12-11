@@ -13,13 +13,21 @@
   border-top: 1px solid #ddd;
 }
 
-.footer a {
+.footer a,
+.footer button {
   flex: 1;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
   text-align: center;
   text-decoration: none;
   color: #777;
   font-size: 16px;
-  padding: 20px 0;
+  background: none;
+  border: none;
+  cursor: pointer;
 }
 
 .footer a.active {

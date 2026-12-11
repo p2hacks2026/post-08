@@ -1,13 +1,20 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import "./Footer.css";
 
 const Footer = () => {
+  const navigate = useNavigate();
+
   return (
     <footer className="footer">
-      <NavLink to="/ranking">ランキング</NavLink>
-      <NavLink to="/project/list">ホーム</NavLink>
-      <NavLink to="/task/add">タスク追加</NavLink>
-      <NavLink to="/mypage">マイページ</NavLink>
+      <button
+        type="button"
+        className="footer-back"
+        onClick={() => navigate(-1)}
+      >
+        ← 戻る
+      </button>
+
+      <NavLink to="/mypage">ホーム</NavLink>
     </footer>
   );
 };
