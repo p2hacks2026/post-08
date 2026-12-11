@@ -4,10 +4,6 @@ import { useNavigate } from "react-router-dom";
 
 const ProjectAdd = () => {
   const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
-  const [member, setMember] = useState("");
-  const [startDate, setStartDate] = useState("");
-  const [finishDate, setFinishDate] = useState("");
   const [createdProject, setCreatedProject] = useState(null);
 
   const { addProject } = useAppData();
@@ -18,27 +14,19 @@ const ProjectAdd = () => {
 
     const trimmedTitle = title.trim();
 
-    if (trimmedTitle === "") {
-      alert("プロジェクト名を入力してください");
-      return;
-    }
-
-    const members = member
-      .split("、")
-      .map((name) => name.trim())
-      .filter((name) => name !== "");
-
-    if (finishDate && startDate && finishDate < startDate) {
-      alert("終了日は開始日以降に設定してください");
+    if (!trimmedTitle) {
+      alert("プロジェクト名を入力してください。");
       return;
     }
 
     const newProject = {
       title: trimmedTitle,
-      description,
-      members,
-      startDate,
-      finishDate,
+
+      // ランキング集計周期（現在は1週間固定）
+      rankingPeriod: {
+        unit: "week",
+        value: 1,
+      },
     };
 
     // プロジェクト追加と入室コード取得
@@ -67,6 +55,8 @@ const ProjectAdd = () => {
 
           <h1 style={{ letterSpacing: "8px" }}>{createdProject.inviteCode}</h1>
 
+          <p>ランキング集計周期：1週間</p>
+
           <button
             onClick={() =>
               navigator.clipboard.writeText(createdProject.inviteCode)
@@ -86,55 +76,42 @@ const ProjectAdd = () => {
   return (
     <div>
       <h1>プロジェクト追加</h1>
+
       <form onSubmit={handleSubmit}>
+        {/* プロジェクト名 */}
         <div>
           <label>プロジェクト名</label>
+
           <input
             type="text"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
+            placeholder="プロジェクト名を入力"
             required
           />
         </div>
 
+        {/* ランキング集計周期 */}
         <div>
-          <label>説明</label>
-          <textarea
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-          />
-        </div>
+          <label>ランキング集計周期</label>
 
-        <div>
-          <label>メンバー</label>
-          <textarea
-            value={member}
-            onChange={(e) => setMember(e.target.value)}
-            placeholder="例：田中、佐藤、鈴木"
-          />
-        </div>
-
-        <div>
-          <label>開始日</label>
-          <input
-            type="date"
-            value={startDate}
-            onChange={(e) => setStartDate(e.target.value)}
-          />
-        </div>
-
-        <div>
-          <label>終了日</label>
-          <input
-            type="date"
-            value={finishDate}
-            onChange={(e) => setFinishDate(e.target.value)}
-          />
+          <div
+            style={{
+              padding: "12px",
+              marginTop: "8px",
+              background: "#f3f3f3",
+              borderRadius: "8px",
+              color: "#555",
+            }}
+          >
+            1週間（現在固定）
+          </div>
         </div>
 
         <button type="submit">追加</button>
       </form>
-      <button onClick={() => navigate("/mypage")}>戻る</button>{" "}
+
+      <button onClick={() => navigate("/mypage")}>戻る</button>
     </div>
   );
 };
