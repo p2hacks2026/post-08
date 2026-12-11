@@ -1,15 +1,18 @@
-import { useAppData } from "../../../contexts/AppDataContext";
+import { useAppData, CURRENT_USER_ID } from "../../../contexts/AppDataContext";
 import { useNavigate } from "react-router-dom";
 
 const MyPage = () => {
   const { projects, tasks } = useAppData();
   const navigate = useNavigate();
 
-  const currentUserId = "user-001";
+  // 自分が参加しているプロジェクト
+  const myProjects = projects.filter((project) =>
+    project.memberIds?.includes(CURRENT_USER_ID),
+  );
 
   // 自分が完了したタスク
   const completedTasks = tasks.filter(
-    (task) => task.assigneeId === currentUserId && task.status === "done",
+    (task) => task.assigneeId === CURRENT_USER_ID && task.status === "done",
   );
 
   // 累積ポイント
@@ -59,14 +62,13 @@ const MyPage = () => {
       <section style={{ marginTop: "35px" }}>
         <h2>参加プロジェクト</h2>
 
-        {projects.length === 0 ? (
+        {myProjects.length === 0 ? (
           <p>参加しているプロジェクトはありません。</p>
         ) : (
-          projects.map((project) => (
+          myProjects.map((project) => (
             <div key={project.projectId} style={projectStyle}>
               <h3>{project.title}</h3>
               <p>{project.description}</p>
-              <p>入室コード：{project.inviteCode}</p>
 
               <button onClick={() => navigate(`/project/${project.projectId}`)}>
                 プロジェクトに入室
@@ -75,12 +77,15 @@ const MyPage = () => {
           ))
         )}
 
-        <button
-          onClick={() => navigate("/project/add")}
-          style={{ marginTop: "15px" }}
-        >
-          ＋ プロジェクト追加
-        </button>
+        <div style={{ display: "flex", gap: "10px", marginTop: "20px" }}>
+          <button onClick={() => navigate("/project/add")}>
+            ＋ プロジェクト追加
+          </button>
+
+          <button onClick={() => navigate("/project/join")}>
+            入室コードで参加
+          </button>
+        </div>
       </section>
     </div>
   );

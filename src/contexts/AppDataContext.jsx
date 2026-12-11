@@ -2,16 +2,19 @@ import { createContext, useContext, useState } from "react";
 
 const AppDataContext = createContext(null);
 
+// 仮のログインユーザーID
+export const CURRENT_USER_ID = "user-001";
+
 export const AppDataProvider = ({ children }) => {
   const [projects, setProjects] = useState([]);
   const [tasks, setTasks] = useState([]);
 
-  // 6桁の入室コードを生成（重複防止）
+  // 6桁の入室コードを生成
   const generateInviteCode = () => {
     let code;
 
     do {
-      code = String(Math.floor(100000 + Math.random() * 900000));
+      code = String(Math.floor(Math.random() * 1000000)).padStart(6, "0");
     } while (projects.some((project) => project.inviteCode === code));
 
     return code;
@@ -23,11 +26,49 @@ export const AppDataProvider = ({ children }) => {
       ...project,
       projectId: Date.now(),
       inviteCode: generateInviteCode(),
+      memberIds: [CURRENT_USER_ID],
     };
 
     setProjects((prev) => [...prev, newProject]);
 
     return newProject;
+  };
+
+  // 入室コードによるプロジェクト参加
+  const joinProjectByCode = (inputCode) => {
+    const code = inputCode.trim();
+
+    const project = projects.find((project) => project.inviteCode === code);
+
+    if (!project) {
+      return {
+        success: false,
+        message: "入室コードが見つかりません。",
+      };
+    }
+
+    if (project.memberIds?.includes(CURRENT_USER_ID)) {
+      return {
+        success: false,
+        message: "すでに参加しているプロジェクトです。",
+      };
+    }
+
+    setProjects((prev) =>
+      prev.map((item) =>
+        item.projectId === project.projectId
+          ? {
+              ...item,
+              memberIds: [...(item.memberIds || []), CURRENT_USER_ID],
+            }
+          : item,
+      ),
+    );
+
+    return {
+      success: true,
+      project,
+    };
   };
 
   // タスク追加
@@ -49,7 +90,11 @@ export const AppDataProvider = ({ children }) => {
     setTasks((prev) =>
       prev.map((task) =>
         task.taskId === taskId
-          ? { ...task, assigneeId: memberId, status: "in_progress" }
+          ? {
+              ...task,
+              assigneeId: memberId,
+              status: "in_progress",
+            }
           : task,
       ),
     );
@@ -74,6 +119,7 @@ export const AppDataProvider = ({ children }) => {
     projects,
     tasks,
     addProject,
+    joinProjectByCode,
     addTask,
     acceptTask,
     updateTaskStatus,
