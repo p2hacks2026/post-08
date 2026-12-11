@@ -6,9 +6,9 @@ import "./TaskAdd.css";
 const TaskAdd = () => {
   const [searchParams] = useSearchParams();
 
-  const [projectId, setProjectId] = useState(
-    searchParams.get("projectId") || "",
-  );
+  // URLからプロジェクトIDを取得
+  const projectId = searchParams.get("projectId");
+
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [hours, setHours] = useState("");
@@ -19,6 +19,9 @@ const TaskAdd = () => {
   const { projects, addTask } = useAppData();
   const navigate = useNavigate();
 
+  // 対象プロジェクトを確認
+  const project = projects.find((item) => item.projectId === Number(projectId));
+
   // ポイントを自動計算
   const totalMinutes = (Number(hours) || 0) * 60 + (Number(minutes) || 0);
 
@@ -26,6 +29,22 @@ const TaskAdd = () => {
     totalMinutes > 0 && importance > 0
       ? Math.ceil(totalMinutes / 30) * importance
       : 0;
+
+  // プロジェクトが指定されていない場合
+  if (!project) {
+    return (
+      <div className="task-add-page">
+        <h1>タスク追加</h1>
+        <p>プロジェクトが指定されていません。</p>
+        <button
+          onClick={() => navigate("/mypage")}
+          className="task-cancel-button"
+        >
+          マイページに戻る
+        </button>
+      </div>
+    );
+  }
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -37,23 +56,18 @@ const TaskAdd = () => {
       return;
     }
 
-    if (!projectId) {
-      alert("プロジェクトを選択してください。");
-      return;
-    }
-
     if (totalMinutes <= 0) {
       alert("作業時間を入力してください。");
       return;
     }
 
-    if (importance === 0) {
-      alert("重要度を選択してください。");
+    if (Number(minutes) < 0 || Number(minutes) > 59) {
+      alert("分は0〜59の範囲で入力してください。");
       return;
     }
 
-    if (!dueDate) {
-      alert("期限を設定してください。");
+    if (importance === 0) {
+      alert("重要度を選択してください。");
       return;
     }
 
@@ -64,7 +78,7 @@ const TaskAdd = () => {
       description,
       hours: Number(hours) || 0,
       minutes: Number(minutes) || 0,
-      dueDate,
+      dueDate: dueDate || null,
       importance,
       points,
     };
@@ -78,26 +92,9 @@ const TaskAdd = () => {
     <div className="task-add-page">
       <h1>タスク追加</h1>
 
+      <p>プロジェクト：{project.title}</p>
+
       <form className="task-add-form" onSubmit={handleSubmit}>
-        {/* プロジェクト */}
-        <div className="task-add-field">
-          <label>プロジェクト</label>
-
-          <select
-            value={projectId}
-            onChange={(e) => setProjectId(e.target.value)}
-            required
-          >
-            <option value="">選択してください</option>
-
-            {projects.map((project) => (
-              <option key={project.projectId} value={project.projectId}>
-                {project.title}
-              </option>
-            ))}
-          </select>
-        </div>
-
         {/* タイトル */}
         <div className="task-add-field">
           <label>タイトル</label>
@@ -153,15 +150,14 @@ const TaskAdd = () => {
           </div>
         </div>
 
-        {/* 期限 */}
+        {/* 期限（任意） */}
         <div className="task-add-field">
-          <label>期限</label>
+          <label>期限（任意）</label>
 
           <input
             type="date"
             value={dueDate}
             onChange={(e) => setDueDate(e.target.value)}
-            required
           />
         </div>
 
@@ -209,9 +205,7 @@ const TaskAdd = () => {
           <button
             type="button"
             className="task-cancel-button"
-            onClick={() =>
-              navigate(projectId ? `/project/${projectId}` : "/mypage")
-            }
+            onClick={() => navigate(`/project/${projectId}`)}
           >
             キャンセル
           </button>
