@@ -5,7 +5,7 @@ import "./Layout.css";
 const Layout = () => {
   const location = useLocation();
 
-  const hideFooterPaths = ["/", "/project/list", "/project/add"];
+  const hideFooterPaths = ["/", "/project/list", "/project/add", "/login"];
 
   const showFooter = !hideFooterPaths.includes(location.pathname);
 

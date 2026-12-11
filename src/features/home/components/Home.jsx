@@ -18,9 +18,7 @@ const Home = () => {
         }}
       ></div>
       <button onClick={() => navigate("/project/list")}>スタート</button>
-
-      {/* <button onClick={changePageTask}>タスク一覧</button>
-      <button onClick={changePageProject}>プロジェクト一覧</button> */}
+      <button onClick={() => navigate("/login")}>ログイン</button>
     </>
   );
 };
