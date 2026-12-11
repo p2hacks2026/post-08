@@ -1,25 +1,36 @@
+import { useState } from "react";
 import { useAppData, CURRENT_USER_ID } from "../../../contexts/AppDataContext";
 import { useNavigate } from "react-router-dom";
+import MyPageEdit from "../components/MyPageEdit";
 
 const MyPage = () => {
   const { projects, tasks } = useAppData();
   const navigate = useNavigate();
 
-  // 自分が参加しているプロジェクト
+  const [isEditOpen, setIsEditOpen] = useState(false);
+
+  const [profile, setProfile] = useState({
+    userName: "ユーザー名",
+    introduction: "",
+  });
+
   const myProjects = projects.filter((project) =>
     project.memberIds?.includes(CURRENT_USER_ID),
   );
 
-  // 自分が完了したタスク
   const completedTasks = tasks.filter(
     (task) => task.assigneeId === CURRENT_USER_ID && task.status === "done",
   );
 
-  // 累積ポイント
   const totalPoints = completedTasks.reduce(
     (total, task) => total + Number(task.points || 0),
     0,
   );
+
+  const handleProfileSave = (newProfile) => {
+    setProfile(newProfile);
+    setIsEditOpen(false);
+  };
 
   return (
     <div style={{ padding: "20px", paddingBottom: "90px" }}>
@@ -42,7 +53,11 @@ const MyPage = () => {
         >
           👤
         </div>
-        <h2>ユーザー名</h2>
+
+        <h2>{profile.userName}</h2>
+        <p>{profile.introduction}</p>
+
+        <button onClick={() => setIsEditOpen(true)}>プロフィールを編集</button>
       </section>
 
       {/* 成績 */}
@@ -87,6 +102,15 @@ const MyPage = () => {
           </button>
         </div>
       </section>
+
+      {/* プロフィール編集ポップアップ */}
+      {isEditOpen && (
+        <MyPageEdit
+          profile={profile}
+          onSave={handleProfileSave}
+          onClose={() => setIsEditOpen(false)}
+        />
+      )}
     </div>
   );
 };
