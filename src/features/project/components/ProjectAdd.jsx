@@ -92,8 +92,8 @@ const ProjectAdd = () => {
           />
         </div>
         <button type="submit">追加</button>
-        <button onClick={() => navigate("/project/list")}>戻る</button>
       </form>
+      <button onClick={() => navigate("/project/list")}>戻る</button>
     </div>
   );
 };

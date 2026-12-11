@@ -9,8 +9,8 @@ const Layout = () => {
     "/",
     "/project/list",
     "/project/add",
-    "/login",
-    "/signup",
+    "/auth/login",
+    "/auth/signup",
   ];
 
   const showFooter = !hideFooterPaths.includes(location.pathname);

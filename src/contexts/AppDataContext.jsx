@@ -66,22 +66,6 @@ export const AppDataProvider = ({ children }) => {
     );
   };
 
-  // グループ一覧
-  const [groups, setGroups] = useState([
-    {
-      groupId: 1,
-      name: "開発チーム",
-      inviteCode: "AB12CD",
-      members: ["田中", "佐藤"],
-    },
-    {
-      groupId: 2,
-      name: "イベント企画",
-      inviteCode: "EF34GH",
-      members: ["鈴木", "高橋", "田中"],
-    },
-  ]);
-
   // 共有するデータと関数
   const value = {
     projects,
