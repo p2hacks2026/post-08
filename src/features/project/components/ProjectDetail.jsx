@@ -1,89 +1,223 @@
-import { useAppData } from "../../../contexts/AppDataContext";
+import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import TaskCard from "../../task/components/TaskCard";
+import { useAppData, CURRENT_USER_ID } from "../../../contexts/AppDataContext";
+import "./ProjectDetail.css";
 
 const ProjectDetail = () => {
   const { projectId } = useParams();
   const { projects, tasks } = useAppData();
   const navigate = useNavigate();
 
-  const project = projects.find(
-    (project) => project.projectId === Number(projectId),
-  );
+  const [activeTab, setActiveTab] = useState("tasks");
+  const [activeStatus, setActiveStatus] = useState("not_started");
 
-  // このプロジェクトに属するタスクだけを取得
-  const projectTasks = tasks.filter(
-    (task) => task.projectId === Number(projectId),
-  );
-
-  const notStartedTasks = projectTasks.filter(
-    (task) => task.status === "not_started",
-  );
-
-  const inProgressTasks = projectTasks.filter(
-    (task) => task.status === "in_progress",
-  );
-
-  const doneTasks = projectTasks.filter((task) => task.status === "done");
+  const project = projects.find((item) => item.projectId === Number(projectId));
 
   if (!project) {
     return (
-      <div>
-        <h1>プロジェクトが見つかりません</h1>
-        <button onClick={() => navigate("/project/list")}>
-          プロジェクト一覧に戻る
-        </button>
+      <div className="project-detail">
+        <h2>プロジェクトが見つかりません</h2>
+        <button onClick={() => navigate("/mypage")}>マイページに戻る</button>
       </div>
     );
   }
 
+  // このプロジェクトのタスク
+  const projectTasks = tasks.filter(
+    (task) => task.projectId === Number(projectId),
+  );
+
+  // タスクの状態ごとに分類
+  const notStartedTasks = projectTasks.filter(
+    (task) => task.status === "not_started",
+  );
+
+  const otherMemberTasks = projectTasks.filter(
+    (task) =>
+      task.status === "in_progress" && task.assigneeId !== CURRENT_USER_ID,
+  );
+
+  const myTasks = projectTasks.filter(
+    (task) =>
+      task.status === "in_progress" && task.assigneeId === CURRENT_USER_ID,
+  );
+
+  const statusTasks = {
+    not_started: notStartedTasks,
+    other: otherMemberTasks,
+    mine: myTasks,
+  };
+
+  // メンバー一覧（仮データ）
+  const memberNames = [
+    "自分",
+    ...(project.members || []).filter((name) => name && name !== "自分"),
+  ].filter((name, index, array) => array.indexOf(name) === index);
+
+  const colors = ["#9675A5", "#397BAA", "#568A79", "#C69B4C", "#B65F65"];
+
+  // ランキング用データ
+  const ranking = memberNames
+    .map((name, index) => {
+      const memberId = index === 0 ? CURRENT_USER_ID : `member-${index - 1}`;
+
+      const completedTasks = projectTasks.filter(
+        (task) => task.assigneeId === memberId && task.status === "done",
+      );
+
+      const points = completedTasks.reduce(
+        (total, task) => total + Number(task.points || 0),
+        0,
+      );
+
+      return {
+        id: memberId,
+        name,
+        points,
+        completedCount: completedTasks.length,
+        color: colors[index % colors.length],
+      };
+    })
+    .sort((a, b) => b.points - a.points || b.completedCount - a.completedCount)
+    .slice(0, 3);
+
+  const statusOptions = [
+    { id: "not_started", label: "未着手" },
+    { id: "other", label: "仲間が遂行中" },
+    { id: "mine", label: "遂行中" },
+  ];
+
   return (
-    <div>
-      <h1>プロジェクト詳細</h1>
+    <div className="project-detail">
+      {/* プロジェクトヘッダー */}
+      <header className="project-header">
+        <h1>{project.title}</h1>
 
-      <h2>{project.title}</h2>
-      <p>{project.description}</p>
-      <p>メンバー：{project.members.join("、")}</p>
-      <p>開始日：{project.startDate}</p>
-      <p>終了日：{project.finishDate}</p>
+        <div className="project-members">
+          {memberNames.map((name, index) => (
+            <div
+              key={index}
+              className="member-avatar"
+              style={{ backgroundColor: colors[index % colors.length] }}
+              title={name}
+            >
+              {name === "自分" ? "自" : name.charAt(0)}
+            </div>
+          ))}
+        </div>
+      </header>
 
-      <hr />
+      {/* メインタブ */}
+      <div className="project-main-tabs">
+        <button
+          className={activeTab === "tasks" ? "active" : ""}
+          onClick={() => setActiveTab("tasks")}
+        >
+          タスク一覧
+        </button>
 
-      <h2>タスク一覧</h2>
-
-      <div className="project-task-list">
-        <h2>Not started</h2>
-        {notStartedTasks.length > 0 ? (
-          notStartedTasks.map((task) => (
-            <TaskCard key={task.taskId} task={task} />
-          ))
-        ) : (
-          <p>タスクはありません</p>
-        )}
-
-        <h2>In progress</h2>
-        {inProgressTasks.length > 0 ? (
-          inProgressTasks.map((task) => (
-            <TaskCard key={task.taskId} task={task} />
-          ))
-        ) : (
-          <p>タスクはありません</p>
-        )}
-
-        <h2>Done</h2>
-        {doneTasks.length > 0 ? (
-          doneTasks.map((task) => <TaskCard key={task.taskId} task={task} />)
-        ) : (
-          <p>タスクはありません</p>
-        )}
+        <button
+          className={activeTab === "ranking" ? "active" : ""}
+          onClick={() => setActiveTab("ranking")}
+        >
+          ランキング
+        </button>
       </div>
 
-      <button
-        onClick={() => navigate(`/task/add?projectId=${project.projectId}`)}
-      >
-        ＋ タスクを追加
-      </button>
-      <button onClick={() => navigate("/project/list")}>戻る</button>
+      {/* タスク一覧 */}
+      {activeTab === "tasks" && (
+        <section className="project-task-section">
+          <div className="task-status-tabs">
+            {statusOptions.map((status) => (
+              <button
+                key={status.id}
+                className={activeStatus === status.id ? "active" : ""}
+                onClick={() => setActiveStatus(status.id)}
+              >
+                {status.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="project-task-grid">
+            {statusTasks[activeStatus].length > 0 ? (
+              statusTasks[activeStatus].map((task) => (
+                <button
+                  key={task.taskId}
+                  className="project-task-card"
+                  onClick={() => navigate(`/task/${task.taskId}`)}
+                >
+                  <div className="task-card-avatar">
+                    {task.assigneeId === CURRENT_USER_ID ? "自" : "●"}
+                  </div>
+
+                  <h3>{task.title}</h3>
+
+                  <p className="task-description">
+                    {task.description || "説明はありません"}
+                  </p>
+
+                  <div className="task-card-info">
+                    <span>予想所要時間</span>
+                    <span>
+                      {task.hours}時間{task.minutes}分
+                    </span>
+                    <span>獲得ポイント</span>
+                    <span>{task.points} pt</span>
+                  </div>
+                </button>
+              ))
+            ) : (
+              <p className="empty-task">該当するタスクはありません。</p>
+            )}
+          </div>
+
+          <button
+            className="add-task-button"
+            onClick={() => navigate(`/task/add?projectId=${project.projectId}`)}
+          >
+            ＋ タスク追加
+          </button>
+        </section>
+      )}
+
+      {/* ランキング */}
+      {activeTab === "ranking" && (
+        <section className="project-ranking-section">
+          {ranking.map((member, index) => (
+            <div className="project-ranking-card" key={member.id}>
+              <div className="ranking-position">{index + 1}位</div>
+
+              <div className="ranking-avatar">
+                <div
+                  className="ranking-avatar-icon"
+                  style={{ backgroundColor: member.color }}
+                >
+                  {member.name === "自分" ? "自" : member.name.charAt(0)}
+                </div>
+              </div>
+
+              <div className="ranking-member-info">
+                <h3>{member.name}</h3>
+
+                <div className="ranking-stats">
+                  <div>
+                    <strong>{member.points}</strong>
+                    <span>pt</span>
+                  </div>
+
+                  <div>
+                    <strong>{member.completedCount}</strong>
+                    <span>件</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))}
+
+          {ranking.length === 0 && <p>ランキングデータがありません。</p>}
+        </section>
+      )}
     </div>
   );
 };
