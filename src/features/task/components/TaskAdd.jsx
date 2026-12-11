@@ -122,7 +122,7 @@ const TaskAdd = () => {
         </div>
 
         <button type="submit">追加</button>
-        <button type="button" onClick={() => navigate("/task/list")}>
+        <button type="button" onClick={() => navigate(`/project/${projectId}`)}>
           戻る
         </button>
       </form>
