@@ -60,7 +60,7 @@ const Login = () => {
 
         <p>
           アカウントをお持ちでない方は
-          <Link to="/signup">新規登録</Link>
+          <Link to="/auth/signup">新規登録</Link>
         </p>
       </form>
     </div>

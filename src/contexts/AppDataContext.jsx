@@ -82,53 +82,8 @@ export const AppDataProvider = ({ children }) => {
     },
   ]);
 
-  // グループを追加
-  const addGroup = (name) => {
-    const inviteCode = Math.random().toString(36).substring(2, 8).toUpperCase();
-
-    setGroups((prev) => [
-      ...prev,
-      {
-        groupId: Date.now(),
-        name,
-        inviteCode,
-        members: ["自分"],
-      },
-    ]);
-  };
-
-  // 招待コードでグループに参加
-  const joinGroup = (inviteCode) => {
-    const targetGroup = groups.find(
-      (group) =>
-        group.inviteCode.toUpperCase() === inviteCode.trim().toUpperCase(),
-    );
-
-    // 招待コードが見つからない
-    if (!targetGroup) {
-      return "not_found";
-    }
-
-    // すでに参加している
-    if (targetGroup.members.includes("自分")) {
-      return "already_joined";
-    }
-
-    // メンバーに追加
-    setGroups((prev) =>
-      prev.map((group) =>
-        group.groupId === targetGroup.groupId
-          ? { ...group, members: [...group.members, "自分"] }
-          : group,
-      ),
-    );
-
-    return "success";
-  };
-
   // 共有するデータと関数
   const value = {
-    // 既存の値
     projects,
     tasks,
     groups,
@@ -136,10 +91,6 @@ export const AppDataProvider = ({ children }) => {
     addTask,
     acceptTask,
     updateTaskStatus,
-    addGroup,
-
-    // 追加
-    joinGroup,
   };
 
   return (
