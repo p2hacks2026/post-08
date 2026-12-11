@@ -42,8 +42,6 @@ const ProjectList = () => {
         </Grid>
       </div>
 
-      <button onClick={() => navigate("/group/list")}>グループ一覧</button>
-
       <button onClick={changePage}>戻る</button>
     </div>
   );

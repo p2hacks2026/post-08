@@ -14,7 +14,6 @@ import ProjectDetail from "./features/project/components/ProjectDetail.jsx";
 import RankingPage from "./features/ranking/pages/RankingPage.jsx";
 import PastRankingPage from "./features/ranking/pages/PastRankingPage.jsx";
 import PastRankingDetailPage from "./features/ranking/pages/PastRankingDetailPage.jsx";
-import GroupList from "./features/group/components/GroupList";
 
 //認証系(登録とログイン)
 import AuthPage from "./features/auth/pages/AuthPage.jsx";
@@ -47,8 +46,6 @@ export const Router = () => {
             element={<PastRankingDetailPage />}
           />
         </Route>
-
-        <Route path="/group/list" element={<GroupList />} />
 
         <Route path="/auth" element={<AuthPage />}>
           <Route path="login" element={<Login />} />
