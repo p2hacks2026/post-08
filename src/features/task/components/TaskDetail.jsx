@@ -51,6 +51,24 @@ const TaskDetail = () => {
         </p>
       </div>
       <div>
+        <h3>期限</h3>
+        <p>
+          {task.dueDate
+            ? (() => {
+                const [year, month, day] = task.dueDate.split("-").map(Number);
+                return `${month}月${day}日`;
+              })()
+            : "未設定"}
+        </p>
+      </div>
+      <div>
+        <h3>重要度</h3>
+        <p>
+          {"★".repeat(task.importance || 0)}
+          {"☆".repeat(5 - (task.importance || 0))}
+        </p>
+      </div>
+      <div>
         <h3>ポイント数</h3>
         <p>{task.points}ポイント</p>
       </div>

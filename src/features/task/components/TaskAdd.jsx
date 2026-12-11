@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useAppData } from "../../../contexts/AppDataContext";
+import "./TaskAdd.css";
 
 const TaskAdd = () => {
   const [searchParams] = useSearchParams();
@@ -12,23 +13,47 @@ const TaskAdd = () => {
   const [description, setDescription] = useState("");
   const [hours, setHours] = useState("");
   const [minutes, setMinutes] = useState("");
-  const [points, setPoints] = useState("");
+  const [dueDate, setDueDate] = useState("");
+  const [importance, setImportance] = useState(0);
 
   const { projects, addTask } = useAppData();
   const navigate = useNavigate();
+
+  // ポイントを自動計算
+  const totalMinutes = (Number(hours) || 0) * 60 + (Number(minutes) || 0);
+
+  const points =
+    totalMinutes > 0 && importance > 0
+      ? Math.ceil(totalMinutes / 30) * importance
+      : 0;
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
     const trimmedTitle = title.trim();
 
-    if (trimmedTitle === "") {
-      alert("タスク名を入力してください");
+    if (!trimmedTitle) {
+      alert("タイトルを入力してください。");
       return;
     }
 
-    if (projectId === "") {
-      alert("プロジェクトを選択してください");
+    if (!projectId) {
+      alert("プロジェクトを選択してください。");
+      return;
+    }
+
+    if (totalMinutes <= 0) {
+      alert("作業時間を入力してください。");
+      return;
+    }
+
+    if (importance === 0) {
+      alert("重要度を選択してください。");
+      return;
+    }
+
+    if (!dueDate) {
+      alert("期限を設定してください。");
       return;
     }
 
@@ -39,27 +64,32 @@ const TaskAdd = () => {
       description,
       hours: Number(hours) || 0,
       minutes: Number(minutes) || 0,
-      points: Number(points) || 0,
-      dueDate: null,
+      dueDate,
+      importance,
+      points,
     };
 
     addTask(newTask);
+
     navigate(`/project/${projectId}`);
   };
 
   return (
-    <div>
+    <div className="task-add-page">
       <h1>タスク追加</h1>
 
-      <form onSubmit={handleSubmit}>
-        <div>
+      <form className="task-add-form" onSubmit={handleSubmit}>
+        {/* プロジェクト */}
+        <div className="task-add-field">
           <label>プロジェクト</label>
+
           <select
             value={projectId}
             onChange={(e) => setProjectId(e.target.value)}
             required
           >
             <option value="">選択してください</option>
+
             {projects.map((project) => (
               <option key={project.projectId} value={project.projectId}>
                 {project.title}
@@ -68,63 +98,124 @@ const TaskAdd = () => {
           </select>
         </div>
 
-        <div>
-          <label>タスク名</label>
+        {/* タイトル */}
+        <div className="task-add-field">
+          <label>タイトル</label>
+
           <input
             type="text"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
+            placeholder="タスクのタイトル"
             required
           />
         </div>
 
-        <div>
-          <label>説明</label>
+        {/* 内容 */}
+        <div className="task-add-field">
+          <label>内容</label>
+
           <textarea
             value={description}
             onChange={(e) => setDescription(e.target.value)}
+            placeholder="タスクの詳細を入力してください"
+            rows={4}
           />
         </div>
 
-        <div>
-          <label>想定作業時間</label>
-          <div>
-            <input
-              type="number"
-              min="0"
-              value={hours}
-              onChange={(e) => setHours(e.target.value)}
-            />
-            <span>時間</span>
+        {/* 作業時間 */}
+        <div className="task-add-field">
+          <label>作業にかかる目安時間</label>
 
-            <input
-              type="number"
-              min="0"
-              max="59"
-              value={minutes}
-              onChange={(e) => setMinutes(e.target.value)}
-            />
-            <span>分</span>
+          <div className="task-time-inputs">
+            <div>
+              <input
+                type="number"
+                min="0"
+                value={hours}
+                onChange={(e) => setHours(e.target.value)}
+                placeholder="0"
+              />
+              <span>時間</span>
+            </div>
+
+            <div>
+              <input
+                type="number"
+                min="0"
+                max="59"
+                value={minutes}
+                onChange={(e) => setMinutes(e.target.value)}
+                placeholder="0"
+              />
+              <span>分</span>
+            </div>
           </div>
         </div>
 
-        <div>
-          <label>ポイント数</label>
-          <div>
-            <input
-              type="number"
-              min="0"
-              value={points}
-              onChange={(e) => setPoints(e.target.value)}
-            />
-            <span>ポイント</span>
-          </div>
+        {/* 期限 */}
+        <div className="task-add-field">
+          <label>期限</label>
+
+          <input
+            type="date"
+            value={dueDate}
+            onChange={(e) => setDueDate(e.target.value)}
+            required
+          />
         </div>
 
-        <button type="submit">追加</button>
-        <button type="button" onClick={() => navigate(`/project/${projectId}`)}>
-          戻る
-        </button>
+        {/* 重要度 */}
+        <div className="task-add-field">
+          <label>重要度</label>
+
+          <div className="importance-stars">
+            {[1, 2, 3, 4, 5].map((star) => (
+              <button
+                key={star}
+                type="button"
+                className={star <= importance ? "selected" : ""}
+                onClick={() => setImportance(star)}
+                aria-label={`重要度 ${star}`}
+                aria-pressed={star === importance}
+              >
+                ★
+              </button>
+            ))}
+          </div>
+
+          <p className="importance-description">
+            {importance === 0
+              ? "重要度を選択してください"
+              : `重要度：${importance} / 5`}
+          </p>
+        </div>
+
+        {/* ポイント */}
+        <div className="task-points-display">
+          <span>獲得ポイント（自動計算）</span>
+
+          <strong>{points} pt</strong>
+
+          <small>30分ごとの基本ポイント × 重要度</small>
+        </div>
+
+        {/* ボタン */}
+        <div className="task-add-buttons">
+          <button type="submit" className="task-submit-button">
+            タスクを追加
+          </button>
+
+          <button
+            type="button"
+            className="task-cancel-button"
+            onClick={() =>
+              navigate(projectId ? `/project/${projectId}` : "/mypage")
+            }
+          >
+            キャンセル
+          </button>
+        </div>
       </form>
     </div>
   );
