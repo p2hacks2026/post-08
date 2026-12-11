@@ -1,28 +1,36 @@
 import { createContext, useContext, useState } from "react";
 
-// Contextを作成
 const AppDataContext = createContext(null);
 
-// アプリ全体で共有するデータ
 export const AppDataProvider = ({ children }) => {
-  // プロジェクト一覧
   const [projects, setProjects] = useState([]);
-
-  // タスク一覧
   const [tasks, setTasks] = useState([]);
 
-  // プロジェクトを追加
-  const addProject = (project) => {
-    setProjects((prev) => [
-      ...prev,
-      {
-        ...project,
-        projectId: Date.now(),
-      },
-    ]);
+  // 6桁の入室コードを生成（重複防止）
+  const generateInviteCode = () => {
+    let code;
+
+    do {
+      code = String(Math.floor(100000 + Math.random() * 900000));
+    } while (projects.some((project) => project.inviteCode === code));
+
+    return code;
   };
 
-  // タスクを追加
+  // プロジェクト追加
+  const addProject = (project) => {
+    const newProject = {
+      ...project,
+      projectId: Date.now(),
+      inviteCode: generateInviteCode(),
+    };
+
+    setProjects((prev) => [...prev, newProject]);
+
+    return newProject;
+  };
+
+  // タスク追加
   const addTask = (task) => {
     setTasks((prev) => [
       ...prev,
@@ -41,17 +49,13 @@ export const AppDataProvider = ({ children }) => {
     setTasks((prev) =>
       prev.map((task) =>
         task.taskId === taskId
-          ? {
-              ...task,
-              assigneeId: memberId,
-              status: "in_progress",
-            }
+          ? { ...task, assigneeId: memberId, status: "in_progress" }
           : task,
       ),
     );
   };
 
-  // タスクの状態を変更する
+  // タスク状態変更
   const updateTaskStatus = (taskId, status) => {
     setTasks((prev) =>
       prev.map((task) =>
@@ -66,7 +70,6 @@ export const AppDataProvider = ({ children }) => {
     );
   };
 
-  // 共有するデータと関数
   const value = {
     projects,
     tasks,
@@ -81,7 +84,4 @@ export const AppDataProvider = ({ children }) => {
   );
 };
 
-// Contextを利用するためのカスタムHook
-export const useAppData = () => {
-  return useContext(AppDataContext);
-};
+export const useAppData = () => useContext(AppDataContext);
