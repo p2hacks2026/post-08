@@ -6,7 +6,7 @@ const Home = () => {
   const navigate = useNavigate();
   const changePageTask = () => navigate("/taskList");
   const changePageProject = () => navigate("/projectList");
-  
+
   //確認用
   const [connectionMessage, setConnectionMessage] = useState("確認中...");
 
@@ -34,11 +34,7 @@ const Home = () => {
         }}
       ></div>
       <p>{connectionMessage}</p>
-<<<<<<< HEAD
-      <button onClick={() => navigate("/project/list")}>スタート</button>
-=======
       <button onClick={() => navigate("/mypage")}>スタート</button>
->>>>>>> 33e47e22cf2d56eb0ea5bda441e197835eb2bef8
       <button onClick={() => navigate("/auth/login")}>ログイン</button>
     </>
   );
