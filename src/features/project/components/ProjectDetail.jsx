@@ -151,11 +151,17 @@ const ProjectDetail = () => {
                   className="project-task-card"
                   onClick={() => setSelectedTaskId(task.taskId)}
                 >
-                  <div className="task-card-avatar">
-                    {task.assigneeId === CURRENT_USER_ID ? "自" : "●"}
-                  </div>
+                  <div className="project-task-card-header">
+                    <div className="task-card-avatar">👤</div>
 
-                  <h3>{task.title}</h3>
+                    <div className="project-task-card-title">
+                      <span className="project-task-creator">
+                        {task.createdByName || "依頼者不明"}
+                      </span>
+
+                      <h3>{task.title}</h3>
+                    </div>
+                  </div>
 
                   <p className="task-description">
                     {task.description || "説明はありません"}

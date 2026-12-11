@@ -1,22 +1,3 @@
 .task-grid {
   max-width: 900px;
 }
-
-.task-card {
-  background-color: #e8efff;
-  padding: 20px;
-  border-radius: 12px;
-  min-height: 120px;
-  box-sizing: border-box;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-.task-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-}
-
-.task-card h3 {
-  margin-top: 0;
-}

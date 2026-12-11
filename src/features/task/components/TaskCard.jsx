@@ -10,14 +10,37 @@ const TaskCard = ({ task }) => {
 
   return (
     <div className="task-card" onClick={changePage}>
-      <h3>{task.title}</h3>
-      <p>{task.description}</p>
+      {/* 依頼者・タイトル */}
+      <div className="task-card-header">
+        <div className="task-card-avatar">👤</div>
 
+        <div className="task-card-title">
+          <span className="task-card-creator">
+            {task.createdByName || "依頼者不明"}
+          </span>
+
+          <h3>{task.title}</h3>
+        </div>
+      </div>
+
+      {/* タスクの説明 */}
+      <p className="task-card-description">
+        {task.description || "説明はありません"}
+      </p>
+
+      {/* 時間・ポイント */}
       <div className="task-card-info">
-        <span>
-          想定時間：{task.hours}時間{task.minutes}分
-        </span>
-        <span>{task.points}ポイント</span>
+        <div>
+          <span>予想所要時間</span>
+          <strong>
+            {task.hours}時間{task.minutes}分
+          </strong>
+        </div>
+
+        <div>
+          <span>獲得ポイント</span>
+          <strong>{task.points} pt</strong>
+        </div>
       </div>
     </div>
   );

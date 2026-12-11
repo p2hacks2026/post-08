@@ -1,7 +1,7 @@
 .task-card {
-  padding: 20px;
+  padding: 18px;
   border: 1px solid #ddd;
-  border-radius: 10px;
+  border-radius: 12px;
   background-color: white;
   cursor: pointer;
   transition: 0.2s;
@@ -12,10 +12,68 @@
   transform: translateY(-3px);
 }
 
+/* 依頼者・タイトル */
+.task-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.task-card-avatar {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  border-radius: 50%;
+  background-color: #f5df35;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+.task-card-title {
+  min-width: 0;
+}
+
+.task-card-creator {
+  font-size: 13px;
+  color: #666;
+}
+
+.task-card-title h3 {
+  margin: 4px 0 0;
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+
+/* 説明 */
+.task-card-description {
+  margin: 12px 0 18px;
+  font-size: 14px;
+  color: #555;
+  overflow-wrap: anywhere;
+}
+
+/* 時間・ポイント */
 .task-card-info {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
+  gap: 10px;
   margin-top: 15px;
   font-size: 14px;
+}
+
+.task-card-info div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.task-card-info span {
   color: #666;
+}
+
+.task-card-info strong {
+  font-weight: bold;
 }

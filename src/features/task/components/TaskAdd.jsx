@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useAppData } from "../../../contexts/AppDataContext";
 import "./TaskAdd.css";
+import { supabase } from "../../../lib/supabase";
 
 const TaskAdd = ({ projectId: projectIdProp, onClose }) => {
   const [searchParams] = useSearchParams();
@@ -45,7 +46,7 @@ const TaskAdd = ({ projectId: projectIdProp, onClose }) => {
     );
   }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     const trimmedTitle = title.trim();
@@ -70,9 +71,32 @@ const TaskAdd = ({ projectId: projectIdProp, onClose }) => {
       return;
     }
 
+    // ログイン中のユーザー情報を取得
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+
+    let createdBy = "user-001";
+    let createdByName = "ユーザー名";
+
+    if (user) {
+      createdBy = user.id;
+
+      const { data: member } = await supabase
+        .from("member")
+        .select("member_name")
+        .eq("member_id", user.id)
+        .maybeSingle();
+
+      if (member) {
+        createdByName = member.member_name;
+      }
+    }
+
     const newTask = {
       projectId: Number(projectId),
-      createdBy: "user-001",
+      createdBy,
+      createdByName,
       title: trimmedTitle,
       description,
       hours: Number(hours) || 0,

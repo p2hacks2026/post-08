@@ -379,3 +379,26 @@
     font-size: 22px;
   }
 }
+
+.project-task-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+}
+
+.project-task-card-title {
+  min-width: 0;
+}
+
+.project-task-creator {
+  font-size: 13px;
+  color: #52616a;
+}
+
+.project-task-card-title h3 {
+  margin-top: 4px;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
