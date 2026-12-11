@@ -70,7 +70,6 @@ export const AppDataProvider = ({ children }) => {
   const value = {
     projects,
     tasks,
-    groups,
     addProject,
     addTask,
     acceptTask,
