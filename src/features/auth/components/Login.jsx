@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 
 const Login = () => {
   const [userName, setUserName] = useState("");
@@ -57,6 +57,11 @@ const Login = () => {
         </div>
 
         <button type="submit">ログイン</button>
+
+        <p>
+          アカウントをお持ちでない方は
+          <Link to="/signup">新規登録</Link>
+        </p>
       </form>
     </div>
   );

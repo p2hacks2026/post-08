@@ -15,6 +15,7 @@ import RankingPage from "./features/ranking/pages/RankingPage.jsx";
 import PastRankingPage from "./features/ranking/pages/PastRankingPage.jsx";
 import PastRankingDetailPage from "./features/ranking/pages/PastRankingDetailPage.jsx";
 import Login from "./features/auth/components/Login";
+import Signup from "./features/auth/components/Signup";
 
 export const Router = () => {
   return (
@@ -44,6 +45,7 @@ export const Router = () => {
         </Route>
 
         <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
       </Routes>
     </AppDataProvider>
   );
