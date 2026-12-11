@@ -12,6 +12,7 @@ const MyPage = () => {
   const [profile, setProfile] = useState({
     userName: "ユーザー名",
     introduction: "",
+    imageUrl: "",
   });
 
   const myProjects = projects.filter((project) =>
@@ -49,9 +50,22 @@ const MyPage = () => {
             alignItems: "center",
             justifyContent: "center",
             fontSize: "40px",
+            overflow: "hidden",
           }}
         >
-          👤
+          {profile.imageUrl ? (
+            <img
+              src={profile.imageUrl}
+              alt="プロフィール画像"
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+              }}
+            />
+          ) : (
+            "👤"
+          )}
         </div>
 
         <h2>{profile.userName}</h2>

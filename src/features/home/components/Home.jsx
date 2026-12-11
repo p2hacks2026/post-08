@@ -1,7 +1,8 @@
 import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { supabase } from "../../../lib/supabase";
-import tikara from "../../../assets/tikara.png";
+import sumi from "../../../assets/sumi.jpg";
+
 const Home = () => {
   const navigate = useNavigate();
   const changePageTask = () => navigate("/taskList");
@@ -21,22 +22,41 @@ const Home = () => {
     };
     check();
   }, []);
+
   return (
-    <>
-      <h1>漢気！</h1>
+    <div
+      style={{
+        position: "relative",
+        backgroundImage: `url(${sumi})`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        width: "100%",
+        height: "100vh",
+        maxWidth: "1000px",
+        aspectRatio: "10 / 7",
+        margin: "0 auto",
+      }}
+    >
+      {/* 画像の上に重ねる内容 */}
       <div
         style={{
-          backgroundImage: `url(${tikara})`, //背景の画像を指定
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          width: "1000px", //幅をパソコンの幅まで広げる
-          height: "700px",
+          position: "absolute",
+          inset: 0,
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          //gap: "16px",
         }}
-      ></div>
-      <p>{connectionMessage}</p>
-      <button onClick={() => navigate("/mypage")}>スタート</button>
-      <button onClick={() => navigate("/auth/login")}>ログイン</button>
-    </>
+      >
+        <h1 style={{ color: "white", textShadow: "0 2px 8px rgba(0,0,0,0.6)" }}>
+          漢気！
+        </h1>
+        <button onClick={() => navigate("/mypage")}>スタート</button>
+        <button onClick={() => navigate("/auth/login")}>ログイン</button>
+        <p style={{ color: "white" }}>{connectionMessage}</p>
+      </div>
+    </div>
   );
 };
 

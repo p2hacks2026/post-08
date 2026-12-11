@@ -1,9 +1,43 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import "./MyPageEdit.css";
 
 const MyPageEdit = ({ profile, onSave, onClose }) => {
   const [userName, setUserName] = useState(profile.userName);
   const [introduction, setIntroduction] = useState(profile.introduction);
+  const [imageUrl, setImageUrl] = useState(profile.imageUrl || "");
+  const [error, setError] = useState("");
+
+  const fileInputRef = useRef(null);
+
+  const handleImageChange = (e) => {
+    const file = e.target.files?.[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      setError("画像ファイルを選択してください。");
+      return;
+    }
+
+    if (file.size > 2 * 1024 * 1024) {
+      setError("画像サイズは2MB以下にしてください。");
+      e.target.value = "";
+      return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = () => {
+      setImageUrl(reader.result);
+      setError("");
+    };
+
+    reader.onerror = () => {
+      setError("画像の読み込みに失敗しました。");
+    };
+
+    reader.readAsDataURL(file);
+  };
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -11,6 +45,7 @@ const MyPageEdit = ({ profile, onSave, onClose }) => {
     onSave({
       userName,
       introduction,
+      imageUrl,
     });
   };
 
@@ -26,10 +61,27 @@ const MyPageEdit = ({ profile, onSave, onClose }) => {
 
         <form onSubmit={handleSubmit}>
           <div className="mypage-edit-image">
-            <div className="mypage-edit-avatar">👤</div>
-            <button type="button" className="image-change-button">
+            <div className="mypage-edit-avatar">
+              {imageUrl ? <img src={imageUrl} alt="プロフィール画像" /> : "👤"}
+            </div>
+
+            <button
+              type="button"
+              className="image-change-button"
+              onClick={() => fileInputRef.current?.click()}
+            >
               画像を変更
             </button>
+
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="image/*"
+              onChange={handleImageChange}
+              hidden
+            />
+
+            {error && <p className="image-error">{error}</p>}
           </div>
 
           <div className="mypage-edit-field">
