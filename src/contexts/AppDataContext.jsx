@@ -82,6 +82,21 @@ export const AppDataProvider = ({ children }) => {
     },
   ]);
 
+  // グループを追加
+  const addGroup = (name) => {
+    const inviteCode = Math.random().toString(36).substring(2, 8).toUpperCase();
+
+    setGroups((prev) => [
+      ...prev,
+      {
+        groupId: Date.now(),
+        name,
+        inviteCode,
+        members: ["自分"],
+      },
+    ]);
+  };
+
   // 共有するデータと関数
   const value = {
     projects,
@@ -91,6 +106,7 @@ export const AppDataProvider = ({ children }) => {
     addTask,
     acceptTask,
     updateTaskStatus,
+    addGroup,
   };
 
   return (
