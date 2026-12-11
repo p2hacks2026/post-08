@@ -1,9 +1,13 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { useAppData } from "../../../contexts/AppDataContext";
 
 const TaskAdd = () => {
-  const [projectId, setProjectId] = useState("");
+  const [searchParams] = useSearchParams();
+
+  const [projectId, setProjectId] = useState(
+    searchParams.get("projectId") || "",
+  );
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [hours, setHours] = useState("");
@@ -40,7 +44,7 @@ const TaskAdd = () => {
     };
 
     addTask(newTask);
-    navigate("/task/list");
+    navigate(`/project/${projectId}`);
   };
 
   return (

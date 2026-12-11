@@ -40,7 +40,13 @@ export const AppDataProvider = ({ children }) => {
   const acceptTask = (taskId, memberId) => {
     setTasks((prev) =>
       prev.map((task) =>
-        task.taskId === taskId ? { ...task, assigneeId: memberId } : task,
+        task.taskId === taskId
+          ? {
+              ...task,
+              assigneeId: memberId,
+              status: "in_progress",
+            }
+          : task,
       ),
     );
   };

@@ -28,36 +28,32 @@ const TaskDetail = () => {
   // タスクを引き受ける
   const handleAccept = () => {
     acceptTask(task.taskId, currentUserId);
-    navigate("/task/list");
+    navigate(`/project/${task.projectId}`);
   };
 
   // タスクを完了する
   const handleComplete = () => {
     updateTaskStatus(task.taskId, "done");
-    navigate("/task/list");
+    navigate(`/project/${task.projectId}`);
   };
 
   return (
     <div>
       <h1>{task.title}</h1>
-
       <div>
         <h3>説明</h3>
         <p>{task.description}</p>
       </div>
-
       <div>
         <h3>想定作業時間</h3>
         <p>
           {task.hours}時間{task.minutes}分
         </p>
       </div>
-
       <div>
         <h3>ポイント数</h3>
         <p>{task.points}ポイント</p>
       </div>
-
       <div>
         <h3>状態</h3>
         <p>
@@ -66,7 +62,6 @@ const TaskDetail = () => {
           {task.status === "done" && "Done"}
         </p>
       </div>
-
       {/* 状態によってボタンを変更 */}
       {isCompleted ? (
         <p>完了済み</p>
@@ -77,8 +72,9 @@ const TaskDetail = () => {
       ) : (
         <p>他のメンバーが担当しています</p>
       )}
-
-      <button onClick={() => navigate("/task/list")}>戻る</button>
+      <button onClick={() => navigate(`/project/${task.projectId}`)}>
+        プロジェクトに戻る
+      </button>
     </div>
   );
 };
