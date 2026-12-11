@@ -34,7 +34,11 @@ const Home = () => {
         }}
       ></div>
       <p>{connectionMessage}</p>
+<<<<<<< HEAD
       <button onClick={() => navigate("/project/list")}>スタート</button>
+=======
+      <button onClick={() => navigate("/mypage")}>スタート</button>
+>>>>>>> 33e47e22cf2d56eb0ea5bda441e197835eb2bef8
       <button onClick={() => navigate("/auth/login")}>ログイン</button>
     </>
   );

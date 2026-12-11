@@ -1,23 +1,32 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { useAppData } from "../../../contexts/AppDataContext";
 
-const TaskDetail = () => {
-  const { taskId } = useParams();
+const TaskDetail = ({ taskId: taskIdProp, onClose }) => {
+  const { taskId: routeTaskId } = useParams();
   const navigate = useNavigate();
 
   const { tasks, acceptTask, updateTaskStatus } = useAppData();
 
   const currentUserId = "user-001";
-  const id = Number(taskId);
+  const id = Number(taskIdProp ?? routeTaskId);
 
-  // タスクを検索
   const task = tasks.find((task) => task.taskId === id);
+
+  const closeDetail = () => {
+    if (onClose) {
+      onClose();
+    } else if (task) {
+      navigate(`/project/${task.projectId}`);
+    } else {
+      navigate("/mypage");
+    }
+  };
 
   if (!task) {
     return (
-      <div>
-        <h1>タスクが見つかりません</h1>
-        <button onClick={() => navigate("/task/list")}>タスク一覧に戻る</button>
+      <div className="task-detail-modal">
+        <h2>タスクが見つかりません</h2>
+        <button onClick={closeDetail}>閉じる</button>
       </div>
     );
   }
@@ -28,53 +37,85 @@ const TaskDetail = () => {
   // タスクを引き受ける
   const handleAccept = () => {
     acceptTask(task.taskId, currentUserId);
-    navigate(`/project/${task.projectId}`);
+    closeDetail();
   };
 
   // タスクを完了する
   const handleComplete = () => {
     updateTaskStatus(task.taskId, "done");
-    navigate(`/project/${task.projectId}`);
+    closeDetail();
   };
 
   return (
-    <div>
-      <h1>{task.title}</h1>
-      <div>
-        <h3>説明</h3>
-        <p>{task.description}</p>
+    <div className="task-detail-modal">
+      <h2>{task.title}</h2>
+
+      <div className="task-detail-item">
+        <h3>内容</h3>
+        <p>{task.description || "説明はありません"}</p>
       </div>
-      <div>
+
+      <div className="task-detail-item">
         <h3>想定作業時間</h3>
         <p>
           {task.hours}時間{task.minutes}分
         </p>
       </div>
-      <div>
-        <h3>ポイント数</h3>
-        <p>{task.points}ポイント</p>
-      </div>
-      <div>
-        <h3>状態</h3>
+
+      <div className="task-detail-item">
+        <h3>期限</h3>
         <p>
-          {task.status === "not_started" && "Not started"}
-          {task.status === "in_progress" && "In progress"}
-          {task.status === "done" && "Done"}
+          {task.dueDate
+            ? (() => {
+                const [, month, day] = task.dueDate.split("-").map(Number);
+
+                return `${month}月${day}日`;
+              })()
+            : "未設定"}
         </p>
       </div>
-      {/* 状態によってボタンを変更 */}
-      {isCompleted ? (
-        <p>完了済み</p>
-      ) : isMyTask ? (
-        <button onClick={handleComplete}>完了</button>
-      ) : task.assigneeId === null ? (
-        <button onClick={handleAccept}>引き受ける</button>
-      ) : (
-        <p>他のメンバーが担当しています</p>
-      )}
-      <button onClick={() => navigate(`/project/${task.projectId}`)}>
-        プロジェクトに戻る
-      </button>
+
+      <div className="task-detail-item">
+        <h3>重要度</h3>
+        <p>
+          {"★".repeat(task.importance || 0)}
+          {"☆".repeat(5 - (task.importance || 0))}
+        </p>
+      </div>
+
+      <div className="task-detail-item">
+        <h3>ポイント数</h3>
+        <p>{task.points} pt</p>
+      </div>
+
+      <div className="task-detail-item">
+        <h3>状態</h3>
+        <p>
+          {task.status === "not_started" && "未着手"}
+          {task.status === "in_progress" && "遂行中"}
+          {task.status === "done" && "完了"}
+        </p>
+      </div>
+
+      <div className="task-detail-buttons">
+        {isCompleted ? (
+          <p>完了済み</p>
+        ) : isMyTask ? (
+          <button className="task-complete-button" onClick={handleComplete}>
+            完了
+          </button>
+        ) : task.assigneeId === null ? (
+          <button className="task-accept-button" onClick={handleAccept}>
+            引き受ける
+          </button>
+        ) : (
+          <p>他のメンバーが担当しています</p>
+        )}
+
+        <button className="task-detail-close-button" onClick={closeDetail}>
+          閉じる
+        </button>
+      </div>
     </div>
   );
 };

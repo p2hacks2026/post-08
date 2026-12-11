@@ -20,15 +20,14 @@ const ProjectList = () => {
 
       <div className="project-grid">
         <Grid container rowSpacing={1} columnSpacing={2}>
-          {groups.map((group) => (
-            <div
-              key={group.groupId}
-              onClick={() => navigate(`/group/${group.groupId}`)}
-              style={{ cursor: "pointer" }}
-            >
-              <h2>{group.name}</h2>
-              <p>メンバー：{group.members.join("、")}</p>
-            </div>
+          {projects.map((project) => (
+            <Grid size={6} key={project.projectId}>
+              <ProjectCard
+                id={project.projectId}
+                title={project.title}
+                description={project.description}
+              />
+            </Grid>
           ))}
 
           <Grid size={6}>
@@ -42,8 +41,6 @@ const ProjectList = () => {
           </Grid>
         </Grid>
       </div>
-
-      <button onClick={() => navigate("/group/list")}>グループ一覧</button>
 
       <button onClick={changePage}>戻る</button>
     </div>

@@ -1,0 +1,141 @@
+.task-add-page {
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 25px 20px 110px;
+  color: #273640;
+}
+
+.task-add-page h1 {
+  margin-bottom: 25px;
+}
+
+.task-add-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.task-add-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.task-add-field label {
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.task-add-field input,
+.task-add-field textarea,
+.task-add-field select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #bdcbd3;
+  border-radius: 7px;
+  background: white;
+  font-size: 15px;
+  color: #273640;
+}
+
+.task-add-field textarea {
+  resize: vertical;
+}
+
+.task-time-inputs {
+  display: flex;
+  gap: 20px;
+}
+
+.task-time-inputs div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.task-time-inputs input {
+  width: 90px;
+}
+
+.importance-stars {
+  display: flex;
+  gap: 10px;
+}
+
+.importance-stars button {
+  border: none;
+  background: transparent;
+  color: #c6cdd1;
+  font-size: 34px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.importance-stars button.selected {
+  color: #e9ad36;
+}
+
+.importance-description {
+  margin: 0;
+  font-size: 13px;
+  color: #687780;
+}
+
+.task-points-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 20px;
+  background: #e3edf2;
+  border-radius: 10px;
+}
+
+.task-points-display span {
+  font-size: 14px;
+}
+
+.task-points-display strong {
+  font-size: 32px;
+  color: #16799c;
+}
+
+.task-points-display small {
+  color: #687780;
+}
+
+.task-add-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.task-add-buttons button {
+  padding: 13px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.task-submit-button {
+  background: #159fd0;
+  color: white;
+}
+
+.task-cancel-button {
+  background: #e1e6e9;
+  color: #354653;
+}
+
+@media (max-width: 400px) {
+  .importance-stars {
+    gap: 7px;
+  }
+
+  .importance-stars button {
+    font-size: 30px;
+  }
+}

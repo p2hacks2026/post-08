@@ -1,0 +1,381 @@
+.project-detail {
+  min-height: 100vh;
+  padding-bottom: 100px;
+  background: #e8edf0;
+  color: #273640;
+}
+
+/* ヘッダー */
+.project-header {
+  background: #17232b;
+  color: white;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.project-header h1 {
+  color: white;
+  font-size: 23px;
+  margin: 0;
+  word-break: break-word;
+}
+
+.project-members {
+  display: flex;
+  align-items: center;
+  padding-left: 8px;
+}
+
+.member-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: -8px;
+  border: 2px solid #17232b;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+
+/* メインタブ */
+.project-main-tabs {
+  display: flex;
+  gap: 10px;
+  padding: 12px 15px;
+}
+
+.project-main-tabs button {
+  flex: 1;
+  padding: 12px 5px;
+  border: none;
+  border-radius: 7px;
+  background: #354653;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.project-main-tabs button.active {
+  background: #16799c;
+}
+
+/* タスク状態タブ */
+.project-task-section {
+  padding: 0 15px 30px;
+}
+
+.task-status-tabs {
+  display: flex;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.task-status-tabs button {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 3px;
+  border: none;
+  border-radius: 7px;
+  background: #354653;
+  color: white;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.task-status-tabs button.active {
+  background: #16799c;
+}
+
+/* タスクカード */
+.project-task-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.project-task-card {
+  min-width: 0;
+  min-height: 220px;
+  padding: 15px 10px;
+  border: 1px solid #bac8d0;
+  background: #d3dfe6;
+  color: #273640;
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.task-card-avatar {
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  background: #9675a5;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  align-self: flex-start;
+}
+
+.project-task-card h3 {
+  font-size: 16px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.task-description {
+  font-size: 12px;
+  color: #52616a;
+  overflow-wrap: anywhere;
+}
+
+.task-card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12px;
+  margin-top: auto;
+}
+
+.empty-task {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 40px 10px;
+  color: #667780;
+}
+
+/* タスク追加ボタン */
+.add-task-button {
+  position: fixed;
+  right: max(calc((100vw - 1126px) / 2 + 20px), 20px);
+  bottom: 90px;
+  background: #159fd0;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 15px 22px;
+  font-size: 16px;
+  font-weight: bold;
+  box-shadow: 0 3px 8px #0002;
+  cursor: pointer;
+  z-index: 5;
+}
+
+/* ランキング */
+.project-ranking-section {
+  padding: 5px 15px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.project-ranking-card {
+  background: white;
+  border-radius: 10px;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.ranking-position {
+  font-size: 19px;
+  font-weight: bold;
+  min-width: 35px;
+  text-align: center;
+}
+
+.ranking-avatar-icon {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.ranking-member-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.ranking-member-info h3 {
+  margin: 0 0 12px;
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+
+.ranking-stats {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid #ddd;
+  padding-top: 8px;
+}
+
+.ranking-stats div {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.ranking-stats strong {
+  font-size: 19px;
+}
+
+.ranking-stats span {
+  font-size: 12px;
+  color: #667780;
+}
+
+@media (max-width: 400px) {
+  .project-header h1 {
+    font-size: 19px;
+  }
+
+  .member-avatar {
+    width: 29px;
+    height: 29px;
+  }
+
+  .task-status-tabs button {
+    font-size: 11px;
+  }
+
+  .project-task-card {
+    min-height: 200px;
+  }
+}
+
+/* ポップアップ背景 */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* ポップアップ本体 */
+.modal-content {
+  position: relative;
+  background: #f7f9fa;
+  width: 100%;
+  max-width: 550px;
+  max-height: 85vh;
+  overflow-y: auto;
+  border-radius: 15px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.25);
+}
+
+/* 閉じるボタン */
+.modal-close {
+  position: sticky;
+  top: 8px;
+  float: right;
+  margin: 8px 8px -35px 0;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: #e1e6e9;
+  color: #354653;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 2;
+}
+
+/* タスク詳細 */
+.task-detail-modal {
+  padding: 30px 22px 25px;
+  color: #273640;
+}
+
+.task-detail-modal h2 {
+  font-size: 23px;
+  margin: 0 0 25px;
+  padding-right: 25px;
+  overflow-wrap: anywhere;
+}
+
+.task-detail-item {
+  border-bottom: 1px solid #d9e0e4;
+  padding: 12px 0;
+}
+
+.task-detail-item h3 {
+  font-size: 14px;
+  color: #687780;
+  margin: 0 0 7px;
+}
+
+.task-detail-item p {
+  margin: 0;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.task-detail-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.task-detail-buttons button {
+  padding: 13px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.task-accept-button,
+.task-complete-button {
+  background: #159fd0;
+  color: white;
+}
+
+.task-detail-close-button {
+  background: #e1e6e9;
+  color: #354653;
+}
+
+/* スマートフォン */
+@media (max-width: 500px) {
+  .modal-overlay {
+    padding: 12px;
+  }
+
+  .modal-content {
+    max-height: 90vh;
+  }
+
+  .task-add-page {
+    padding: 25px 18px 30px;
+  }
+
+  .task-add-page h1 {
+    font-size: 22px;
+  }
+}

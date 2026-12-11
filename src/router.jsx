@@ -14,10 +14,8 @@ import ProjectDetail from "./features/project/components/ProjectDetail.jsx";
 import RankingPage from "./features/ranking/pages/RankingPage.jsx";
 import PastRankingPage from "./features/ranking/pages/PastRankingPage.jsx";
 import PastRankingDetailPage from "./features/ranking/pages/PastRankingDetailPage.jsx";
-import GroupList from "./features/group/components/GroupList";
-import GroupAdd from "./features/group/components/GroupAdd";
-import GroupDetail from "./features/group/components/GroupDetail";
-import GroupJoin from "./features/group/components/GroupJoin";
+import MyPage from "./features/mypage/pages/MyPage.jsx";
+import ProjectJoin from "./features/project/components/ProjectJoin";
 
 //認証系(登録とログイン)
 import AuthPage from "./features/auth/pages/AuthPage.jsx";
@@ -40,6 +38,7 @@ export const Router = () => {
           <Route path="/project" element={<ProjectPage />}>
             <Route path="list" element={<ProjectList />} />
             <Route path="add" element={<ProjectAdd />} />
+            <Route path="join" element={<ProjectJoin />} />
             <Route path=":projectId" element={<ProjectDetail />} />
           </Route>
 
@@ -49,12 +48,9 @@ export const Router = () => {
             path="/ranking/history/:projectId"
             element={<PastRankingDetailPage />}
           />
-        </Route>
 
-        <Route path="/group/list" element={<GroupList />} />
-        <Route path="/group/add" element={<GroupAdd />} />
-        <Route path="/group/:groupId" element={<GroupDetail />} />
-        <Route path="/group/join" element={<GroupJoin />} />
+          <Route path="/mypage" element={<MyPage />} />
+        </Route>
 
         <Route path="/auth" element={<AuthPage />}>
           <Route path="login" element={<Login />} />

@@ -1,28 +1,77 @@
 import { createContext, useContext, useState } from "react";
 
-// Contextを作成
 const AppDataContext = createContext(null);
 
-// アプリ全体で共有するデータ
-export const AppDataProvider = ({ children }) => {
-  // プロジェクト一覧
-  const [projects, setProjects] = useState([]);
+// 仮のログインユーザーID
+export const CURRENT_USER_ID = "user-001";
 
-  // タスク一覧
+export const AppDataProvider = ({ children }) => {
+  const [projects, setProjects] = useState([]);
   const [tasks, setTasks] = useState([]);
 
-  // プロジェクトを追加
-  const addProject = (project) => {
-    setProjects((prev) => [
-      ...prev,
-      {
-        ...project,
-        projectId: Date.now(),
-      },
-    ]);
+  // 6桁の入室コードを生成
+  const generateInviteCode = () => {
+    let code;
+
+    do {
+      code = String(Math.floor(Math.random() * 1000000)).padStart(6, "0");
+    } while (projects.some((project) => project.inviteCode === code));
+
+    return code;
   };
 
-  // タスクを追加
+  // プロジェクト追加
+  const addProject = (project) => {
+    const newProject = {
+      ...project,
+      projectId: Date.now(),
+      inviteCode: generateInviteCode(),
+      memberIds: [CURRENT_USER_ID],
+    };
+
+    setProjects((prev) => [...prev, newProject]);
+
+    return newProject;
+  };
+
+  // 入室コードによるプロジェクト参加
+  const joinProjectByCode = (inputCode) => {
+    const code = inputCode.trim();
+
+    const project = projects.find((project) => project.inviteCode === code);
+
+    if (!project) {
+      return {
+        success: false,
+        message: "入室コードが見つかりません。",
+      };
+    }
+
+    if (project.memberIds?.includes(CURRENT_USER_ID)) {
+      return {
+        success: false,
+        message: "すでに参加しているプロジェクトです。",
+      };
+    }
+
+    setProjects((prev) =>
+      prev.map((item) =>
+        item.projectId === project.projectId
+          ? {
+              ...item,
+              memberIds: [...(item.memberIds || []), CURRENT_USER_ID],
+            }
+          : item,
+      ),
+    );
+
+    return {
+      success: true,
+      project,
+    };
+  };
+
+  // タスク追加
   const addTask = (task) => {
     setTasks((prev) => [
       ...prev,
@@ -51,7 +100,7 @@ export const AppDataProvider = ({ children }) => {
     );
   };
 
-  // タスクの状態を変更する
+  // タスク状態変更
   const updateTaskStatus = (taskId, status) => {
     setTasks((prev) =>
       prev.map((task) =>
@@ -66,80 +115,14 @@ export const AppDataProvider = ({ children }) => {
     );
   };
 
-  // グループ一覧
-  const [groups, setGroups] = useState([
-    {
-      groupId: 1,
-      name: "開発チーム",
-      inviteCode: "AB12CD",
-      members: ["田中", "佐藤"],
-    },
-    {
-      groupId: 2,
-      name: "イベント企画",
-      inviteCode: "EF34GH",
-      members: ["鈴木", "高橋", "田中"],
-    },
-  ]);
-
-  // グループを追加
-  const addGroup = (name) => {
-    const inviteCode = Math.random().toString(36).substring(2, 8).toUpperCase();
-
-    setGroups((prev) => [
-      ...prev,
-      {
-        groupId: Date.now(),
-        name,
-        inviteCode,
-        members: ["自分"],
-      },
-    ]);
-  };
-
-  // 招待コードでグループに参加
-  const joinGroup = (inviteCode) => {
-    const targetGroup = groups.find(
-      (group) =>
-        group.inviteCode.toUpperCase() === inviteCode.trim().toUpperCase(),
-    );
-
-    // 招待コードが見つからない
-    if (!targetGroup) {
-      return "not_found";
-    }
-
-    // すでに参加している
-    if (targetGroup.members.includes("自分")) {
-      return "already_joined";
-    }
-
-    // メンバーに追加
-    setGroups((prev) =>
-      prev.map((group) =>
-        group.groupId === targetGroup.groupId
-          ? { ...group, members: [...group.members, "自分"] }
-          : group,
-      ),
-    );
-
-    return "success";
-  };
-
-  // 共有するデータと関数
   const value = {
-    // 既存の値
     projects,
     tasks,
-    groups,
     addProject,
+    joinProjectByCode,
     addTask,
     acceptTask,
     updateTaskStatus,
-    addGroup,
-
-    // 追加
-    joinGroup,
   };
 
   return (
@@ -147,7 +130,4 @@ export const AppDataProvider = ({ children }) => {
   );
 };
 
-// Contextを利用するためのカスタムHook
-export const useAppData = () => {
-  return useContext(AppDataContext);
-};
+export const useAppData = () => useContext(AppDataContext);
