@@ -1,10 +1,25 @@
 import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { supabase } from "../../../lib/supabase";
 import tikara from "../../../assets/tikara.png";
 const Home = () => {
   const navigate = useNavigate();
   const changePageTask = () => navigate("/taskList");
   const changePageProject = () => navigate("/projectList");
+  //確認用
+  const [connectionMessage, setConnectionMessage] = useState("確認中...");
 
+  useEffect(() => {
+    const check = async () => {
+      const { data, error } = await supabase.from("groups").select("*");
+      if (error) {
+        setConnectionMessage(`接続エラー：${error.message}`);
+      } else {
+        setConnectionMessage(`接続成功（groups の件数：${data.length}）`);
+      }
+    };
+    check();
+  }, []);
   return (
     <>
       <h1>漢気！</h1>
@@ -17,6 +32,7 @@ const Home = () => {
           height: "700px",
         }}
       ></div>
+      <p>{connectionMessage}</p>
       <button onClick={() => navigate("/project/list")}>スタート</button>
 
       {/* <button onClick={changePageTask}>タスク一覧</button>

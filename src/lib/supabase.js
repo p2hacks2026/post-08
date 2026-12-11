@@ -1,10 +1,12 @@
 import { createClient } from '@supabase/supabase-js';
 
-const supabaseUrl = process.env.SUPABASE_URL;
-const supabaseAnonKey = process.env.SUPABASE_ANON_KEY;
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+const supabasePublishableKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 
-if (!supabaseUrl || !supabaseAnonKey) {
+if (!supabaseUrl || !supabasePublishableKey) {
   throw new Error('SupabaseのURLまたはキーが環境変数に設定されていません。');
 }
 
-export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+console.log('URL:', import.meta.env.VITE_SUPABASE_URL);//確認用
+
+export const supabase = createClient(supabaseUrl, supabasePublishableKey);
