@@ -3,11 +3,10 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { useAppData } from "../../../contexts/AppDataContext";
 import "./TaskAdd.css";
 
-const TaskAdd = () => {
+const TaskAdd = ({ projectId: projectIdProp, onClose }) => {
   const [searchParams] = useSearchParams();
 
-  // URLからプロジェクトIDを取得
-  const projectId = searchParams.get("projectId");
+  const projectId = projectIdProp ?? searchParams.get("projectId");
 
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
@@ -85,7 +84,11 @@ const TaskAdd = () => {
 
     addTask(newTask);
 
-    navigate(`/project/${projectId}`);
+    if (onClose) {
+      onClose();
+    } else {
+      navigate(`/project/${projectId}`);
+    }
   };
 
   return (
@@ -205,7 +208,13 @@ const TaskAdd = () => {
           <button
             type="button"
             className="task-cancel-button"
-            onClick={() => navigate(`/project/${projectId}`)}
+            onClick={() => {
+              if (onClose) {
+                onClose();
+              } else {
+                navigate(`/project/${projectId}`);
+              }
+            }}
           >
             キャンセル
           </button>

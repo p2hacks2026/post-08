@@ -2,6 +2,8 @@ import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useAppData, CURRENT_USER_ID } from "../../../contexts/AppDataContext";
 import "./ProjectDetail.css";
+import TaskAdd from "../../task/components/TaskAdd";
+import TaskDetail from "../../task/components/TaskDetail";
 
 const ProjectDetail = () => {
   const { projectId } = useParams();
@@ -10,6 +12,8 @@ const ProjectDetail = () => {
 
   const [activeTab, setActiveTab] = useState("tasks");
   const [activeStatus, setActiveStatus] = useState("not_started");
+  const [showTaskAdd, setShowTaskAdd] = useState(false);
+  const [selectedTaskId, setSelectedTaskId] = useState(null);
 
   const project = projects.find((item) => item.projectId === Number(projectId));
 
@@ -145,7 +149,7 @@ const ProjectDetail = () => {
                 <button
                   key={task.taskId}
                   className="project-task-card"
-                  onClick={() => navigate(`/task/${task.taskId}`)}
+                  onClick={() => setSelectedTaskId(task.taskId)}
                 >
                   <div className="task-card-avatar">
                     {task.assigneeId === CURRENT_USER_ID ? "自" : "●"}
@@ -174,11 +178,49 @@ const ProjectDetail = () => {
 
           <button
             className="add-task-button"
-            onClick={() => navigate(`/task/add?projectId=${project.projectId}`)}
+            onClick={() => setShowTaskAdd(true)}
           >
             ＋ タスク追加
           </button>
         </section>
+      )}
+
+      {/* タスク追加ポップアップ */}
+      {showTaskAdd && (
+        <div className="modal-overlay" onClick={() => setShowTaskAdd(false)}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <button
+              className="modal-close"
+              onClick={() => setShowTaskAdd(false)}
+            >
+              ×
+            </button>
+
+            <TaskAdd
+              projectId={project.projectId}
+              onClose={() => setShowTaskAdd(false)}
+            />
+          </div>
+        </div>
+      )}
+
+      {/* タスク詳細ポップアップ */}
+      {selectedTaskId !== null && (
+        <div className="modal-overlay" onClick={() => setSelectedTaskId(null)}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <button
+              className="modal-close"
+              onClick={() => setSelectedTaskId(null)}
+            >
+              ×
+            </button>
+
+            <TaskDetail
+              taskId={selectedTaskId}
+              onClose={() => setSelectedTaskId(null)}
+            />
+          </div>
+        </div>
       )}
 
       {/* ランキング */}

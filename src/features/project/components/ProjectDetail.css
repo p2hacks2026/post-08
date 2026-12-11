@@ -260,3 +260,122 @@
     min-height: 200px;
   }
 }
+
+/* ポップアップ背景 */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* ポップアップ本体 */
+.modal-content {
+  position: relative;
+  background: #f7f9fa;
+  width: 100%;
+  max-width: 550px;
+  max-height: 85vh;
+  overflow-y: auto;
+  border-radius: 15px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.25);
+}
+
+/* 閉じるボタン */
+.modal-close {
+  position: sticky;
+  top: 8px;
+  float: right;
+  margin: 8px 8px -35px 0;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 50%;
+  background: #e1e6e9;
+  color: #354653;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 2;
+}
+
+/* タスク詳細 */
+.task-detail-modal {
+  padding: 30px 22px 25px;
+  color: #273640;
+}
+
+.task-detail-modal h2 {
+  font-size: 23px;
+  margin: 0 0 25px;
+  padding-right: 25px;
+  overflow-wrap: anywhere;
+}
+
+.task-detail-item {
+  border-bottom: 1px solid #d9e0e4;
+  padding: 12px 0;
+}
+
+.task-detail-item h3 {
+  font-size: 14px;
+  color: #687780;
+  margin: 0 0 7px;
+}
+
+.task-detail-item p {
+  margin: 0;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.task-detail-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.task-detail-buttons button {
+  padding: 13px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.task-accept-button,
+.task-complete-button {
+  background: #159fd0;
+  color: white;
+}
+
+.task-detail-close-button {
+  background: #e1e6e9;
+  color: #354653;
+}
+
+/* スマートフォン */
+@media (max-width: 500px) {
+  .modal-overlay {
+    padding: 12px;
+  }
+
+  .modal-content {
+    max-height: 90vh;
+  }
+
+  .task-add-page {
+    padding: 25px 18px 30px;
+  }
+
+  .task-add-page h1 {
+    font-size: 22px;
+  }
+}
