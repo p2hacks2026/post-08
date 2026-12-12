@@ -12,7 +12,7 @@ const MyPage = () => {
   const [userId, setUserId] = useState(null);
   const [profile, setProfile] = useState({
     userName: "",
-    avatarNo: null,   // アイコンの番号（1〜5）
+    avatarNo: null, // アイコンの番号（1〜5）
     introduction: "", // 自己紹介
   });
   const [myGroups, setMyGroups] = useState([]); // [{ groupId, title, memberIds }]
@@ -222,47 +222,48 @@ const MyPage = () => {
           <span>{myGroups.length} groups</span>
         </div>
 
-        {myGroups.length === 0 ? (
-          <div className="mypage-empty">
-            <p>参加しているグループはありません。</p>
-            <p>グループを作成するか、招待コードで参加しましょう。</p>
-          </div>
-        ) : (
-          <div className="mypage-group-grid">
-            {myGroups.map((group) => {
-              const members = group.memberIds;
+        {/* グループリストだけスクロール */}
+        <div className="mypage-group-scroll">
+          {myGroups.length === 0 ? (
+            <div className="mypage-empty">
+              <p>参加しているグループはありません。</p>
+              <p>グループを作成するか、招待コードで参加しましょう。</p>
+            </div>
+          ) : (
+            <div className="mypage-group-grid">
+              {myGroups.map((group) => {
+                const members = group.memberIds;
 
-              return (
-                <button
-                  type="button"
-                  key={group.groupId}
-                  className="mypage-group-card"
-                  onClick={() => navigate(`/group/${group.groupId}`)}
-                >
-                  {/* 所属メンバー */}
-                  <span
-                    className="mypage-group-members"
-                    aria-label={`所属メンバー ${members.length}人`}
+                return (
+                  <button
+                    type="button"
+                    key={group.groupId}
+                    className="mypage-group-card"
+                    onClick={() => navigate(`/group/${group.groupId}`)}
                   >
-                    {members.map((memberId, index) => (
-                      <MemberAvatar
-                        key={memberId}
-                        memberId={memberId}
-                        name={`メンバー ${index + 1}`}
-                        className="room-card-avatar"
-                      />
-                    ))}
-                  </span>
+                    <span
+                      className="mypage-group-members"
+                      aria-label={`所属メンバー ${members.length}人`}
+                    >
+                      {members.map((memberId, index) => (
+                        <MemberAvatar
+                          key={memberId}
+                          memberId={memberId}
+                          name={`メンバー ${index + 1}`}
+                          className="room-card-avatar"
+                        />
+                      ))}
+                    </span>
 
-                  {/* グループ名 */}
-                  <span className="mypage-group-title">{group.title}</span>
+                    <span className="mypage-group-title">{group.title}</span>
 
-                  <span className="mypage-group-enter">グループに入る →</span>
-                </button>
-              );
-            })}
-          </div>
-        )}
+                    <span className="mypage-group-enter">グループに入る →</span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
       </section>
 
       {/* グループ操作 */}
