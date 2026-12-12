@@ -656,3 +656,181 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* ==============================
+   画面の高さに応じたレイアウト調整
+============================== */
+
+/* 高さが小さい画面 */
+@media (max-height: 800px) {
+  .mypage-page {
+    padding-top: 20px;
+  }
+
+  .mypage-heading {
+    margin-bottom: 16px;
+  }
+
+  .mypage-profile {
+    gap: 20px;
+    padding: 16px 22px;
+  }
+
+  .mypage-avatar {
+    width: 76px;
+  }
+
+  .mypage-profile-info > p {
+    margin: 6px 0;
+    line-height: 1.5;
+  }
+
+  .mypage-stats-inline {
+    margin-top: 6px;
+  }
+
+  .mypage-group-section {
+    margin-top: 18px;
+  }
+
+  .mypage-section-heading {
+    margin-bottom: 10px;
+  }
+
+  .mypage-actions {
+    margin: 8px auto;
+    gap: 10px;
+  }
+
+  .mypage-actions button {
+    min-height: 46px;
+    padding: 8px 16px;
+    font-size: 15px;
+  }
+}
+
+/* さらに高さが小さい画面 */
+@media (max-height: 650px) {
+  .mypage-page {
+    padding-top: 10px;
+  }
+
+  .mypage-heading {
+    margin-bottom: 10px;
+  }
+
+  .mypage-profile {
+    gap: 14px;
+    padding: 10px 16px;
+  }
+
+  .mypage-avatar {
+    width: 60px;
+  }
+
+  .mypage-name-row h2 {
+    font-size: 20px;
+  }
+
+  .mypage-profile-info > p {
+    margin: 4px 0;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .mypage-stats-inline {
+    margin-top: 4px;
+    font-size: 12px;
+  }
+
+  .mypage-group-section {
+    margin-top: 10px;
+  }
+
+  .mypage-section-heading {
+    margin-bottom: 6px;
+  }
+
+  .mypage-actions {
+    margin: 5px auto;
+  }
+
+  .mypage-actions button {
+    min-height: 38px;
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+}
+
+/* 参加グループの表示領域を確保 */
+.mypage-group-section {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.mypage-group-scroll {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* 操作ボタンは必要以上に大きくならない */
+.mypage-actions {
+  flex: 0 0 auto;
+}
+
+/* ==============================
+   低い画面：マイページ全体をスクロール
+============================== */
+
+@media (max-height: 500px) {
+  .mypage-page {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    padding-top: 10px;
+    padding-bottom: 12px;
+  }
+
+  .mypage-heading {
+    margin-bottom: 12px;
+  }
+
+  .mypage-profile {
+    flex-shrink: 0;
+    padding: 10px 14px;
+    gap: 12px;
+  }
+
+  .mypage-avatar {
+    width: 52px;
+  }
+
+  .mypage-group-section {
+    flex: none;
+    min-height: auto;
+    margin-top: 14px;
+  }
+
+  .mypage-group-scroll {
+    flex: none;
+    max-height: none;
+    overflow: visible;
+    padding: 4px 2px 8px;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .mypage-actions {
+    flex-shrink: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 12px auto;
+    gap: 8px;
+  }
+
+  .mypage-actions button {
+    min-height: 42px;
+    padding: 8px 6px;
+    font-size: 12px;
+  }
+}
