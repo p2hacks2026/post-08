@@ -6,7 +6,7 @@ import sumi from "../../../assets/sumi.jpg";
 const Home = () => {
   const navigate = useNavigate();
   const changePageTask = () => navigate("/taskList");
-  const changePageProject = () => navigate("/projectList");
+  const changePagegroup = () => navigate("/GroupList");
 
   //確認用
   const [connectionMessage, setConnectionMessage] = useState("確認中...");

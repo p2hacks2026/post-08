@@ -7,15 +7,15 @@ import TaskPage from "./features/task/pages/TaskPage";
 import TaskList from "./features/task/components/TaskList";
 import TaskDetail from "./features/task/components/TaskDetail";
 import TaskAdd from "./features/task/components/TaskAdd";
-import ProjectList from "./features/project/components/ProjectList.jsx";
-import ProjectAdd from "./features/project/components/ProjectAdd";
-import ProjectPage from "./features/project/pages/ProjectPage.jsx";
-import ProjectDetail from "./features/project/components/ProjectDetail.jsx";
+import GroupList from "./features/group/components/GroupList.jsx";
+import GroupAdd from "./features/group/components/GroupAdd";
+import GroupPage from "./features/group/pages/GroupPage.jsx";
+import GroupDetail from "./features/group/components/GroupDetail.jsx";
 import RankingPage from "./features/ranking/pages/RankingPage.jsx";
 import PastRankingPage from "./features/ranking/pages/PastRankingPage.jsx";
 import PastRankingDetailPage from "./features/ranking/pages/PastRankingDetailPage.jsx";
 import MyPage from "./features/mypage/pages/MyPage.jsx";
-import ProjectJoin from "./features/project/components/ProjectJoin";
+import GroupJoin from "./features/group/components/GroupJoin";
 
 //認証系(登録とログイン)
 import AuthPage from "./features/auth/pages/AuthPage.jsx";
@@ -35,17 +35,17 @@ export const Router = () => {
             <Route path=":taskId" element={<TaskDetail />} />
           </Route>
 
-          <Route path="/project" element={<ProjectPage />}>
-            <Route path="list" element={<ProjectList />} />
-            <Route path="add" element={<ProjectAdd />} />
-            <Route path="join" element={<ProjectJoin />} />
-            <Route path=":projectId" element={<ProjectDetail />} />
+          <Route path="/group" element={<GroupPage />}>
+            <Route path="list" element={<GroupList />} />
+            <Route path="add" element={<GroupAdd />} />
+            <Route path="join" element={<GroupJoin />} />
+            <Route path=":groupId" element={<GroupDetail />} />
           </Route>
 
           <Route path="/ranking" element={<RankingPage />} />
           <Route path="/ranking/history" element={<PastRankingPage />} />
           <Route
-            path="/ranking/history/:projectId"
+            path="/ranking/history/:groupId"
             element={<PastRankingDetailPage />}
           />
 

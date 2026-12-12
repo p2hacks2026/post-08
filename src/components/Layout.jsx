@@ -7,8 +7,8 @@ const Layout = () => {
 
   const hideFooterPaths = [
     "/",
-    "/project/list",
-    "/project/add",
+    "/group/list",
+    "/group/add",
     "/auth/login",
     "/auth/signup",
   ];

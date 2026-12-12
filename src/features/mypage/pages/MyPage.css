@@ -125,7 +125,7 @@
   font-size: 1.08em;
 }
 
-.mypage-project-section {
+.mypage-group-section {
   margin-top: clamp(36px, 5vw, 64px);
 }
 
@@ -148,13 +148,13 @@
   letter-spacing: 0.08em;
 }
 
-.mypage-project-grid {
+.mypage-group-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
   gap: clamp(14px, 2vw, 24px);
 }
 
-.mypage-project-card {
+.mypage-group-card {
   min-width: 0;
   min-height: 210px;
   display: flex;
@@ -173,12 +173,12 @@
     box-shadow 160ms ease;
 }
 
-.mypage-project-card:hover {
+.mypage-group-card:hover {
   transform: translateY(-3px);
   box-shadow: 0 10px 22px rgba(34, 28, 25, 0.14);
 }
 
-.mypage-project-members {
+.mypage-group-members {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -186,7 +186,7 @@
   padding-left: 2px;
 }
 
-.mypage-project-members i {
+.mypage-group-members i {
   width: 25px;
   height: 25px;
   margin-left: -4px;
@@ -195,20 +195,20 @@
   flex: 0 0 auto;
 }
 
-.mypage-project-title {
+.mypage-group-title {
   font-size: 19px;
   font-weight: 600;
   overflow-wrap: anywhere;
 }
 
-.mypage-project-description {
+.mypage-group-description {
   color: #5e5653;
   font-size: 13px;
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
 
-.mypage-project-enter {
+.mypage-group-enter {
   margin-top: auto;
   color: #554945;
   font-size: 13px;
@@ -311,22 +311,22 @@
     font-size: 12px;
   }
 
-  .mypage-project-grid {
+  .mypage-group-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
   }
 
-  .mypage-project-card {
+  .mypage-group-card {
     min-height: 168px;
     padding: 14px;
     border-radius: 16px;
   }
 
-  .mypage-project-title {
+  .mypage-group-title {
     font-size: 15px;
   }
 
-  .mypage-project-members i {
+  .mypage-group-members i {
     width: 20px;
     height: 20px;
   }
@@ -350,7 +350,7 @@
     width: 68px;
   }
 
-  .mypage-project-grid {
+  .mypage-group-grid {
     grid-template-columns: 1fr 1fr;
   }
 }

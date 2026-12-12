@@ -1,11 +1,11 @@
-.project-join-page {
+.group-join-page {
   display: flex;
   justify-content: center;
   width: 100%;
   padding: clamp(24px, 5vw, 56px) 20px 40px;
 }
 
-.project-join-card {
+.group-join-card {
   width: min(100%, 520px);
   align-self: flex-start;
   padding: clamp(24px, 5vw, 40px);
@@ -17,33 +17,33 @@
   backdrop-filter: blur(8px);
 }
 
-.project-join-eyebrow {
+.group-join-eyebrow {
   margin-bottom: 10px;
   color: var(--ink-soft);
   font-size: 11px;
   letter-spacing: 0.16em;
 }
 
-.project-join-title {
+.group-join-title {
   margin: 0;
   font-size: clamp(25px, 5vw, 32px);
 }
 
-.project-join-description {
+.group-join-description {
   margin: 14px 0 28px;
   color: var(--ink-soft);
   font-size: 14px;
   line-height: 1.8;
 }
 
-.project-join-form {
+.group-join-form {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 18px;
 }
 
-.project-join-input {
+.group-join-input {
   width: min(100%, 280px);
   min-height: 58px;
   padding: 12px;
@@ -57,23 +57,23 @@
   text-align: center;
 }
 
-.project-join-input::placeholder {
+.group-join-input::placeholder {
   color: #c5bdb7;
 }
 
-.project-join-input:focus {
+.group-join-input:focus {
   border-color: var(--accent);
   outline: none;
   box-shadow: 0 0 0 3px rgba(101, 89, 86, 0.12);
 }
 
-.project-join-error {
+.group-join-error {
   margin: 0;
   color: #c0392b;
   font-size: 13px;
 }
 
-.project-join-button {
+.group-join-button {
   display: inline-flex;
   justify-content: center;
   align-items: center;
@@ -86,39 +86,39 @@
   transition: 0.2s ease;
 }
 
-.project-join-button-primary {
+.group-join-button-primary {
   width: min(100%, 280px);
   background: var(--accent-dark);
   color: #fff;
 }
 
-.project-join-button-primary:hover:not(:disabled) {
+.group-join-button-primary:hover:not(:disabled) {
   background: #574a46;
   transform: translateY(-2px);
 }
 
-.project-join-button:disabled {
+.group-join-button:disabled {
   cursor: not-allowed;
   opacity: 0.45;
 }
 
-.project-join-button-text {
+.group-join-button-text {
   margin-top: 14px;
   background: transparent;
   color: var(--ink-soft);
 }
 
-.project-join-button-text:hover {
+.group-join-button-text:hover {
   color: var(--ink);
   text-decoration: underline;
 }
 
 @media (max-width: 480px) {
-  .project-join-page {
+  .group-join-page {
     padding: 20px 14px 32px;
   }
 
-  .project-join-card {
+  .group-join-card {
     border-radius: 15px;
   }
 }

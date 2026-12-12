@@ -10,11 +10,9 @@ const PastRankingPage = () => {
 
       {rankingHistory.map((item) => (
         <div key={item.id}>
-          <h2>Project {item.projectId}</h2>
+          <h2>group {item.groupId}</h2>
 
-          <button
-            onClick={() => navigate(`/ranking/history/${item.projectId}`)}
-          >
+          <button onClick={() => navigate(`/ranking/history/${item.groupId}`)}>
             ランキングを見る
           </button>
         </div>

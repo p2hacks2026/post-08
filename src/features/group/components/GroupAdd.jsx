@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAppData } from "../../../contexts/AppDataContext";
-import "./ProjectAdd.css";
+import "./GroupAdd.css";
 
-const ProjectAdd = () => {
+const GroupAdd = () => {
   const [title, setTitle] = useState("");
-  const [createdProject, setCreatedProject] = useState(null);
-  const { addProject } = useAppData();
+  const [createdgroup, setCreatedgroup] = useState(null);
+  const { addgroup } = useAppData();
   const navigate = useNavigate();
 
   const handleSubmit = (event) => {
@@ -15,7 +15,7 @@ const ProjectAdd = () => {
     const trimmedTitle = title.trim();
     if (!trimmedTitle) return;
 
-    const newProject = {
+    const newgroup = {
       title: trimmedTitle,
       // 現在は1週間固定。将来的な周期選択に備えてオブジェクトで保持。
       rankingPeriod: {
@@ -24,13 +24,13 @@ const ProjectAdd = () => {
       },
     };
 
-    const created = addProject(newProject);
-    setCreatedProject(created);
+    const created = addgroup(newgroup);
+    setCreatedgroup(created);
   };
 
   const handleCopyInviteCode = async () => {
     try {
-      await navigator.clipboard.writeText(createdProject.inviteCode);
+      await navigator.clipboard.writeText(createdgroup.inviteCode);
       window.alert("入室コードをコピーしました。");
     } catch {
       window.alert(
@@ -39,27 +39,25 @@ const ProjectAdd = () => {
     }
   };
 
-  if (createdProject) {
+  if (createdgroup) {
     return (
-      <main className="project-add-page">
-        <section className="project-add-card project-add-complete">
-          <div className="project-add-complete-mark" aria-hidden="true">
+      <main className="group-add-page">
+        <section className="group-add-card group-add-complete">
+          <div className="group-add-complete-mark" aria-hidden="true">
             ✓
           </div>
-          <p className="project-add-eyebrow">PROJECT CREATED</p>
-          <h1 className="project-add-title">プロジェクトを作成しました</h1>
-          <p className="project-add-description">
+          <p className="group-add-eyebrow">group CREATED</p>
+          <h1 className="group-add-title">プロジェクトを作成しました</h1>
+          <p className="group-add-description">
             以下の入室コードを共有すると、他のメンバーが参加できます。
           </p>
 
-          <div className="project-invite-code-card">
-            <p className="project-invite-project-name">
-              {createdProject.title}
-            </p>
-            <p className="project-invite-label">入室コード</p>
-            <p className="project-invite-code">{createdProject.inviteCode}</p>
+          <div className="group-invite-code-card">
+            <p className="group-invite-group-name">{createdgroup.title}</p>
+            <p className="group-invite-label">入室コード</p>
+            <p className="group-invite-code">{createdgroup.inviteCode}</p>
             <button
-              className="project-add-button project-add-button-primary project-copy-button"
+              className="group-add-button group-add-button-primary group-copy-button"
               type="button"
               onClick={handleCopyInviteCode}
             >
@@ -67,9 +65,9 @@ const ProjectAdd = () => {
             </button>
           </div>
 
-          <p className="project-add-period-note">ランキング集計周期：1週間</p>
+          <p className="group-add-period-note">ランキング集計周期：1週間</p>
           <button
-            className="project-add-button project-add-button-secondary"
+            className="group-add-button group-add-button-secondary"
             type="button"
             onClick={() => navigate("/mypage")}
           >
@@ -81,19 +79,19 @@ const ProjectAdd = () => {
   }
 
   return (
-    <main className="project-add-page">
-      <section className="project-add-card">
-        <p className="project-add-eyebrow">NEW PROJECT</p>
-        <h1 className="project-add-title">プロジェクトを作成</h1>
-        <p className="project-add-description">
+    <main className="group-add-page">
+      <section className="group-add-card">
+        <p className="group-add-eyebrow">NEW group</p>
+        <h1 className="group-add-title">プロジェクトを作成</h1>
+        <p className="group-add-description">
           一緒に取り組むプロジェクトを作成しましょう。
         </p>
 
-        <form className="project-add-form" onSubmit={handleSubmit}>
-          <div className="project-add-field">
-            <label htmlFor="project-title">プロジェクト名</label>
+        <form className="group-add-form" onSubmit={handleSubmit}>
+          <div className="group-add-field">
+            <label htmlFor="group-title">プロジェクト名</label>
             <input
-              id="project-title"
+              id="group-title"
               type="text"
               value={title}
               onChange={(event) => setTitle(event.target.value)}
@@ -103,19 +101,19 @@ const ProjectAdd = () => {
             />
           </div>
 
-          <div className="project-add-field">
-            <span className="project-add-label">ランキング集計周期</span>
-            <div className="project-period-display">
+          <div className="group-add-field">
+            <span className="group-add-label">ランキング集計周期</span>
+            <div className="group-period-display">
               <span>1週間</span>
-              <span className="project-period-fixed">現在固定</span>
+              <span className="group-period-fixed">現在固定</span>
             </div>
-            <p className="project-add-help">
+            <p className="group-add-help">
               ランキングは1週間ごとに集計されます。
             </p>
           </div>
 
           <button
-            className="project-add-button project-add-button-primary"
+            className="group-add-button group-add-button-primary"
             type="submit"
             disabled={!title.trim()}
           >
@@ -124,7 +122,7 @@ const ProjectAdd = () => {
         </form>
 
         <button
-          className="project-add-button project-add-button-text"
+          className="group-add-button group-add-button-text"
           type="button"
           onClick={() => navigate("/mypage")}
         >
@@ -135,4 +133,4 @@ const ProjectAdd = () => {
   );
 };
 
-export default ProjectAdd;
+export default GroupAdd;

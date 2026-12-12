@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Outlet } from "react-router-dom";
 
 const AuthPage = () => {
-  const { projects, addProject } = useAppData();
+  const { Groups, addgroup } = useAppData();
 
   return (
     <div>

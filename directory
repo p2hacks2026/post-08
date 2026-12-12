@@ -13,10 +13,10 @@ src/
 │ │ │ └── TaskAdd.jsx #タスク追加機能
 │ │ ├── hooks/
 │ │ └── useTasks.js #タスク一覧の取得・状態管理
-│ └── project/
+│ └── group/
 │ │ ├── components/
-│ │ │ ├── ProjectList.jsx #プロジェクト一覧の機能
-│ │ │ └── ProjectAdd.jsx #プロジェクト追加機能
+│ │ │ ├── GroupList.jsx #プロジェクト一覧の機能
+│ │ │ └── GroupAdd.jsx #プロジェクト追加機能
 │ │ ├── hooks/
-│ │ └── useProjects.js #プロジェクト一覧の取得・状態管理
+│ │ └── useGroups.js #プロジェクト一覧の取得・状態管理
 └── router.jsx

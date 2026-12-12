@@ -2,7 +2,7 @@
    プロジェクト詳細 全体
 ============================== */
 
-.project-detail {
+.group-detail {
   width: min(100% - 48px, 1440px);
   min-height: 100vh;
   margin: 0 auto;
@@ -14,7 +14,7 @@
    プロジェクトヘッダー
 ============================== */
 
-.project-header {
+.group-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -27,7 +27,7 @@
   backdrop-filter: blur(8px);
 }
 
-.project-header h1 {
+.group-header h1 {
   margin: 0;
   font-size: clamp(24px, 3vw, 36px);
   letter-spacing: 0.06em;
@@ -36,7 +36,7 @@
 
 /* メンバーアイコン */
 
-.project-members {
+.group-members {
   display: flex;
   align-items: center;
   flex-shrink: 0;
@@ -79,14 +79,14 @@
    メインタブ
 ============================== */
 
-.project-main-tabs {
+.group-main-tabs {
   display: flex;
   gap: 12px;
   margin: 30px 0 24px;
   border-bottom: 1px solid var(--line);
 }
 
-.project-main-tabs button {
+.group-main-tabs button {
   position: relative;
   flex: 1;
   padding: 15px 10px;
@@ -102,11 +102,11 @@
     color 150ms ease;
 }
 
-.project-main-tabs button:hover {
+.group-main-tabs button:hover {
   background: rgba(255, 255, 255, 0.8);
 }
 
-.project-main-tabs button.active {
+.group-main-tabs button.active {
   background: var(--accent);
   color: white;
 }
@@ -115,7 +115,7 @@
    タスク一覧
 ============================== */
 
-.project-task-section {
+.group-task-section {
   padding: 0 0 30px;
 }
 
@@ -154,7 +154,7 @@
 
 /* タスクカード一覧 */
 
-.project-task-grid {
+.group-task-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
@@ -162,7 +162,7 @@
 
 /* タスクカード */
 
-.project-task-card {
+.group-task-card {
   min-width: 0;
   min-height: 220px;
   display: flex;
@@ -183,7 +183,7 @@
     background 160ms ease;
 }
 
-.project-task-card:hover {
+.group-task-card:hover {
   transform: translateY(-3px);
   background: white;
   box-shadow: 0 10px 24px rgba(34, 28, 25, 0.13);
@@ -191,7 +191,7 @@
 
 /* タスクカード ヘッダー */
 
-.project-task-card-header {
+.group-task-card-header {
   display: flex;
   align-items: center;
   gap: 13px;
@@ -212,19 +212,19 @@
   font-size: 20px;
 }
 
-.project-task-card-title {
+.group-task-card-title {
   min-width: 0;
   flex: 1;
 }
 
-.project-task-creator {
+.group-task-creator {
   display: block;
   margin-bottom: 4px;
   color: var(--ink-soft);
   font-size: 12px;
 }
 
-.project-task-card-title h3 {
+.group-task-card-title h3 {
   margin: 0;
   font-size: clamp(16px, 1.5vw, 19px);
   line-height: 1.5;
@@ -304,7 +304,7 @@
    ランキング
 ============================== */
 
-.project-ranking-section {
+.group-ranking-section {
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -313,7 +313,7 @@
 
 /* ランキングカード */
 
-.project-ranking-card {
+.group-ranking-card {
   display: flex;
   align-items: center;
   gap: 20px;
@@ -325,7 +325,7 @@
   box-shadow: 0 4px 14px rgba(34, 28, 25, 0.07);
 }
 
-.project-ranking-card:first-child {
+.group-ranking-card:first-child {
   border-color: rgba(170, 132, 64, 0.45);
   background: rgba(255, 250, 235, 0.9);
 }
@@ -626,11 +626,11 @@
 ============================== */
 
 @media (max-width: 900px) {
-  .project-detail {
+  .group-detail {
     width: calc(100% - 36px);
   }
 
-  .project-task-grid {
+  .group-task-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -640,18 +640,18 @@
 ============================== */
 
 @media (max-width: 640px) {
-  .project-detail {
+  .group-detail {
     width: calc(100% - 32px);
     padding-top: 22px;
   }
 
-  .project-header {
+  .group-header {
     padding: 16px;
     gap: 10px;
     border-radius: 14px;
   }
 
-  .project-header h1 {
+  .group-header h1 {
     font-size: 21px;
   }
 
@@ -661,12 +661,12 @@
     font-size: 12px;
   }
 
-  .project-main-tabs {
+  .group-main-tabs {
     gap: 8px;
     margin: 22px 0 18px;
   }
 
-  .project-main-tabs button {
+  .group-main-tabs button {
     padding: 12px 6px;
     font-size: 15px;
   }
@@ -681,12 +681,12 @@
     font-size: 12px;
   }
 
-  .project-task-grid {
+  .group-task-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
   }
 
-  .project-task-card {
+  .group-task-card {
     min-height: 190px;
     padding: 14px;
     gap: 10px;
@@ -699,11 +699,11 @@
     font-size: 16px;
   }
 
-  .project-task-card-title h3 {
+  .group-task-card-title h3 {
     font-size: 15px;
   }
 
-  .project-task-creator {
+  .group-task-creator {
     font-size: 11px;
   }
 
@@ -723,7 +723,7 @@
     font-size: 14px;
   }
 
-  .project-ranking-card {
+  .group-ranking-card {
     gap: 12px;
     padding: 15px;
   }
@@ -770,19 +770,19 @@
 ============================== */
 
 @media (max-width: 380px) {
-  .project-detail {
+  .group-detail {
     width: calc(100% - 24px);
   }
 
-  .project-header {
+  .group-header {
     flex-wrap: wrap;
   }
 
-  .project-header h1 {
+  .group-header h1 {
     font-size: 19px;
   }
 
-  .project-task-grid {
+  .group-task-grid {
     grid-template-columns: 1fr;
   }
 
@@ -790,7 +790,7 @@
     font-size: 11px;
   }
 
-  .project-task-card {
+  .group-task-card {
     min-height: 180px;
   }
 

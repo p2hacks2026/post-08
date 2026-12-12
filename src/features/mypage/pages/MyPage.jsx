@@ -15,14 +15,14 @@ const getMemberColor = (memberId) => {
 };
 
 const MyPage = () => {
-  const { projects, tasks, profile, updateProfile } = useAppData();
+  const { Groups, tasks, profile, updateProfile } = useAppData();
   const navigate = useNavigate();
 
   const [isEditOpen, setIsEditOpen] = useState(false);
 
   // 自分が所属しているルーム
-  const myProjects = projects.filter((project) =>
-    project.memberIds?.includes(CURRENT_USER_ID),
+  const myGroups = Groups.filter((group) =>
+    group.memberIds?.includes(CURRENT_USER_ID),
   );
 
   // 自分が完了したタスク
@@ -90,32 +90,32 @@ const MyPage = () => {
       </section>
 
       {/* 参加ルーム */}
-      <section className="mypage-project-section">
+      <section className="mypage-group-section">
         <div className="mypage-section-heading">
           <h2>参加ルーム</h2>
-          <span>{myProjects.length} rooms</span>
+          <span>{myGroups.length} rooms</span>
         </div>
 
-        {myProjects.length === 0 ? (
+        {myGroups.length === 0 ? (
           <div className="mypage-empty">
             <p>参加しているルームはありません。</p>
             <p>ルームを作成するか、招待コードで参加しましょう。</p>
           </div>
         ) : (
-          <div className="mypage-project-grid">
-            {myProjects.map((project) => {
-              const members = project.memberIds ?? [];
+          <div className="mypage-group-grid">
+            {myGroups.map((group) => {
+              const members = group.memberIds ?? [];
 
               return (
                 <button
                   type="button"
-                  key={project.projectId}
-                  className="mypage-project-card"
-                  onClick={() => navigate(`/project/${project.projectId}`)}
+                  key={group.groupId}
+                  className="mypage-group-card"
+                  onClick={() => navigate(`/group/${group.groupId}`)}
                 >
                   {/* 所属メンバー */}
                   <span
-                    className="mypage-project-members"
+                    className="mypage-group-members"
                     aria-label={`所属メンバー ${members.length}人`}
                   >
                     {members.map((memberId, index) => (
@@ -129,16 +129,9 @@ const MyPage = () => {
                   </span>
 
                   {/* ルーム名 */}
-                  <span className="mypage-project-title">{project.title}</span>
+                  <span className="mypage-group-title">{group.title}</span>
 
-                  {/* 説明 */}
-                  {project.description && (
-                    <span className="mypage-project-description">
-                      {project.description}
-                    </span>
-                  )}
-
-                  <span className="mypage-project-enter">ルームに入室 →</span>
+                  <span className="mypage-group-enter">ルームに入室 →</span>
                 </button>
               );
             })}
@@ -151,7 +144,7 @@ const MyPage = () => {
         <button
           type="button"
           className="mypage-primary-button"
-          onClick={() => navigate("/project/join")}
+          onClick={() => navigate("/group/join")}
         >
           ルーム入室
         </button>
@@ -159,7 +152,7 @@ const MyPage = () => {
         <button
           type="button"
           className="mypage-secondary-button"
-          onClick={() => navigate("/project/add")}
+          onClick={() => navigate("/group/add")}
         >
           ルーム作成
         </button>

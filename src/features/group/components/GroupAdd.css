@@ -1,4 +1,4 @@
-.project-add-page {
+.group-add-page {
   display: flex;
   justify-content: center;
   width: 100%;
@@ -6,7 +6,7 @@
   padding: clamp(24px, 5vw, 56px) 20px 40px;
 }
 
-.project-add-card {
+.group-add-card {
   width: min(100%, 520px);
   align-self: flex-start;
   padding: clamp(24px, 5vw, 40px);
@@ -18,7 +18,7 @@
   backdrop-filter: blur(8px);
 }
 
-.project-add-eyebrow {
+.group-add-eyebrow {
   margin-bottom: 10px;
   color: var(--ink-soft);
   font-family: "Kaisei Decol", "Shippori Mincho", serif;
@@ -27,14 +27,14 @@
   text-align: center;
 }
 
-.project-add-title {
+.group-add-title {
   margin: 0;
   font-size: clamp(25px, 5vw, 32px);
   letter-spacing: 0.02em;
   text-align: center;
 }
 
-.project-add-description {
+.group-add-description {
   margin: 12px 0 32px;
   color: var(--ink-soft);
   font-size: 14px;
@@ -42,26 +42,26 @@
   text-align: center;
 }
 
-.project-add-form {
+.group-add-form {
   display: flex;
   flex-direction: column;
   gap: 24px;
 }
 
-.project-add-field {
+.group-add-field {
   display: flex;
   flex-direction: column;
   gap: 9px;
 }
 
-.project-add-field label,
-.project-add-label {
+.group-add-field label,
+.group-add-label {
   color: var(--ink);
   font-size: 14px;
   font-weight: 600;
 }
 
-.project-add-field input {
+.group-add-field input {
   width: 100%;
   min-height: 48px;
   padding: 12px 14px;
@@ -75,17 +75,17 @@
     box-shadow 0.2s ease;
 }
 
-.project-add-field input::placeholder {
+.group-add-field input::placeholder {
   color: #aaa19b;
 }
 
-.project-add-field input:focus {
+.group-add-field input:focus {
   border-color: var(--accent);
   outline: none;
   box-shadow: 0 0 0 3px rgba(101, 89, 86, 0.12);
 }
 
-.project-period-display {
+.group-period-display {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -98,7 +98,7 @@
   font-size: 14px;
 }
 
-.project-period-fixed {
+.group-period-fixed {
   padding: 3px 9px;
   border-radius: 20px;
   background: #e8e0d8;
@@ -106,14 +106,14 @@
   font-size: 11px;
 }
 
-.project-add-help,
-.project-add-period-note {
+.group-add-help,
+.group-add-period-note {
   color: var(--ink-soft);
   font-size: 12px;
   line-height: 1.7;
 }
 
-.project-add-button {
+.group-add-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -130,37 +130,37 @@
     opacity 0.2s ease;
 }
 
-.project-add-button:active:not(:disabled) {
+.group-add-button:active:not(:disabled) {
   transform: translateY(1px);
 }
 
-.project-add-button-primary {
+.group-add-button-primary {
   width: 100%;
   background: var(--accent-dark);
   color: #fff;
 }
 
-.project-add-button-primary:hover:not(:disabled) {
+.group-add-button-primary:hover:not(:disabled) {
   background: #574a46;
 }
 
-.project-add-button:disabled {
+.group-add-button:disabled {
   cursor: not-allowed;
   opacity: 0.45;
 }
 
-.project-add-button-secondary {
+.group-add-button-secondary {
   width: 100%;
   border-color: #d8d0ca;
   background: #fff;
   color: var(--ink-soft);
 }
 
-.project-add-button-secondary:hover {
+.group-add-button-secondary:hover {
   background: #f5f2ee;
 }
 
-.project-add-button-text {
+.group-add-button-text {
   display: flex;
   margin: 14px auto 0;
   padding: 8px 18px;
@@ -168,16 +168,16 @@
   color: var(--ink-soft);
 }
 
-.project-add-button-text:hover {
+.group-add-button-text:hover {
   color: var(--ink);
   text-decoration: underline;
 }
 
-.project-add-complete {
+.group-add-complete {
   text-align: center;
 }
 
-.project-add-complete-mark {
+.group-add-complete-mark {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -190,7 +190,7 @@
   font-size: 26px;
 }
 
-.project-invite-code-card {
+.group-invite-code-card {
   margin: 28px 0 16px;
   padding: 24px 18px;
   border: 1px solid #e2dcd6;
@@ -198,18 +198,18 @@
   background: #f7f4f0;
 }
 
-.project-invite-project-name {
+.group-invite-group-name {
   margin-bottom: 18px;
   color: var(--ink);
   font-weight: 600;
 }
 
-.project-invite-label {
+.group-invite-label {
   color: var(--ink-soft);
   font-size: 12px;
 }
 
-.project-invite-code {
+.group-invite-code {
   margin: 8px 0 20px;
   color: var(--accent-dark);
   font-size: clamp(28px, 7vw, 40px);
@@ -218,16 +218,16 @@
   overflow-wrap: anywhere;
 }
 
-.project-add-period-note {
+.group-add-period-note {
   margin-bottom: 22px;
 }
 
 @media (max-width: 480px) {
-  .project-add-page {
+  .group-add-page {
     padding: 20px 14px 32px;
   }
 
-  .project-add-card {
+  .group-add-card {
     border-radius: 15px;
   }
 }

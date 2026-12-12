@@ -1,10 +1,10 @@
 import { useAppData } from "../../../contexts/AppDataContext";
 import { useNavigate } from "react-router-dom";
 import Grid from "@mui/material/Grid";
-import ProjectCard from "./ProjectCard";
-import "./ProjectList.css";
+import GroupCard from "./GroupCard";
+import "./GroupList.css";
 
-const ProjectList = () => {
+const GroupList = () => {
   const navigate = useNavigate();
 
   const changePage = () => {
@@ -12,29 +12,26 @@ const ProjectList = () => {
   };
 
   // プロジェクト情報
-  const { projects } = useAppData();
+  const { Groups } = useAppData();
 
   return (
     <div>
       <h1>プロジェクト一覧</h1>
 
-      <div className="project-grid">
+      <div className="group-grid">
         <Grid container rowSpacing={1} columnSpacing={2}>
-          {projects.map((project) => (
-            <Grid size={6} key={project.projectId}>
-              <ProjectCard
-                id={project.projectId}
-                title={project.title}
-                description={project.description}
+          {Groups.map((group) => (
+            <Grid size={6} key={group.groupId}>
+              <groupCard
+                id={group.groupId}
+                title={group.title}
+                description={group.description}
               />
             </Grid>
           ))}
 
           <Grid size={6}>
-            <div
-              className="project-add"
-              onClick={() => navigate("/project/add")}
-            >
+            <div className="group-add" onClick={() => navigate("/group/add")}>
               <span>＋</span>
               <p>新しいプロジェクト</p>
             </div>
@@ -47,4 +44,4 @@ const ProjectList = () => {
   );
 };
 
-export default ProjectList;
+export default GroupList;
