@@ -8,6 +8,15 @@
   margin: 0 auto;
   padding: clamp(24px, 3vw, 42px) 0 120px;
   color: var(--ink);
+  font-family: var(--font-base);
+}
+
+.group-detail,
+.group-detail button,
+.group-detail input,
+.group-detail textarea,
+.group-detail select {
+  font-family: var(--font-base);
 }
 
 /* ==============================
@@ -22,7 +31,7 @@
   padding: 20px 26px;
   border: 1px solid rgba(255, 255, 255, 0.8);
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.76);
+  background: var(--color-button);
   box-shadow: var(--shadow);
   backdrop-filter: blur(8px);
 }
@@ -93,7 +102,7 @@
   border: none;
   border-radius: 10px 10px 0 0;
   background: rgba(255, 255, 255, 0.48);
-  color: var(--ink-soft);
+  color: var(--color-button);
   font-size: 17px;
   font-weight: 600;
   cursor: pointer;
@@ -103,11 +112,11 @@
 }
 
 .group-main-tabs button:hover {
-  background: rgba(255, 255, 255, 0.8);
+  background: var(--color-button-hover);
 }
 
 .group-main-tabs button.active {
-  background: var(--accent);
+  background: var(--color-button-active);
   color: white;
 }
 
@@ -133,7 +142,7 @@
   padding: 13px 10px;
   border: 1px solid rgba(75, 62, 57, 0.2);
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.68);
+  background: var(--color-button);
   color: var(--ink-soft);
   font-size: 14px;
   font-weight: 600;
@@ -146,8 +155,8 @@
 }
 
 .task-status-tabs button.active {
-  border-color: var(--accent);
-  background: var(--accent);
+  border-color: var(--color-button-active);
+  background: var(--color-button-active);
   color: white;
   box-shadow: 0 4px 10px rgba(55, 45, 42, 0.15);
 }
