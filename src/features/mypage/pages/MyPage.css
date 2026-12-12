@@ -1,14 +1,23 @@
+/* マイページ全体 */
 .mypage-page {
   width: min(100% - 48px, 1440px);
+  height: 100%;
+  min-height: 0;
   margin: 0 auto;
-  padding: clamp(24px, 4vw, 56px) 0 48px;
+  padding: clamp(24px, 4vw, 56px) 0 0;
+
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
 
 .mypage-page button {
   font-family: var(--font-base);
 }
 
+/* ページタイトル */
 .mypage-heading {
+  flex-shrink: 0;
   margin-bottom: clamp(24px, 4vw, 44px);
 }
 
@@ -18,7 +27,9 @@
   text-shadow: 0 2px 8px rgba(255, 255, 255, 0.8);
 }
 
+/* プロフィール */
 .mypage-profile {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   gap: clamp(20px, 3vw, 36px);
@@ -30,6 +41,7 @@
   backdrop-filter: blur(8px);
 }
 
+/* プロフィール画像 */
 .mypage-avatar {
   flex: 0 0 auto;
   width: clamp(88px, 11vw, 136px);
@@ -93,7 +105,7 @@
 
 .mypage-edit-link:hover {
   background: var(--accent);
-  color: cav(--color-paper);
+  color: var(--color-paper);
   transform: translateY(-2px);
   box-shadow: 0 4px 10px rgba(55, 45, 42, 0.18);
 }
@@ -129,11 +141,18 @@
   font-size: 1.08em;
 }
 
+/* 参加グループ全体 */
 .mypage-group-section {
-  margin-top: clamp(36px, 5vw, 64px);
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  margin-top: clamp(24px, 4vw, 36px);
 }
 
+/* 参加グループの見出し */
 .mypage-section-heading {
+  flex-shrink: 0;
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -152,10 +171,305 @@
   letter-spacing: 0.08em;
 }
 
+/* グループ一覧だけスクロール */
+.mypage-group-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  padding: 12px 8px 24px 2px;
+
+  overscroll-behavior: contain;
+
+  /* 上下を自然にフェードアウト */
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 10px,
+    black calc(100% - 10px),
+    transparent
+  );
+
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 10px,
+    black calc(100% - 25px),
+    transparent
+  );
+}
+
+.mypage-group-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.mypage-group-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.mypage-group-scroll::-webkit-scrollbar-thumb {
+  background: rgba(85, 73, 69, 0.35);
+  border-radius: 10px;
+}
+
+/* グループカード一覧 */
 .mypage-group-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
   gap: clamp(14px, 2vw, 24px);
+}
+
+/* グループカード */
+.mypage-group-card {
+  min-width: 0;
+  min-height: 210px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 22px;
+  border: 1px solid rgba(55, 45, 42, 0.18);
+  border-radius: 22px;
+  background: rgba(225, 224, 222, 0.88);
+  color: var(--ink);
+  text-align: left;
+  box-shadow: 0 5px 16px rgba(34, 28, 25, 0.09);
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.mypage-group-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(34, 28, 25, 0.14);
+}
+
+.mypage-group-members {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0;
+  padding-left: 2px;
+}
+
+.mypage-group-members i {
+  width: 25px;
+  height: 25px;
+  margin-left: -4px;
+  border: 2px solid #dedbd8;
+  border-radius: 50%;
+  flex: 0 0 auto;
+}
+
+.mypage-group-title {
+  font-size: 19px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.mypage-group-enter {
+  margin-top: auto;
+  color: #554945;
+  font-size: 13px;
+}
+
+/* グループがない場合 */
+.mypage-empty {
+  padding: 32px 20px;
+  border: 1px dashed rgba(55, 45, 42, 0.3);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.mypage-empty p + p {
+  margin: 4px 0 0;
+  font-size: 13px;
+}
+
+/* グループ操作ボタン */
+.mypage-actions {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  width: min(100%, 760px);
+  margin: 16px auto;
+}
+
+.mypage-actions button {
+  min-height: 64px;
+  padding: 14px 24px;
+  border-radius: 13px;
+  font-size: clamp(17px, 2vw, 22px);
+  letter-spacing: 0.08em;
+  transition:
+    transform 150ms ease,
+    background 150ms ease;
+}
+
+.mypage-actions button:hover {
+  transform: translateY(-2px);
+}
+
+.mypage-primary-button {
+  border: 1px solid var(--color-button);
+  background: var(--color-button);
+  color: var(--color-button-text);
+  box-shadow: 0 5px 12px rgba(55, 45, 42, 0.18);
+}
+
+.mypage-primary-button:hover {
+  background: var(--color-button-hover);
+  border-color: var(--color-button-hover);
+}
+
+.mypage-secondary-button {
+  border: 1px solid rgba(55, 45, 42, 0.35);
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--ink);
+}
+
+/* スマートフォン */
+@media (max-width: 640px) {
+  .mypage-page {
+    width: calc(100% - 32px);
+    padding-top: 20px;
+  }
+
+  .mypage-profile {
+    gap: 16px;
+    padding: 18px;
+    border-radius: 17px;
+  }
+
+  .mypage-name-row {
+    gap: 10px;
+  }
+
+  .mypage-edit-link {
+    padding: 7px 11px;
+    font-size: 12px;
+  }
+
+  .mypage-stats-inline {
+    gap: 4px 12px;
+    font-size: 12px;
+  }
+
+  .mypage-group-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .mypage-group-card {
+    min-height: 168px;
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  .mypage-group-title {
+    font-size: 15px;
+  }
+
+  .mypage-group-members i {
+    width: 20px;
+    height: 20px;
+  }
+
+  .mypage-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 12px auto;
+  }
+
+  .mypage-actions button {
+    min-height: 52px;
+    padding: 10px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 380px) {
+  .mypage-profile {
+    align-items: flex-start;
+  }
+
+  .mypage-avatar {
+    width: 68px;
+  }
+}
+
+/* マイページ全体 */
+.mypage-page {
+  width: min(100% - 48px, 1440px);
+  height: 100%;
+  min-height: 0;
+  margin: 0 auto;
+  padding: clamp(24px, 4vw, 56px) 0 0;
+
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ページタイトル */
+.mypage-heading {
+  flex-shrink: 0;
+  margin-bottom: 24px;
+}
+
+/* プロフィール */
+.mypage-profile {
+  flex-shrink: 0;
+}
+
+/* 参加グループ全体 */
+.mypage-group-section {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  margin-top: 32px;
+}
+
+/* 参加グループの見出し */
+.mypage-section-heading {
+  flex-shrink: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+/* グループ一覧だけスクロール */
+.mypage-group-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 2px 6px 16px 2px;
+  overscroll-behavior: contain;
+}
+
+/* グループカード */
+.mypage-group-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  gap: clamp(14px, 2vw, 24px);
+}
+
+/* グループ操作ボタン */
+.mypage-actions {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  width: min(100%, 760px);
+  margin: 16px auto 16px;
 }
 
 .mypage-group-card {
