@@ -50,7 +50,7 @@ export const AppDataProvider = ({ children }) => {
     if (group.memberIds?.includes(CURRENT_USER_ID)) {
       return {
         success: false,
-        message: "すでに参加しているプロジェクトです。",
+        message: "すでに参加しているルームです。",
       };
     }
 
