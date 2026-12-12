@@ -2,7 +2,7 @@ import { useState } from "react";
 import "./MyPageEdit.css";
 
 // 画像の番号（public/zamu/zamu1.jpg 〜 zamu5.jpg）
-const AVATAR_NUMBERS = [1, 2, 3, 4, 5];
+const AVATAR_NUMBERS = [1,2,3,4,5,6,7,8,9,10,11,12];
 
 const MyPageEdit = ({ profile, onSave, onClose }) => {
   const [userName, setUserName] = useState(profile.userName);

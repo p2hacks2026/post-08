@@ -149,7 +149,7 @@
   gap: 8px;
 }
 
-/* 時 ： 分 を横に並べる */
+/* 時：を横に並べる */
 .task-due-time {
   display: flex;
   align-items: center;
