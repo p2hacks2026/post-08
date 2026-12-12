@@ -1,212 +1,362 @@
+/* ==============================
+   プロジェクト詳細 全体
+============================== */
+
 .project-detail {
+  width: min(100% - 48px, 1440px);
   min-height: 100vh;
-  padding-bottom: 100px;
-  background: #e8edf0;
-  color: #273640;
+  margin: 0 auto;
+  padding: clamp(24px, 3vw, 42px) 0 120px;
+  color: var(--ink);
 }
 
-/* ヘッダー */
+/* ==============================
+   プロジェクトヘッダー
+============================== */
+
 .project-header {
-  background: #17232b;
-  color: white;
-  padding: 15px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 20px;
+  padding: 20px 26px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.76);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
 }
 
 .project-header h1 {
-  color: white;
-  font-size: 23px;
   margin: 0;
-  word-break: break-word;
+  font-size: clamp(24px, 3vw, 36px);
+  letter-spacing: 0.06em;
+  overflow-wrap: anywhere;
 }
+
+/* メンバーアイコン */
 
 .project-members {
   display: flex;
   align-items: center;
+  flex-shrink: 0;
   padding-left: 8px;
 }
 
-.member-avatar {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  color: white;
-  display: flex;
+/* メンバーアイコンを囲むボタン */
+.member-avatar-button {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  margin-left: -8px;
-  border: 2px solid #17232b;
-  font-size: 13px;
   flex-shrink: 0;
-}
-
-/* メインタブ */
-.project-main-tabs {
-  display: flex;
-  gap: 10px;
-  padding: 12px 15px;
-}
-
-.project-main-tabs button {
-  flex: 1;
-  padding: 12px 5px;
+  margin-left: -8px;
+  padding: 0;
   border: none;
-  border-radius: 7px;
-  background: #354653;
-  color: white;
-  font-size: 15px;
+  outline: none;
+  background: transparent;
+  border-radius: 50%;
   cursor: pointer;
 }
 
+.member-avatar-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 50%;
+}
+
+.member-avatar-button .member-avatar-image {
+  transition:
+    transform 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.member-avatar-button:hover .member-avatar-image {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 12px rgba(35, 28, 25, 0.3);
+}
+
+/* ==============================
+   メインタブ
+============================== */
+
+.project-main-tabs {
+  display: flex;
+  gap: 12px;
+  margin: 30px 0 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.project-main-tabs button {
+  position: relative;
+  flex: 1;
+  padding: 15px 10px;
+  border: none;
+  border-radius: 10px 10px 0 0;
+  background: rgba(255, 255, 255, 0.48);
+  color: var(--ink-soft);
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 150ms ease,
+    color 150ms ease;
+}
+
+.project-main-tabs button:hover {
+  background: rgba(255, 255, 255, 0.8);
+}
+
 .project-main-tabs button.active {
-  background: #16799c;
+  background: var(--accent);
+  color: white;
+}
+
+/* ==============================
+   タスク一覧
+============================== */
+
+.project-task-section {
+  padding: 0 0 30px;
 }
 
 /* タスク状態タブ */
-.project-task-section {
-  padding: 0 15px 30px;
-}
 
 .task-status-tabs {
   display: flex;
-  gap: 7px;
-  margin-bottom: 12px;
+  gap: 10px;
+  margin-bottom: 24px;
 }
 
 .task-status-tabs button {
   flex: 1;
   min-width: 0;
-  padding: 11px 3px;
-  border: none;
-  border-radius: 7px;
-  background: #354653;
-  color: white;
-  font-size: 13px;
+  padding: 13px 10px;
+  border: 1px solid rgba(75, 62, 57, 0.2);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.68);
+  color: var(--ink-soft);
+  font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
+  transition: all 150ms ease;
+}
+
+.task-status-tabs button:hover {
+  background: white;
 }
 
 .task-status-tabs button.active {
-  background: #16799c;
+  border-color: var(--accent);
+  background: var(--accent);
+  color: white;
+  box-shadow: 0 4px 10px rgba(55, 45, 42, 0.15);
 }
 
-/* タスクカード */
+/* タスクカード一覧 */
+
 .project-task-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 15px;
+  gap: 20px;
 }
+
+/* タスクカード */
 
 .project-task-card {
   min-width: 0;
   min-height: 220px;
-  padding: 15px 10px;
-  border: 1px solid #bac8d0;
-  background: #d3dfe6;
-  color: #273640;
-  text-align: center;
-  cursor: pointer;
   display: flex;
   flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  padding: 22px;
+  border: 1px solid rgba(55, 45, 42, 0.16);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--ink);
+  text-align: left;
+  box-shadow: 0 5px 16px rgba(34, 28, 25, 0.08);
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    background 160ms ease;
+}
+
+.project-task-card:hover {
+  transform: translateY(-3px);
+  background: white;
+  box-shadow: 0 10px 24px rgba(34, 28, 25, 0.13);
+}
+
+/* タスクカード ヘッダー */
+
+.project-task-card-header {
+  display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 13px;
+  width: 100%;
+  text-align: left;
 }
 
 .task-card-avatar {
-  width: 43px;
-  height: 43px;
-  border-radius: 50%;
-  background: #9675a5;
-  color: white;
+  width: 46px;
+  height: 46px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 18px;
-  align-self: flex-start;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #655956;
+  color: white;
+  font-size: 20px;
 }
 
-.project-task-card h3 {
-  font-size: 16px;
+.project-task-card-title {
+  min-width: 0;
+  flex: 1;
+}
+
+.project-task-creator {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
+.project-task-card-title h3 {
   margin: 0;
+  font-size: clamp(16px, 1.5vw, 19px);
+  line-height: 1.5;
   overflow-wrap: anywhere;
 }
+
+/* タスク説明 */
 
 .task-description {
-  font-size: 12px;
-  color: #52616a;
+  margin: 0;
+  color: #625957;
+  font-size: 13px;
+  line-height: 1.7;
   overflow-wrap: anywhere;
 }
 
+/* タスク情報 */
+
 .task-card-info {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  font-size: 12px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 12px;
   margin-top: auto;
+  padding-top: 13px;
+  border-top: 1px solid rgba(55, 45, 42, 0.15);
+  font-size: 13px;
 }
+
+.task-card-info span:nth-child(odd) {
+  color: var(--ink-soft);
+}
+
+.task-card-info span:nth-child(even) {
+  font-weight: 600;
+  text-align: right;
+}
+
+/* タスクなし */
 
 .empty-task {
   grid-column: 1 / -1;
+  padding: 55px 20px;
+  border: 1px dashed rgba(55, 45, 42, 0.3);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.5);
+  color: var(--ink-soft);
   text-align: center;
-  padding: 40px 10px;
-  color: #667780;
 }
 
 /* タスク追加ボタン */
+
 .add-task-button {
   position: fixed;
-  right: max(calc((100vw - 1126px) / 2 + 20px), 20px);
+  right: max(calc((100vw - 1440px) / 2 + 24px), 24px);
   bottom: 90px;
-  background: #159fd0;
-  color: white;
-  border: none;
-  border-radius: 12px;
-  padding: 15px 22px;
-  font-size: 16px;
-  font-weight: bold;
-  box-shadow: 0 3px 8px #0002;
-  cursor: pointer;
   z-index: 5;
+  padding: 15px 26px;
+  border: 1px solid var(--accent-dark);
+  border-radius: 12px;
+  background: var(--accent);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  box-shadow: 0 5px 16px rgba(34, 28, 25, 0.2);
+  cursor: pointer;
+  transition:
+    transform 150ms ease,
+    background 150ms ease;
 }
 
-/* ランキング */
+.add-task-button:hover {
+  transform: translateY(-3px);
+  background: var(--accent-dark);
+}
+
+/* ==============================
+   ランキング
+============================== */
+
 .project-ranking-section {
-  padding: 5px 15px 30px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
+  padding: 5px 0 30px;
 }
+
+/* ランキングカード */
 
 .project-ranking-card {
-  background: white;
-  border-radius: 10px;
-  padding: 15px;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 20px;
   min-width: 0;
+  padding: 20px 26px;
+  border: 1px solid rgba(55, 45, 42, 0.15);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 4px 14px rgba(34, 28, 25, 0.07);
 }
 
+.project-ranking-card:first-child {
+  border-color: rgba(170, 132, 64, 0.45);
+  background: rgba(255, 250, 235, 0.9);
+}
+
+/* 順位 */
+
 .ranking-position {
-  font-size: 19px;
-  font-weight: bold;
-  min-width: 35px;
+  min-width: 55px;
+  color: var(--accent);
+  font-size: 23px;
+  font-weight: 700;
   text-align: center;
 }
 
+/* ランキングアバター */
+
 .ranking-avatar-icon {
-  width: 55px;
-  height: 55px;
-  border-radius: 50%;
-  color: white;
+  width: 58px;
+  height: 58px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 20px;
   flex-shrink: 0;
+  border: 3px solid rgba(55, 45, 42, 0.1);
+  border-radius: 50%;
+  color: white;
+  font-size: 21px;
+  font-weight: 600;
 }
+
+/* メンバー情報 */
 
 .ranking-member-info {
   flex: 1;
@@ -215,117 +365,107 @@
 
 .ranking-member-info h3 {
   margin: 0 0 12px;
-  font-size: 17px;
+  font-size: 19px;
   overflow-wrap: anywhere;
 }
 
+/* ポイント・達成件数 */
+
 .ranking-stats {
   display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  border-top: 1px solid #ddd;
-  padding-top: 8px;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 12px 40px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(55, 45, 42, 0.15);
 }
 
 .ranking-stats div {
   display: flex;
   align-items: baseline;
-  gap: 4px;
+  gap: 5px;
 }
 
 .ranking-stats strong {
-  font-size: 19px;
+  color: var(--accent-dark);
+  font-size: 21px;
 }
 
 .ranking-stats span {
-  font-size: 12px;
-  color: #667780;
+  color: var(--ink-soft);
+  font-size: 13px;
 }
 
-@media (max-width: 400px) {
-  .project-header h1 {
-    font-size: 19px;
-  }
+/* ==============================
+   共通ポップアップ
+============================== */
 
-  .member-avatar {
-    width: 29px;
-    height: 29px;
-  }
-
-  .task-status-tabs button {
-    font-size: 11px;
-  }
-
-  .project-task-card {
-    min-height: 200px;
-  }
-}
-
-/* ポップアップ背景 */
 .modal-overlay {
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background: rgba(0, 0, 0, 0.55);
   display: flex;
   justify-content: center;
   align-items: center;
   padding: 20px;
-  box-sizing: border-box;
+  background: rgba(24, 21, 19, 0.55);
+  backdrop-filter: blur(3px);
 }
 
-/* ポップアップ本体 */
 .modal-content {
   position: relative;
-  background: #f7f9fa;
   width: 100%;
   max-width: 550px;
   max-height: 85vh;
   overflow-y: auto;
-  border-radius: 15px;
-  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 18px;
+  background: #f5f2ed;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
 }
 
-/* 閉じるボタン */
 .modal-close {
   position: sticky;
   top: 8px;
   float: right;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
   margin: 8px 8px -35px 0;
-  width: 32px;
-  height: 32px;
-  border: none;
+  border: 1px solid var(--line);
   border-radius: 50%;
-  background: #e1e6e9;
-  color: #354653;
-  font-size: 24px;
+  background: white;
+  color: var(--ink);
+  font-size: 23px;
   line-height: 1;
   cursor: pointer;
-  z-index: 2;
 }
 
-/* タスク詳細 */
+/* ==============================
+   タスク詳細ポップアップ
+============================== */
+
 .task-detail-modal {
-  padding: 30px 22px 25px;
-  color: #273640;
+  padding: 30px 24px 26px;
+  color: var(--ink);
 }
 
 .task-detail-modal h2 {
-  font-size: 23px;
   margin: 0 0 25px;
   padding-right: 25px;
+  font-size: 24px;
   overflow-wrap: anywhere;
 }
 
 .task-detail-item {
-  border-bottom: 1px solid #d9e0e4;
-  padding: 12px 0;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
 }
 
 .task-detail-item h3 {
-  font-size: 14px;
-  color: #687780;
   margin: 0 0 7px;
+  color: var(--ink-soft);
+  font-size: 14px;
 }
 
 .task-detail-item p {
@@ -342,137 +482,95 @@
 }
 
 .task-detail-buttons button {
-  padding: 13px;
+  padding: 14px;
   border: none;
-  border-radius: 8px;
+  border-radius: 9px;
   font-size: 16px;
-  font-weight: bold;
+  font-weight: 600;
   cursor: pointer;
 }
 
 .task-accept-button,
 .task-complete-button {
-  background: #159fd0;
+  background: var(--accent);
   color: white;
 }
 
 .task-detail-close-button {
-  background: #e1e6e9;
-  color: #354653;
+  background: #e5e0da;
+  color: var(--ink);
 }
 
-/* スマートフォン */
-@media (max-width: 500px) {
-  .modal-overlay {
-    padding: 12px;
-  }
-
-  .modal-content {
-    max-height: 90vh;
-  }
-
-  .task-add-page {
-    padding: 25px 18px 30px;
-  }
-
-  .task-add-page h1 {
-    font-size: 22px;
-  }
-}
-
-.project-task-card-header {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  text-align: left;
-}
-
-.project-task-card-title {
-  min-width: 0;
-}
-
-.project-task-creator {
-  font-size: 13px;
-  color: #52616a;
-}
-
-.project-task-card-title h3 {
-  margin-top: 4px;
-  font-size: 16px;
-  overflow-wrap: anywhere;
-}
-
-.member-avatar {
-  padding: 0;
-  cursor: pointer;
-}
+/* ==============================
+   メンバー一覧ポップアップ
+============================== */
 
 .member-modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.4);
+  z-index: 1000;
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 1000;
+  padding: 20px;
+  background: rgba(24, 21, 19, 0.5);
+  backdrop-filter: blur(3px);
 }
 
 .member-modal {
-  width: 320px;
-  max-width: calc(100% - 40px);
-  background: white;
-  border-radius: 12px;
-  padding: 20px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  width: 360px;
+  max-width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 18px;
+  background: #f5f2ed;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
 }
 
 .member-modal-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 }
 
 .member-modal-header h3 {
   margin: 0;
-  color: #333;
+  font-size: 21px;
 }
 
 .member-modal-header button {
-  border: none;
-  background: none;
-  font-size: 24px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: white;
+  color: var(--ink);
+  font-size: 22px;
   cursor: pointer;
 }
 
 .member-modal-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
 }
 
 .member-modal-item {
   display: flex;
   align-items: center;
   gap: 12px;
-}
-
-.member-modal-item {
+  padding: 10px;
+  border-radius: 10px;
+  color: var(--ink);
   cursor: pointer;
-  padding: 8px;
-  border-radius: 8px;
-}
-
-.member-modal-item {
-  cursor: pointer;
-  padding: 8px;
-  border-radius: 8px;
-  color: #333;
+  transition: background 150ms ease;
 }
 
 .member-modal-item:hover {
-  background-color: #f3f4f6;
+  background: rgba(101, 89, 86, 0.12);
 }
 
 .member-detail {
@@ -484,42 +582,219 @@
 
 .member-detail-back {
   align-self: flex-start;
+  margin-bottom: 24px;
   border: none;
   background: none;
+  color: var(--ink-soft);
   cursor: pointer;
-  color: #555;
-  margin-bottom: 24px;
 }
 
 .member-detail-avatar {
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  background-color: #7c9acb;
-  color: white;
+  width: 76px;
+  height: 76px;
   display: flex;
-  align-items: center;
   justify-content: center;
-  font-size: 28px;
-  font-weight: bold;
+  align-items: center;
   margin-bottom: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: white;
+  font-size: 29px;
+  font-weight: 600;
 }
 
 .member-detail h3 {
   margin: 0 0 24px;
-  color: #333;
 }
 
 .member-total-points {
+  box-sizing: border-box;
   width: 100%;
   display: flex;
   justify-content: space-between;
   padding: 16px;
-  background: #f3f4f6;
-  border-radius: 8px;
-  box-sizing: border-box;
+  border-radius: 10px;
+  background: rgba(101, 89, 86, 0.1);
 }
 
 .member-total-points strong {
-  color: #e09b36;
+  color: #a47b32;
+}
+
+/* ==============================
+   タブレット
+============================== */
+
+@media (max-width: 900px) {
+  .project-detail {
+    width: calc(100% - 36px);
+  }
+
+  .project-task-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ==============================
+   スマートフォン
+============================== */
+
+@media (max-width: 640px) {
+  .project-detail {
+    width: calc(100% - 32px);
+    padding-top: 22px;
+  }
+
+  .project-header {
+    padding: 16px;
+    gap: 10px;
+    border-radius: 14px;
+  }
+
+  .project-header h1 {
+    font-size: 21px;
+  }
+
+  .member-avatar {
+    width: 34px;
+    height: 34px;
+    font-size: 12px;
+  }
+
+  .project-main-tabs {
+    gap: 8px;
+    margin: 22px 0 18px;
+  }
+
+  .project-main-tabs button {
+    padding: 12px 6px;
+    font-size: 15px;
+  }
+
+  .task-status-tabs {
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  .task-status-tabs button {
+    padding: 11px 4px;
+    font-size: 12px;
+  }
+
+  .project-task-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .project-task-card {
+    min-height: 190px;
+    padding: 14px;
+    gap: 10px;
+    border-radius: 13px;
+  }
+
+  .task-card-avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+  }
+
+  .project-task-card-title h3 {
+    font-size: 15px;
+  }
+
+  .project-task-creator {
+    font-size: 11px;
+  }
+
+  .task-description {
+    font-size: 12px;
+  }
+
+  .task-card-info {
+    gap: 6px;
+    font-size: 11px;
+  }
+
+  .add-task-button {
+    right: 16px;
+    bottom: 82px;
+    padding: 13px 19px;
+    font-size: 14px;
+  }
+
+  .project-ranking-card {
+    gap: 12px;
+    padding: 15px;
+  }
+
+  .ranking-position {
+    min-width: 38px;
+    font-size: 17px;
+  }
+
+  .ranking-avatar-icon {
+    width: 45px;
+    height: 45px;
+    font-size: 17px;
+  }
+
+  .ranking-member-info h3 {
+    margin-bottom: 9px;
+    font-size: 16px;
+  }
+
+  .ranking-stats {
+    gap: 8px 18px;
+  }
+
+  .ranking-stats strong {
+    font-size: 17px;
+  }
+
+  .ranking-stats span {
+    font-size: 11px;
+  }
+
+  .modal-overlay {
+    padding: 12px;
+  }
+
+  .modal-content {
+    max-height: 90vh;
+  }
+}
+
+/* ==============================
+   小さいスマートフォン
+============================== */
+
+@media (max-width: 380px) {
+  .project-detail {
+    width: calc(100% - 24px);
+  }
+
+  .project-header {
+    flex-wrap: wrap;
+  }
+
+  .project-header h1 {
+    font-size: 19px;
+  }
+
+  .project-task-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .task-status-tabs button {
+    font-size: 11px;
+  }
+
+  .project-task-card {
+    min-height: 180px;
+  }
+
+  .ranking-stats {
+    gap: 8px 12px;
+  }
 }

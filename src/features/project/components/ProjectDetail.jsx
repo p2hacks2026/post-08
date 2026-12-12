@@ -4,10 +4,11 @@ import { useAppData, CURRENT_USER_ID } from "../../../contexts/AppDataContext";
 import "./ProjectDetail.css";
 import TaskAdd from "../../task/components/TaskAdd";
 import TaskDetail from "../../task/components/TaskDetail";
+import MemberAvatar from "../../../components/MemberAvatar";
 
 const ProjectDetail = () => {
   const { projectId } = useParams();
-  const { projects, tasks } = useAppData();
+  const { projects, tasks, profile } = useAppData();
   const navigate = useNavigate();
 
   const [activeTab, setActiveTab] = useState("tasks");
@@ -54,18 +55,30 @@ const ProjectDetail = () => {
     mine: myTasks,
   };
 
-  // メンバー一覧（仮データ）
-  const memberNames = [
-    "自分",
-    ...(project.members || []).filter((name) => name && name !== "自分"),
-  ].filter((name, index, array) => array.indexOf(name) === index);
+  // プロジェクトのメンバーIDを基準に一覧を作成
+  // memberIds がない場合は自分だけを表示
+  const projectMemberIds = project.memberIds?.length
+    ? project.memberIds
+    : [CURRENT_USER_ID];
+
+  // メンバー名を取得
+  const memberNames = projectMemberIds.map((memberId, index) => {
+    if (memberId === CURRENT_USER_ID) {
+      return profile.userName || "自分";
+    }
+
+    return project.members?.[index] || `メンバー${index + 1}`;
+  });
 
   const colors = ["#9675A5", "#397BAA", "#568A79", "#C69B4C", "#B65F65"];
 
   // ランキング用データ
   const ranking = memberNames
     .map((name, index) => {
-      const memberId = index === 0 ? CURRENT_USER_ID : `member-${index - 1}`;
+      const memberId =
+        projectMemberIds[index] === CURRENT_USER_ID
+          ? CURRENT_USER_ID
+          : projectMemberIds[index];
 
       const completedTasks = projectTasks.filter(
         (task) => task.assigneeId === memberId && task.status === "done",
@@ -100,48 +113,62 @@ const ProjectDetail = () => {
         <h1>{project.title}</h1>
 
         <div className="project-members">
-          {memberNames.map((name, index) => (
+          {projectMemberIds.map((memberId, index) => (
             <button
-              key={index}
-              className="member-avatar"
-              style={{ backgroundColor: colors[index % colors.length] }}
-              title={name}
+              key={memberId}
+              type="button"
+              className="member-avatar-button"
+              title={memberNames[index]}
               onClick={() => setShowMemberList(true)}
             >
-              {name === "自分" ? "自" : name.charAt(0)}
+              <MemberAvatar
+                memberId={memberId}
+                name={memberNames[index]}
+                className="project-detail-avatar"
+              />
             </button>
           ))}
         </div>
 
+        {/* メンバー一覧 */}
         {showMemberList && (
           <div
             className="member-modal-overlay"
-            onClick={() => setShowMemberList(false)}
+            onClick={() => {
+              setShowMemberList(false);
+              setSelectedMember(null);
+            }}
           >
             <div className="member-modal" onClick={(e) => e.stopPropagation()}>
               <div className="member-modal-header">
                 <h3>メンバー一覧</h3>
-                <button onClick={() => setShowMemberList(false)}>×</button>
+                <button
+                  onClick={() => {
+                    setShowMemberList(false);
+                    setSelectedMember(null);
+                  }}
+                >
+                  ×
+                </button>
               </div>
 
               <div className="member-modal-list">
-                {memberNames.map((name, index) => (
+                {projectMemberIds.map((memberId, index) => (
                   <div
                     className="member-modal-item"
-                    key={index}
-                    onClick={() => setSelectedMember(name)}
+                    key={memberId}
+                    onClick={() => setSelectedMember(memberId)}
                   >
-                    <div
-                      className="member-avatar"
-                      style={{ backgroundColor: colors[index % colors.length] }}
-                    >
-                      {name === "自分" ? "自" : name.charAt(0)}
-                    </div>
-                    <span>{name}</span>
+                    <MemberAvatar
+                      memberId={memberId}
+                      name={memberNames[index]}
+                    />
+                    <span>{memberNames[index]}</span>
                   </div>
                 ))}
               </div>
 
+              {/* メンバー詳細 */}
               {selectedMember && (
                 <div className="member-detail">
                   <button
@@ -151,13 +178,15 @@ const ProjectDetail = () => {
                     ← メンバー一覧に戻る
                   </button>
 
-                  <div className="member-detail-avatar">
-                    {selectedMember === "自分"
-                      ? "自"
-                      : selectedMember.charAt(0)}
-                  </div>
+                  <MemberAvatar
+                    memberId={selectedMember}
+                    name={memberNames[projectMemberIds.indexOf(selectedMember)]}
+                    className="member-detail-avatar"
+                  />
 
-                  <h3>{selectedMember}</h3>
+                  <h3>
+                    {memberNames[projectMemberIds.indexOf(selectedMember)]}
+                  </h3>
 
                   <div className="member-total-points">
                     <span>合計ポイント</span>
@@ -296,12 +325,11 @@ const ProjectDetail = () => {
               <div className="ranking-position">{index + 1}位</div>
 
               <div className="ranking-avatar">
-                <div
+                <MemberAvatar
+                  memberId={member.id}
+                  name={member.name}
                   className="ranking-avatar-icon"
-                  style={{ backgroundColor: member.color }}
-                >
-                  {member.name === "自分" ? "自" : member.name.charAt(0)}
-                </div>
+                />
               </div>
 
               <div className="ranking-member-info">

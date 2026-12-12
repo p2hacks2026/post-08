@@ -11,8 +11,8 @@
   --shadow:
     rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --sans: system-ui, "Segoe UI", Roboto, sans-serif;
+  --heading: system-ui, "Segoe UI", Roboto, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
 
   font: 18px/145% var(--sans);
@@ -66,9 +66,43 @@ body {
   box-sizing: border-box;
 }
 
+@import url("https://fonts.googleapis.com/css2?family=Kaisei+Decol&family=Shippori+Mincho:wght@400;500;600;700&display=swap");
+
+:root {
+  font-family: "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
+
+  color: #211d1b;
+  background: #eeece8;
+
+  --ink: #211d1b;
+  --ink-soft: #625957;
+  --paper: rgba(255, 255, 255, 0.88);
+  --accent: #655956;
+  --accent-dark: #403735;
+  --shadow: 0 8px 24px rgba(34, 28, 25, 0.12);
+}
+
+#root {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.54), rgba(255, 255, 255, 0.34)),
+    url("./assets/sumi.jpg");
+
+  background-size: cover;
+  background-position: center top;
+  background-attachment: fixed;
+}
+
 h1,
 h2 {
-  font-family: var(--heading);
+  font-family: "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
   font-weight: 500;
   color: var(--text-h);
 }
@@ -97,7 +131,7 @@ p {
 
 code,
 .counter {
-  font-family: var(--mono);
+  font-family: "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
   display: inline-flex;
   border-radius: 4px;
   color: var(--text-h);

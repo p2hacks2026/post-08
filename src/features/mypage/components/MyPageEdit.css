@@ -85,7 +85,7 @@
   border: 1px solid #ccc;
   border-radius: 7px;
   font-size: 15px;
-  font-family: inherit;
+  font-family: "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
 }
 
 .mypage-edit-field textarea {

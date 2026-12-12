@@ -115,9 +115,23 @@ export const AppDataProvider = ({ children }) => {
     );
   };
 
+  const DEFAULT_PROFILE = {
+    userName: "ユーザー名",
+    introduction: "",
+    imageUrl: "",
+  };
+
+  const [profile, setProfile] = useState(DEFAULT_PROFILE);
+
+  const updateProfile = (newProfile) => {
+    setProfile((prev) => ({ ...prev, ...newProfile }));
+  };
+
   const value = {
     projects,
     tasks,
+    profile,
+    updateProfile,
     addProject,
     joinProjectByCode,
     addTask,

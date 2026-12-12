@@ -2,119 +2,173 @@ import { useState } from "react";
 import { useAppData, CURRENT_USER_ID } from "../../../contexts/AppDataContext";
 import { useNavigate } from "react-router-dom";
 import MyPageEdit from "../components/MyPageEdit";
+import MemberAvatar from "../../../components/MemberAvatar";
+import "./MyPage.css";
+
+const MEMBER_COLORS = ["#ef3340", "#f2c500", "#35b83b", "#2638df", "#a719d2"];
+
+// メンバーIDから色を決定する
+// 同じメンバーは、どのルームでも同じ色になる
+const getMemberColor = (memberId) => {
+  const id = String(memberId);
+  const hash = [...id].reduce((total, char) => total + char.charCodeAt(0), 0);
+
+  return MEMBER_COLORS[hash % MEMBER_COLORS.length];
+};
 
 const MyPage = () => {
-  const { projects, tasks } = useAppData();
+  const { projects, tasks, profile, updateProfile } = useAppData();
   const navigate = useNavigate();
 
   const [isEditOpen, setIsEditOpen] = useState(false);
 
-  const [profile, setProfile] = useState({
-    userName: "ユーザー名",
-    introduction: "",
-    imageUrl: "",
-  });
-
+  // 自分が所属しているルーム
   const myProjects = projects.filter((project) =>
     project.memberIds?.includes(CURRENT_USER_ID),
   );
 
+  // 自分が完了したタスク
   const completedTasks = tasks.filter(
     (task) => task.assigneeId === CURRENT_USER_ID && task.status === "done",
   );
 
+  // 累計ポイント
   const totalPoints = completedTasks.reduce(
     (total, task) => total + Number(task.points || 0),
     0,
   );
 
   const handleProfileSave = (newProfile) => {
-    setProfile(newProfile);
+    updateProfile(newProfile);
     setIsEditOpen(false);
   };
 
   return (
-    <div style={{ padding: "20px", paddingBottom: "90px" }}>
-      <h1>マイページ</h1>
+    <div className="mypage-page">
+      {/* ページタイトル */}
+      <header className="mypage-heading">
+        <h1>マイページ</h1>
+      </header>
 
       {/* プロフィール */}
-      <section style={{ textAlign: "center", margin: "30px 0" }}>
-        <div
-          style={{
-            width: "100px",
-            height: "100px",
-            borderRadius: "50%",
-            background: "#ddd",
-            margin: "0 auto",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            fontSize: "40px",
-            overflow: "hidden",
-          }}
+      <section className="mypage-profile">
+        <button
+          type="button"
+          className="mypage-avatar"
+          onClick={() => setIsEditOpen(true)}
+          aria-label="プロフィールを編集"
         >
           {profile.imageUrl ? (
-            <img
-              src={profile.imageUrl}
-              alt="プロフィール画像"
-              style={{
-                width: "100%",
-                height: "100%",
-                objectFit: "cover",
-              }}
-            />
+            <img src={profile.imageUrl} alt="プロフィール画像" />
           ) : (
-            "👤"
+            <span>{profile.userName.slice(0, 1) || "?"}</span>
           )}
+        </button>
+
+        <div className="mypage-profile-info">
+          <div className="mypage-name-row">
+            <h2>{profile.userName}</h2>
+
+            <button
+              type="button"
+              className="mypage-edit-link"
+              onClick={() => setIsEditOpen(true)}
+            >
+              <span aria-hidden="true">✎</span>
+              プロフィールを編集
+            </button>
+          </div>
+
+          {profile.introduction && <p>{profile.introduction}</p>}
+
+          <div className="mypage-stats-inline">
+            <span>
+              累計貢献：
+              <strong>{totalPoints}pt</strong>
+            </span>
+
+            <span>
+              達成件数：
+              <strong>{completedTasks.length}件</strong>
+            </span>
+          </div>
         </div>
-
-        <h2>{profile.userName}</h2>
-        <p>{profile.introduction}</p>
-
-        <button onClick={() => setIsEditOpen(true)}>プロフィールを編集</button>
       </section>
 
-      {/* 成績 */}
-      <section style={{ display: "flex", gap: "15px" }}>
-        <div style={statStyle}>
-          <p>累積獲得ポイント</p>
-          <h2>{totalPoints} pt</h2>
+      {/* 参加ルーム */}
+      <section className="mypage-project-section">
+        <div className="mypage-section-heading">
+          <h2>参加ルーム</h2>
+          <span>{myProjects.length} rooms</span>
         </div>
-
-        <div style={statStyle}>
-          <p>タスク達成件数</p>
-          <h2>{completedTasks.length} 件</h2>
-        </div>
-      </section>
-
-      {/* プロジェクト一覧 */}
-      <section style={{ marginTop: "35px" }}>
-        <h2>参加プロジェクト</h2>
 
         {myProjects.length === 0 ? (
-          <p>参加しているプロジェクトはありません。</p>
+          <div className="mypage-empty">
+            <p>参加しているルームはありません。</p>
+            <p>ルームを作成するか、招待コードで参加しましょう。</p>
+          </div>
         ) : (
-          myProjects.map((project) => (
-            <div key={project.projectId} style={projectStyle}>
-              <h3>{project.title}</h3>
-              <p>{project.description}</p>
+          <div className="mypage-project-grid">
+            {myProjects.map((project) => {
+              const members = project.memberIds ?? [];
 
-              <button onClick={() => navigate(`/project/${project.projectId}`)}>
-                プロジェクトに入室
-              </button>
-            </div>
-          ))
+              return (
+                <button
+                  type="button"
+                  key={project.projectId}
+                  className="mypage-project-card"
+                  onClick={() => navigate(`/project/${project.projectId}`)}
+                >
+                  {/* 所属メンバー */}
+                  <span
+                    className="mypage-project-members"
+                    aria-label={`所属メンバー ${members.length}人`}
+                  >
+                    {members.map((memberId, index) => (
+                      <MemberAvatar
+                        key={memberId}
+                        memberId={memberId}
+                        name={`メンバー ${index + 1}`}
+                        className="room-card-avatar"
+                      />
+                    ))}
+                  </span>
+
+                  {/* ルーム名 */}
+                  <span className="mypage-project-title">{project.title}</span>
+
+                  {/* 説明 */}
+                  {project.description && (
+                    <span className="mypage-project-description">
+                      {project.description}
+                    </span>
+                  )}
+
+                  <span className="mypage-project-enter">ルームに入室 →</span>
+                </button>
+              );
+            })}
+          </div>
         )}
+      </section>
 
-        <div style={{ display: "flex", gap: "10px", marginTop: "20px" }}>
-          <button onClick={() => navigate("/project/add")}>
-            ＋ プロジェクト追加
-          </button>
+      {/* ルーム操作 */}
+      <section className="mypage-actions">
+        <button
+          type="button"
+          className="mypage-primary-button"
+          onClick={() => navigate("/project/join")}
+        >
+          ルーム入室
+        </button>
 
-          <button onClick={() => navigate("/project/join")}>
-            入室コードで参加
-          </button>
-        </div>
+        <button
+          type="button"
+          className="mypage-secondary-button"
+          onClick={() => navigate("/project/add")}
+        >
+          ルーム作成
+        </button>
       </section>
 
       {/* プロフィール編集ポップアップ */}
@@ -127,21 +181,6 @@ const MyPage = () => {
       )}
     </div>
   );
-};
-
-const statStyle = {
-  flex: 1,
-  background: "#f3f3f3",
-  borderRadius: "10px",
-  padding: "15px",
-  textAlign: "center",
-};
-
-const projectStyle = {
-  border: "1px solid #ddd",
-  borderRadius: "10px",
-  padding: "15px",
-  marginTop: "15px",
 };
 
 export default MyPage;
