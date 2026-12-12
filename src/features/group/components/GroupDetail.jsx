@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { supabase } from "../../../lib/supabase";
+import ContentCopyIcon from "@mui/icons-material/ContentCopy";
 import "./GroupDetail.css";
 import TaskAdd from "../../task/components/TaskAdd";
 import TaskDetail from "../../task/components/TaskDetail";
@@ -106,6 +107,16 @@ const GroupDetail = () => {
   useEffect(() => {
     loadData();
   }, [groupId]);
+
+  // 招待コードをコピーする
+  const handleCopyInviteCode = async () => {
+    try {
+      await navigator.clipboard.writeText(group.invite_code);
+      window.alert("招待コードをコピーしました！");
+    } catch (error) {
+      window.alert("コピーに失敗しました。");
+    }
+  };
 
   // 【追加】グループを削除する（作成者だけがボタンを押せる）
   const handleDeleteGroup = async () => {
@@ -228,16 +239,38 @@ const GroupDetail = () => {
           ))}
         </div>
 
-        {/* 【追加】グループ削除ボタン（作成者だけに表示） */}
-        {group.owner_id === currentUserId && (
-          <button
-            type="button"
-            className="group-delete-button"
-            onClick={handleDeleteGroup}
-          >
-            グループを削除
-          </button>
-        )}
+        {/* 招待コード・グループ削除 */}
+        <div className="group-header-actions">
+          {/* 招待コード */}
+          <div className="group-invite-code">
+            <span>招待コード</span>
+
+            <div className="group-invite-code-content">
+              <strong>{group.invite_code}</strong>
+
+              <button
+                type="button"
+                className="invite-code-copy-button"
+                onClick={handleCopyInviteCode}
+                title="招待コードをコピー"
+                aria-label="招待コードをコピー"
+              >
+                <ContentCopyIcon fontSize="small" />
+              </button>
+            </div>
+          </div>
+
+          {/* グループ削除ボタン */}
+          {group.owner_id === currentUserId && (
+            <button
+              type="button"
+              className="group-delete-button"
+              onClick={handleDeleteGroup}
+            >
+              グループを削除
+            </button>
+          )}
+        </div>
 
         {/* メンバー一覧 */}
         {showMemberList && (
