@@ -86,18 +86,6 @@ const MyPageEdit = ({ profile, onSave, onClose }) => {
             />
           </div>
 
-          <div className="mypage-edit-field">
-            <label htmlFor="introduction">自己紹介</label>
-            <textarea
-              id="introduction"
-              value={introduction}
-              onChange={(e) => setIntroduction(e.target.value)}
-              placeholder="自己紹介を入力してください"
-              rows={4}
-              maxLength={200}
-            />
-          </div>
-
           <div className="mypage-edit-actions">
             <button type="button" className="cancel-button" onClick={onClose}>
               キャンセル
