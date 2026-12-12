@@ -1,0 +1,222 @@
+/* ========================================
+   ホーム画面
+   共通カラー・フォントは tokens.js のCSS変数を使用
+======================================== */
+
+/* ホーム画面では下部の余白をなくす */
+.main-content:has(.home-page) {
+  padding-bottom: 0;
+}
+
+/* ページ全体 */
+.home-page {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  min-height: 100svh;
+  overflow: hidden;
+  padding: 8vh 12px 0;
+  color: var(--color-ink);
+}
+
+/* コンテンツ全体 */
+.home-content {
+  position: relative;
+  width: min(100%, 440px);
+  height: 92svh;
+  min-height: 500px;
+}
+
+/* タイトル */
+.home-title {
+  position: absolute;
+  top: 2%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+
+  margin: 0;
+  padding: 5px 12px;
+  color: var(--color-ink);
+  font-family: var(--font-base);
+  font-size: clamp(34px, 8vw, 48px);
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: 0.12em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* タイトル上下の線 */
+.home-title::before,
+.home-title::after {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--color-ink);
+  content: "";
+}
+
+.home-title::before {
+  top: 0;
+}
+
+.home-title::after {
+  bottom: 0;
+}
+
+/* 侍画像の配置領域 */
+.home-samurai-wrap {
+  position: absolute;
+  top: 48%;
+  left: 44%;
+  transform: translateX(-50%);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 120%;
+  height: 80%;
+  z-index: 1;
+
+  /* 画像を背景になじませる */
+  mix-blend-mode: multiply;
+}
+
+.home-samurai {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+
+  /* 画像を2倍に拡大 */
+  transform: scale(1.5);
+  transform-origin: center bottom;
+}
+
+/* ボタン全体 */
+.home-actions {
+  position: absolute;
+  bottom: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  width: min(92%, 300px);
+  padding: 0;
+}
+
+/* 共通ボタン */
+.home-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 20px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+
+  transition:
+    background-color var(--motion-duration-fast, 150ms) ease,
+    border-color var(--motion-duration-fast, 150ms) ease,
+    transform var(--motion-duration-fast, 150ms) ease,
+    box-shadow var(--motion-duration-fast, 150ms) ease;
+}
+
+/* ホバー */
+.home-button:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card);
+}
+
+/* クリック */
+.home-button:active {
+  transform: translateY(0);
+}
+
+/* キーボード操作時のフォーカス */
+.home-button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* ログインボタン */
+.home-button-primary {
+  background: var(--color-login-button);
+  border-color: var(--color-login-button);
+  color: #ffffff;
+}
+
+.home-button-primary:hover {
+  background: var(--color-login-button-hover);
+  border-color: var(--color-login-button-hover);
+}
+
+.home-button-primary:active {
+  background: var(--color-login-button-active);
+  border-color: var(--color-login-button-active);
+}
+
+/* 新規登録ボタン */
+.home-button-secondary {
+  background: var(--color-paper);
+  border-color: var(--color-login-button);
+  color: var(--color-login-button);
+}
+
+.home-button-secondary:hover {
+  background: var(--color-paper-strong);
+  border-color: var(--color-button-hover);
+}
+
+/* PCサイズ */
+@media (min-width: 700px) {
+  .home-page {
+    padding-top: 28px;
+    padding-bottom: 32px;
+  }
+
+  .home-content {
+    min-height: calc(100svh - 60px);
+  }
+
+  .home-samurai {
+    max-height: min(78svh, 800px);
+  }
+}
+
+/* 高さが小さい画面 */
+@media (max-height: 620px) {
+  .home-page {
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+
+  .home-title {
+    font-size: 30px;
+  }
+
+  .home-samurai {
+    max-height: 48svh;
+  }
+
+  .home-button {
+    min-height: 42px;
+  }
+
+  .home-actions {
+    gap: 7px;
+  }
+}
