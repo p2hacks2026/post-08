@@ -94,6 +94,7 @@ const GroupDetail = () => {
       ...t,
       taskId: t.task_id,
       assigneeId: t.assignee_id,
+      assigneeName: nameById[t.assignee_id] || "担当者不明",
       createdById: t.created_by,
       createdByName: nameById[t.created_by] || "依頼者不明",
       hours: Math.floor((t.estimated_minutes ?? 0) / 60),
@@ -119,7 +120,7 @@ const GroupDetail = () => {
     }
   };
 
-  // 【追加】グループを削除する（作成者だけがボタンを押せる）
+  //グループを削除する（作成者だけがボタンを押せる）
   const handleDeleteGroup = async () => {
     const ok = window.confirm(
       `「${group.group_name}」を削除します。タスクやメンバー情報もすべて消え、元に戻せません。よろしいですか？`,
@@ -156,7 +157,7 @@ const GroupDetail = () => {
   if (!group) {
     return (
       <div className="group-detail">
-        {/* 【変更】ルーム → グループ */}
+        {/* ルーム*/}
         <h2>グループが見つかりません</h2>
         <button onClick={() => navigate("/mypage")}>マイページに戻る</button>
       </div>
@@ -409,13 +410,27 @@ const GroupDetail = () => {
                     </p>
 
                     <div className="task-card-info">
-                      <span>予想所要時間</span>
-                      <span>
-                        {task.hours}時間{task.minutes}分
+                    <span>予想所要時間</span>
+                    <span>
+                      {task.hours}時間{task.minutes}分
+                    </span>
+                    <span>獲得ポイント</span>
+                    <span>{task.points} pt</span>
+
+                    {task.assigneeId && (
+                    <>
+                      <span>担当者</span>
+                      <span className="group-task-assignee">
+                        <MemberAvatar
+                          memberId={task.assigneeId}
+                          name={task.assigneeName}
+                          className="group-task-assignee-avatar"
+                        />
+                        {task.assigneeName}
                       </span>
-                      <span>獲得ポイント</span>
-                      <span>{task.points} pt</span>
-                    </div>
+                    </>
+                  )}
+                  </div>
                   </button>
                 ))
               ) : (
