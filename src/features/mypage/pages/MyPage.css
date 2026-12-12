@@ -4,6 +4,10 @@
   padding: clamp(24px, 4vw, 56px) 0 48px;
 }
 
+.mypage-page button {
+  font-family: var(--font-base);
+}
+
 .mypage-heading {
   margin-bottom: clamp(24px, 4vw, 44px);
 }

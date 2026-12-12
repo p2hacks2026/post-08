@@ -6,6 +6,10 @@
   padding: clamp(24px, 5vw, 56px) 20px 40px;
 }
 
+.group-add-page button {
+  font-family: var(--font-base);
+}
+
 .group-add-card {
   width: min(100%, 520px);
   align-self: flex-start;
