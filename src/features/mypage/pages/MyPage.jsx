@@ -12,7 +12,7 @@ const MyPage = () => {
   const [userId, setUserId] = useState(null);
   const [profile, setProfile] = useState({
     userName: "",
-    avatarNo: null, // アイコンの番号（1〜5）
+    avatarNo: null, // アイコンの番号（1〜12）
     introduction: "", // 自己紹介
   });
   const [myGroups, setMyGroups] = useState([]); // [{ groupId, title, memberIds }]

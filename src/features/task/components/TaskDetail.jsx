@@ -197,7 +197,9 @@ const TaskDetail = ({ taskId, onClose }) => {
           {task.due_date
             ? (() => {
                 const [, month, day] = task.due_date.split("-").map(Number);
-                return `${month}月${day}日`;
+                // 【追加】時刻があれば「HH:MM」で表示（DB は "HH:MM:SS" で返る）
+                const time = task.due_time ? ` ${task.due_time.slice(0, 5)}` : "";
+                return `${month}月${day}日${time}`;
               })()
             : "未設定"}
         </p>

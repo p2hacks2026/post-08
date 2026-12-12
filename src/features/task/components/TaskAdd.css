@@ -140,3 +140,23 @@
     font-size: 30px;
   }
 }
+
+/* 期限：日付と時刻を横に並べる */
+.task-due-inputs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap; /* 画面が狭いときは折り返す */
+  gap: 8px;
+}
+
+/* 時：を横に並べる */
+.task-due-time {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.task-due-time select {
+  min-width: 64px;
+  padding: 6px;
+}
