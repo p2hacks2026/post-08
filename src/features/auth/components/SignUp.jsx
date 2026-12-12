@@ -34,7 +34,7 @@ const SignUp = () => {
       <h1>新規登録</h1>
       <input value={name} onChange={(e) => setName(e.target.value)} placeholder="ユーザー名" />
       <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="メールアドレス" />
-      <h3>パスワードは8文字以上で、大文字・小文字・数字を含めてください"</h3>
+      <h3>パスワードは8文字以上で、小文字・数字を含めてください</h3>
       <PasswordInput value={password} onChange={(e) => setPassword(e.target.value)} />
       <button onClick={signUp}>登録する</button>
       {error && <p>{error}</p>}
