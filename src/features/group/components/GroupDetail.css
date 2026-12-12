@@ -1424,3 +1424,27 @@
     font-size: 17px;
   }
 }
+
+.ranking-countdown {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 12px 0 20px;
+  padding: 14px 18px;
+  background: #fff8e9;
+  border: 1px solid #ead9b5;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.ranking-countdown span {
+  color: #806b4d;
+  font-size: 14px;
+}
+
+.ranking-countdown strong {
+  color: #a77b32;
+  font-size: 20px;
+}

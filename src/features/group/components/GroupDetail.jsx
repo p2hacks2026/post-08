@@ -290,6 +290,21 @@ const GroupDetail = () => {
     rankingPeriod.currentEnd,
   );
 
+  //ランキング集計終了までの残り時間
+  const now = new Date();
+  const remainingMs = Math.max(
+    0,
+    rankingPeriod.currentEnd.getTime() - now.getTime(),
+  );
+
+  const remainingDays = Math.floor(remainingMs / (1000 * 60 * 60 * 24));
+
+  const remainingHours = Math.floor(
+    (remainingMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60),
+  );
+
+  const remainingMinutes = Math.floor((remainingMs % (1000 * 60)) / 1000);
+
   // 前期のランキング（表彰用）
   // 前期のランキング（表彰用）
   const previousRanking = rankingPeriod.hasPrevious
@@ -500,27 +515,27 @@ const GroupDetail = () => {
                     </p>
 
                     <div className="task-card-info">
-                    <span>予想所要時間</span>
-                    <span>
-                      {task.hours}時間{task.minutes}分
-                    </span>
-                    <span>獲得ポイント</span>
-                    <span>{task.points} pt</span>
-
-                    {task.assigneeId && (
-                    <>
-                      <span>担当者</span>
-                      <span className="group-task-assignee">
-                        <MemberAvatar
-                          memberId={task.assigneeId}
-                          name={task.assigneeName}
-                          className="group-task-assignee-avatar"
-                        />
-                        {task.assigneeName}
+                      <span>予想所要時間</span>
+                      <span>
+                        {task.hours}時間{task.minutes}分
                       </span>
-                    </>
-                  )}
-                  </div>
+                      <span>獲得ポイント</span>
+                      <span>{task.points} pt</span>
+
+                      {task.assigneeId && (
+                        <>
+                          <span>担当者</span>
+                          <span className="group-task-assignee">
+                            <MemberAvatar
+                              memberId={task.assigneeId}
+                              name={task.assigneeName}
+                              className="group-task-assignee-avatar"
+                            />
+                            {task.assigneeName}
+                          </span>
+                        </>
+                      )}
+                    </div>
                   </button>
                 ))
               ) : (
@@ -587,6 +602,60 @@ const GroupDetail = () => {
       {/* ランキング */}
       {activeTab === "ranking" && (
         <section className="group-ranking-section">
+          {/* 今期のランキング */}
+          <div className="ranking-current-section">
+            <div className="ranking-current-heading">
+              <h2>今期のランキング</h2>
+            </div>
+
+            <p className="ranking-current-period">
+              {formatDate(rankingPeriod.currentStart)}
+              {" ～ "}
+              {formatDate(
+                new Date(rankingPeriod.currentEnd.getTime() - 86400000),
+              )}
+            </p>
+
+            <div className="ranking-countdown">
+              <span>ランキング集計終了まで</span>
+              <strong>
+                {remainingDays}日 {remainingHours}時間 {remainingMinutes}分
+              </strong>
+            </div>
+
+            {ranking.map((member, index) => (
+              <div className="group-ranking-card" key={member.id}>
+                <div className="ranking-position">{index + 1}位</div>
+
+                <div className="ranking-avatar">
+                  <MemberAvatar
+                    memberId={member.id}
+                    name={member.name}
+                    className="ranking-avatar-icon"
+                  />
+                </div>
+
+                <div className="ranking-member-info">
+                  <h3>{member.name}</h3>
+
+                  <div className="ranking-stats">
+                    <div>
+                      <strong>{member.points}</strong>
+                      <span>pt</span>
+                    </div>
+
+                    <div>
+                      <strong>{member.completedCount}</strong>
+                      <span>件</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+
+            {ranking.length === 0 && <p>ランキングデータがありません。</p>}
+          </div>
+
           {/* 前期の表彰 */}
           <div className="ranking-award-section">
             <div className="ranking-award-heading">
@@ -658,54 +727,6 @@ const GroupDetail = () => {
                 1週間後の表彰をお楽しみに！
               </p>
             )}
-          </div>
-
-          {/* 今期のランキング */}
-          <div className="ranking-current-section">
-            <div className="ranking-current-heading">
-              <h2>今期のランキング</h2>
-              <span>第{rankingPeriod.periodNumber}期</span>
-            </div>
-
-            <p className="ranking-current-period">
-              {formatDate(rankingPeriod.currentStart)}
-              {" ～ "}
-              {formatDate(
-                new Date(rankingPeriod.currentEnd.getTime() - 86400000),
-              )}
-            </p>
-
-            {ranking.map((member, index) => (
-              <div className="group-ranking-card" key={member.id}>
-                <div className="ranking-position">{index + 1}位</div>
-
-                <div className="ranking-avatar">
-                  <MemberAvatar
-                    memberId={member.id}
-                    name={member.name}
-                    className="ranking-avatar-icon"
-                  />
-                </div>
-
-                <div className="ranking-member-info">
-                  <h3>{member.name}</h3>
-
-                  <div className="ranking-stats">
-                    <div>
-                      <strong>{member.points}</strong>
-                      <span>pt</span>
-                    </div>
-
-                    <div>
-                      <strong>{member.completedCount}</strong>
-                      <span>件</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
-
-            {ranking.length === 0 && <p>ランキングデータがありません。</p>}
           </div>
         </section>
       )}
