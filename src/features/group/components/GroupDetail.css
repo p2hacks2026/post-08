@@ -1216,6 +1216,17 @@
   }
 }
 
+.group-task-assignee {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.group-task-assignee .member-avatar {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+}
 /* ==============================
    ランキング表彰
 ============================== */
