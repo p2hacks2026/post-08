@@ -1067,7 +1067,6 @@
   }
 }
 
-
 /* ==============================
    画面の高さに応じたレイアウト調整
 ============================== */
@@ -1215,7 +1214,6 @@
     min-height: auto;
     overflow: visible;
   }
-  
 }
 
 .group-task-assignee {
@@ -1228,4 +1226,201 @@
   width: 24px;
   height: 24px;
   min-width: 24px;
+}
+/* ==============================
+   ランキング表彰
+============================== */
+
+.ranking-award-section {
+  padding: 28px;
+  margin-bottom: 32px;
+  background: #fffdf8;
+  border: 1px solid #eadfc9;
+  border-radius: 18px;
+  text-align: center;
+}
+
+.ranking-award-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.ranking-award-heading span {
+  font-size: 28px;
+}
+
+.ranking-award-heading h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.ranking-award-period {
+  margin: 10px 0;
+  color: #888;
+  font-size: 13px;
+}
+
+.ranking-award-message {
+  margin: 20px 0;
+  font-size: 18px;
+  font-weight: bold;
+  color: #9b783b;
+}
+
+.ranking-podium {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 750px;
+  margin: 24px auto;
+  align-items: end;
+}
+
+.ranking-award-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 10px;
+  border-radius: 14px;
+  background: white;
+  border: 1px solid #e8e2d7;
+  min-width: 0;
+}
+
+.ranking-award-card-1 {
+  order: 2;
+  padding-top: 30px;
+  padding-bottom: 30px;
+  border: 2px solid #d6aa45;
+  background: #fffaf0;
+}
+
+.ranking-award-card-2 {
+  order: 1;
+  border-color: #c5c5c5;
+}
+
+.ranking-award-card-3 {
+  order: 3;
+  border-color: #c69a72;
+}
+
+.ranking-award-medal {
+  font-size: 38px;
+  margin-bottom: 12px;
+}
+
+.ranking-award-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.ranking-award-rank {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #888;
+  font-weight: bold;
+}
+
+.ranking-award-card h3 {
+  margin: 6px 0;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.ranking-award-points {
+  margin: 4px 0 0;
+  font-size: 21px;
+  font-weight: bold;
+}
+
+.ranking-award-points span {
+  font-size: 12px;
+  font-weight: normal;
+}
+
+.ranking-award-footer {
+  margin: 20px 0 0;
+  color: #987b4e;
+  font-weight: bold;
+}
+
+.ranking-award-empty {
+  padding: 30px 10px;
+  color: #888;
+  line-height: 1.8;
+}
+
+/* ==============================
+   今期のランキング
+============================== */
+
+.ranking-current-section {
+  margin-top: 32px;
+}
+
+.ranking-current-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ranking-current-heading h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.ranking-current-heading span {
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: #f1eee8;
+  font-size: 13px;
+}
+
+.ranking-current-period {
+  margin: 8px 0 20px;
+  color: #888;
+  font-size: 13px;
+}
+
+/* スマートフォン */
+@media (max-width: 600px) {
+  .ranking-award-section {
+    padding: 20px 12px;
+  }
+
+  .ranking-podium {
+    gap: 7px;
+  }
+
+  .ranking-award-card {
+    padding: 14px 5px;
+  }
+
+  .ranking-award-card-1 {
+    padding-top: 22px;
+    padding-bottom: 22px;
+  }
+
+  .ranking-award-medal {
+    font-size: 29px;
+  }
+
+  .ranking-award-avatar {
+    width: 48px;
+    height: 48px;
+  }
+
+  .ranking-award-card h3 {
+    font-size: 12px;
+  }
+
+  .ranking-award-points {
+    font-size: 17px;
+  }
 }
