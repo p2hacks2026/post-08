@@ -1,45 +1,158 @@
-import { useState } from "react";
-import { useAppData, CURRENT_USER_ID } from "../../../contexts/AppDataContext";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { supabase } from "../../../lib/supabase";
 import MyPageEdit from "../components/MyPageEdit";
 import MemberAvatar from "../../../components/MemberAvatar";
 import "./MyPage.css";
 
-const MEMBER_COLORS = ["#ef3340", "#f2c500", "#35b83b", "#2638df", "#a719d2"];
-
-const getMemberColor = (memberId) => {
-  const id = String(memberId);
-  const hash = [...id].reduce((total, char) => total + char.charCodeAt(0), 0);
-
-  return MEMBER_COLORS[hash % MEMBER_COLORS.length];
-};
-
 const MyPage = () => {
-  const { Groups, tasks, profile, updateProfile } = useAppData();
   const navigate = useNavigate();
+
+  const [userId, setUserId] = useState(null);
+  const [profile, setProfile] = useState({
+    userName: "",
+    introduction: "",
+    imageUrl: "",
+  });
+  const [myGroups, setMyGroups] = useState([]); // [{ groupId, title, memberIds }]
+  const [totalPoints, setTotalPoints] = useState(0);
+  const [completedCount, setCompletedCount] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   const [isEditOpen, setIsEditOpen] = useState(false);
 
-  // 自分が所属しているルーム
-  const myGroups = Groups.filter((group) =>
-    group.memberIds?.includes(CURRENT_USER_ID),
-  );
+  const loadData = async () => {
+    setLoading(true);
+    setError("");
 
-  // 自分が完了したタスク
-  const completedTasks = tasks.filter(
-    (task) => task.assigneeId === CURRENT_USER_ID && task.status === "done",
-  );
+    // ログイン中のユーザーを取得
+    const { data: userData } = await supabase.auth.getUser();
+    const uid = userData?.user?.id;
 
-  // 累計ポイント
-  const totalPoints = completedTasks.reduce(
-    (total, task) => total + Number(task.points || 0),
-    0,
-  );
+    if (!uid) {
+      // ログインしていなければログイン画面へ
+      setLoading(false);
+      navigate("/auth/login");
+      return;
+    }
+    setUserId(uid);
 
-  const handleProfileSave = (newProfile) => {
-    updateProfile(newProfile);
+    // プロフィール（member テーブルの名前）
+    const { data: memberRow, error: memberError } = await supabase
+      .from("member")
+      .select("member_name")
+      .eq("member_id", uid)
+      .maybeSingle();
+
+    if (memberError) {
+      setError(memberError.message);
+      setLoading(false);
+      return;
+    }
+
+    //プロフィール情報を state にセット
+    setProfile({
+      userName: memberRow?.member_name ?? "",
+      introduction: "", 
+      imageUrl: "",     
+    });
+
+    //自分が参加しているグループを取得
+    const { data: myRows, error: myError } = await supabase
+      .from("group_members")
+      .select("group_id, groups(group_id, group_name)")
+      .eq("member_id", uid);
+
+    if (myError) {
+      setError(myError.message);
+      setLoading(false);
+      return;
+    }
+
+    // 各グループのメンバーをまとめて取得（アイコン表示用）
+    const groupIds = (myRows ?? []).map((row) => row.group_id);
+    let allMembers = [];
+
+    if (groupIds.length > 0) {
+      const { data: memberData, error: allMemberError } = await supabase
+        .from("group_members")
+        .select("group_id, member_id")
+        .in("group_id", groupIds);
+
+      if (allMemberError) {
+        setError(allMemberError.message);
+        setLoading(false);
+        return;
+      }
+      allMembers = memberData ?? [];
+    }
+
+    // 画面で使う形に変換
+    const groups = (myRows ?? []).map((row) => ({
+      groupId: row.group_id,
+      title: row.groups?.group_name ?? "",
+      memberIds: allMembers
+        .filter((m) => m.group_id === row.group_id)
+        .map((m) => m.member_id),
+    }));
+    setMyGroups(groups);
+
+    //自分が完了したタスクから、累計ポイントと件数を計算
+    const { data: doneTasks, error: taskError } = await supabase
+      .from("task")
+      .select("points")
+      .eq("assignee_id", uid)
+      .eq("status", "done");
+
+    if (taskError) {
+      setError(taskError.message);
+      setLoading(false);
+      return;
+    }
+
+    const list = doneTasks ?? [];
+    setCompletedCount(list.length);
+    setTotalPoints(
+      list.reduce((total, task) => total + Number(task.points || 0), 0),
+    );
+
+    setLoading(false);
+  };
+
+  //画面を開いたときに読み込む
+  useEffect(() => {
+    loadData();
+  }, []);
+
+  //プロフィール保存
+  const handleProfileSave = async (newProfile) => {
+    const { error: updateError } = await supabase
+      .from("member")
+      .update({ member_name: newProfile.userName })
+      .eq("member_id", userId);
+
+    if (updateError) {
+      window.alert(updateError.message);
+      return;
+    }
+
+    setProfile((prev) => ({ ...prev, userName: newProfile.userName }));
     setIsEditOpen(false);
   };
+
+  //読み込み中・エラーの表示
+  if (loading) {
+    return <div className="mypage-page">読み込み中...</div>;
+  }
+
+  if (error) {
+    return (
+      <div className="mypage-page">
+        <p>{error}</p>
+      </div>
+    );
+  }
 
   return (
     <div className="mypage-page">
@@ -78,33 +191,34 @@ const MyPage = () => {
           <div className="mypage-stats-inline">
             <span>
               累計貢献：
+              {/* トータルのポイント */}
               <strong>{totalPoints}pt</strong>
             </span>
 
             <span>
               達成件数：
-              <strong>{completedTasks.length}件</strong>
+              <strong>{completedCount}件</strong>
             </span>
           </div>
         </div>
       </section>
 
-      {/* 参加ルーム */}
+      {/* 参加グループ*/}
       <section className="mypage-group-section">
         <div className="mypage-section-heading">
-          <h2>参加ルーム</h2>
-          <span>{myGroups.length} rooms</span>
+          <h2>参加グループ</h2>
+          <span>{myGroups.length} groups</span>
         </div>
 
         {myGroups.length === 0 ? (
           <div className="mypage-empty">
-            <p>参加しているルームはありません。</p>
-            <p>ルームを作成するか、招待コードで参加しましょう。</p>
+            <p>参加しているグループはありません。</p>
+            <p>グループを作成するか、招待コードで参加しましょう。</p>
           </div>
         ) : (
           <div className="mypage-group-grid">
             {myGroups.map((group) => {
-              const members = group.memberIds ?? [];
+              const members = group.memberIds;
 
               return (
                 <button
@@ -128,10 +242,10 @@ const MyPage = () => {
                     ))}
                   </span>
 
-                  {/* ルーム名 */}
+                  {/* グループ名 */}
                   <span className="mypage-group-title">{group.title}</span>
 
-                  <span className="mypage-group-enter">ルームに入室 →</span>
+                  <span className="mypage-group-enter">グループに入る →</span>
                 </button>
               );
             })}
@@ -139,14 +253,14 @@ const MyPage = () => {
         )}
       </section>
 
-      {/* ルーム操作 */}
+      {/* グループ操作 */}
       <section className="mypage-actions">
         <button
           type="button"
           className="mypage-primary-button"
           onClick={() => navigate("/group/join")}
         >
-          ルーム入室
+          グループに参加
         </button>
 
         <button
@@ -154,7 +268,7 @@ const MyPage = () => {
           className="mypage-secondary-button"
           onClick={() => navigate("/group/add")}
         >
-          ルーム作成
+          グループを作成
         </button>
       </section>
 
