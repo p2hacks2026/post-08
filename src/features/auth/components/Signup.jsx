@@ -5,6 +5,8 @@ import { Outlet } from "react-router-dom";
 
 import { supabase } from "../../../lib/supabase";
 
+import "./Auth.css";
+
 const SignUp = () => {
   const navigate = useNavigate();
   const [name, setName] = useState("");
@@ -34,7 +36,9 @@ const SignUp = () => {
     });
     if (error) return setError(error.message);
 
-    const { data: { user } } = await supabase.auth.getUser();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
     const { error: memberError } = await supabase
       .from("member")
       .upsert({ member_id: user.id, member_name: name });
@@ -47,8 +51,16 @@ const SignUp = () => {
     return (
       <div>
         <h1>登録</h1>
-        <input value={name} onChange={(e) => setName(e.target.value)} placeholder="ユーザー名" />
-        <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="メールアドレス" />
+        <input
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          placeholder="ユーザー名"
+        />
+        <input
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          placeholder="メールアドレス"
+        />
         <button onClick={sendCode}>コードを送る</button>
         {error && <p>{error}</p>}
       </div>
@@ -59,7 +71,11 @@ const SignUp = () => {
     <div>
       <h1>登録</h1>
       <p>{email} に届いたコードを入力してください</p>
-      <input value={code} onChange={(e) => setCode(e.target.value)} placeholder="確認コード" />
+      <input
+        value={code}
+        onChange={(e) => setCode(e.target.value)}
+        placeholder="確認コード"
+      />
       <button onClick={verify}>登録する</button>
       <button onClick={() => setSent(false)}>入れ直す</button>
       {error && <p>{error}</p>}

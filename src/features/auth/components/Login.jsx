@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "../../../lib/supabase";
 import PasswordInput from "./PasswordInput";
+import "./Auth.css";
 
 const Login = () => {
   const navigate = useNavigate();
@@ -16,7 +17,10 @@ const Login = () => {
       return setError("メールとパスワードを入力してください");
     }
 
-    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email,
+      password,
+    });
     if (error) return setError(error.message);
 
     const { data: member, error: memberError } = await supabase
@@ -37,9 +41,20 @@ const Login = () => {
   return (
     <div>
       <h1>ログイン</h1>
-      <input value={name} onChange={(e) => setName(e.target.value)} placeholder="ユーザー名" />
-      <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="メールアドレス" />
-      <PasswordInput value={password} onChange={(e) => setPassword(e.target.value)} />
+      <input
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+        placeholder="ユーザー名"
+      />
+      <input
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        placeholder="メールアドレス"
+      />
+      <PasswordInput
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
+      />
       <button onClick={login}>ログイン</button>
       {error && <p>{error}</p>}
     </div>
