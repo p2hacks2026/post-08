@@ -134,3 +134,74 @@
   font-size: 13px;
   margin: 0;
 }
+
+.avatar-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.avatar-option {
+  width: 72px;
+  height: 72px;
+  padding: 0;
+  border: 3px solid transparent;
+  border-radius: 50%;
+  background: #f3f3f3;
+  cursor: pointer;
+  overflow: hidden;
+}
+.avatar-option img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.avatar-option:hover {
+  border-color: #cfcfcf;
+}
+.avatar-option.selected {
+  border-color: #397baa;
+  box-shadow: 0 0 0 2px #397baa33;
+}
+.avatar-current {
+  margin-bottom: 12px;
+}
+/* アイコン選択ボタン */
+.avatar-current-button {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #f3f3f3;
+  cursor: pointer;
+  overflow: visible;
+}
+
+.avatar-current-button img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+.avatar-current-empty {
+  font-size: 14px;
+  color: #888;
+}
+/* アイコンのプラスボタン */
+.avatar-current-plus {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #397baa;
+  color: #fff;
+  font-size: 18px;
+  line-height: 28px;
+  text-align: center;
+}
