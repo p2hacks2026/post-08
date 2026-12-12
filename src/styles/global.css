@@ -55,3 +55,17 @@ body {
     background-attachment: scroll;
   }
 }
+
+/* ==============================
+   画面の高さが小さい場合
+   メイン画面全体をスクロール可能にする
+============================== */
+
+@media (max-height: 500px) {
+  .main-content {
+    overflow-x: hidden;
+    overflow-y: auto;
+    min-height: 0;
+    -webkit-overflow-scrolling: touch;
+  }
+}

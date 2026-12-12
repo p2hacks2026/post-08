@@ -1066,3 +1066,152 @@
     gap: 8px 12px;
   }
 }
+
+/* ==============================
+   画面の高さに応じたレイアウト調整
+============================== */
+
+@media (max-height: 800px) {
+  .group-detail {
+    padding-top: 16px;
+    padding-bottom: 8px;
+  }
+
+  .group-header {
+    padding: 12px 20px;
+    gap: 14px;
+  }
+
+  .group-main-tabs {
+    margin: 16px 0 12px;
+  }
+
+  .group-main-tabs button {
+    padding: 11px 10px;
+  }
+
+  .task-status-tabs {
+    margin-bottom: 10px;
+  }
+
+  .task-status-tabs button {
+    padding: 9px 10px;
+  }
+
+  .group-task-scroll {
+    padding-top: 6px;
+    padding-bottom: 16px;
+  }
+}
+
+/* さらに高さが小さい画面 */
+@media (max-height: 650px) {
+  .group-detail {
+    padding-top: 8px;
+    padding-bottom: 4px;
+  }
+
+  .group-header {
+    padding: 8px 14px;
+    gap: 10px;
+  }
+
+  .group-header h1 {
+    font-size: 22px;
+  }
+
+  .group-main-tabs {
+    margin: 10px 0 8px;
+    gap: 8px;
+  }
+
+  .group-main-tabs button {
+    padding: 8px;
+    font-size: 14px;
+  }
+
+  .task-status-tabs {
+    margin-bottom: 6px;
+  }
+
+  .task-status-tabs button {
+    padding: 7px 6px;
+    font-size: 12px;
+  }
+
+  .group-task-scroll {
+    padding-top: 4px;
+  }
+}
+
+/* スクロール領域を確保 */
+.group-task-section {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.group-task-scroll {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+/* ==============================
+   低い画面：グループ詳細全体をスクロール
+============================== */
+
+@media (max-height: 500px) {
+  .group-page-layout {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .group-detail {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    padding-top: 8px;
+    padding-bottom: 16px;
+  }
+
+  .group-header {
+    flex-shrink: 0;
+    padding: 8px 12px;
+    gap: 8px;
+  }
+
+  .group-main-tabs {
+    flex-shrink: 0;
+    margin: 10px 0;
+  }
+
+  .group-task-section {
+    flex: none;
+    min-height: auto;
+  }
+
+  .task-status-tabs {
+    flex-shrink: 0;
+  }
+
+  .group-task-scroll {
+    flex: none;
+    max-height: none;
+    overflow: visible;
+    padding: 8px 5px;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .add-task-button {
+    position: static;
+    display: block;
+    margin: 12px 0 12px auto;
+  }
+
+  .group-ranking-section {
+    flex: none;
+    min-height: auto;
+    overflow: visible;
+  }
+}
