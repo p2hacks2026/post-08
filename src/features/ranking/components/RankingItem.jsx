@@ -1,6 +1,7 @@
+import MemberAvatar from "../../../components/MemberAvatar";
 import "./RankingItem.css";
 
-const RankingItem = ({ rank, name, score }) => {
+const RankingItem = ({ rank, name, score, memberId, imageUrl }) => {
   const rankClass =
     rank === 1
       ? "ranking-first"
@@ -18,7 +19,16 @@ const RankingItem = ({ rank, name, score }) => {
   return (
     <div className={`ranking-item ${rankClass} ${userClass}`}>
       <p className="ranking-rank">{rankIcon || rank}</p>
+
+      <MemberAvatar
+        memberId={memberId}
+        name={name}
+        imageUrl={imageUrl}
+        className="ranking-avatar"
+      />
+
       <p className="ranking-name">{name}</p>
+
       <p className="ranking-score">{score}</p>
     </div>
   );

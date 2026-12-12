@@ -1,11 +1,19 @@
 import { CURRENT_USER_ID, useAppData } from "../contexts/AppDataContext";
 import "./MemberAvatar.css";
 
-const MemberAvatar = ({ memberId, name = "", className = "", title }) => {
+const MemberAvatar = ({
+  memberId,
+  name = "",
+  imageUrl: suppliedImageUrl,
+  className = "",
+  title,
+}) => {
   const { profile } = useAppData();
 
   const isCurrentUser = memberId === CURRENT_USER_ID;
-  const imageUrl = isCurrentUser ? profile.imageUrl : "";
+
+  const imageUrl = suppliedImageUrl || (isCurrentUser ? profile.imageUrl : "");
+
   const displayName = isCurrentUser ? profile.userName : name;
   const initial = displayName?.trim()?.charAt(0) || "?";
 

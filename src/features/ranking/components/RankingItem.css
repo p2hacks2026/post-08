@@ -1,11 +1,12 @@
 .ranking-item {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 16px 20px;
+  gap: 14px;
   margin-bottom: 12px;
+  padding: 16px 20px;
   border-radius: 12px;
   background-color: #f5f5f5;
+  transition: background-color 0.2s ease;
 }
 
 .ranking-item:hover {
@@ -13,22 +14,34 @@
 }
 
 .ranking-rank {
-  width: 32px;
+  display: inline-flex;
+  flex: 0 0 40px;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
   margin: 0;
-  font-weight: bold;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.72);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
   text-align: center;
 }
 
 .ranking-name {
   flex: 1;
+  min-width: 0;
   margin: 0;
   font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 .ranking-score {
+  flex-shrink: 0;
   margin: 0;
-  font-weight: bold;
   color: #555555;
+  font-weight: 700;
 }
 
 .ranking-first {
@@ -47,6 +60,19 @@
 }
 
 .ranking-me {
-  background-color: #e6f4ea;
   border: 2px solid #81c995;
+  background-color: #e6f4ea;
+}
+
+@media (max-width: 480px) {
+  .ranking-item {
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .ranking-rank {
+    flex-basis: 36px;
+    width: 36px;
+    height: 36px;
+  }
 }

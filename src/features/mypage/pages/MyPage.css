@@ -39,7 +39,7 @@
   background: #241c1a;
   color: #fff;
   font-size: clamp(32px, 5vw, 52px);
-  cursor: pointer;
+  cursor: default;
 }
 
 .mypage-avatar img {
@@ -240,7 +240,6 @@
   min-height: 64px;
   padding: 14px 24px;
   border-radius: 13px;
-  font-family: "Kaisei Decol", "Shippori Mincho", serif;
   font-size: clamp(17px, 2vw, 22px);
   letter-spacing: 0.08em;
   transition:
@@ -278,8 +277,24 @@
   }
 
   .mypage-avatar {
-    width: 82px;
-    border-radius: 22%;
+    flex: 0 0 auto;
+    width: clamp(88px, 11vw, 136px);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+    border-radius: 28%;
+    background: #241c1a;
+    color: #fff;
+    font-size: clamp(32px, 5vw, 52px);
+  }
+
+  .mypage-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
   .mypage-name-row {

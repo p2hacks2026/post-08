@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAppData } from "../../../contexts/AppDataContext";
+import "./ProjectJoin.css";
 
 const ProjectJoin = () => {
   const [inviteCode, setInviteCode] = useState("");
@@ -9,8 +10,8 @@ const ProjectJoin = () => {
   const { joinProjectByCode } = useAppData();
   const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
+  const handleSubmit = (event) => {
+    event.preventDefault();
     setError("");
 
     if (!/^\d{6}$/.test(inviteCode)) {
@@ -25,46 +26,60 @@ const ProjectJoin = () => {
       return;
     }
 
-    // 参加したプロジェクトの詳細画面へ
     navigate(`/project/${result.project.projectId}`);
   };
 
   return (
-    <div style={{ padding: "20px" }}>
-      <h1>プロジェクト入室</h1>
+    <main className="project-join-page">
+      <section className="project-join-card">
+        <p className="project-join-eyebrow">JOIN PROJECT</p>
 
-      <p>共有された6桁の入室コードを入力してください。</p>
+        <h1 className="project-join-title">プロジェクト入室</h1>
 
-      <form onSubmit={handleSubmit}>
-        <input
-          type="text"
-          inputMode="numeric"
-          maxLength={6}
-          value={inviteCode}
-          onChange={(e) => {
-            setInviteCode(e.target.value.replace(/\D/g, "").slice(0, 6));
-            setError("");
-          }}
-          placeholder="例：123456"
-          style={{
-            fontSize: "24px",
-            letterSpacing: "8px",
-            width: "200px",
-            padding: "10px",
-          }}
-        />
+        <p className="project-join-description">
+          共有された6桁の入室コードを入力してください。
+        </p>
 
-        {error && <p style={{ color: "red" }}>{error}</p>}
+        <form className="project-join-form" onSubmit={handleSubmit}>
+          <input
+            className="project-join-input"
+            type="text"
+            inputMode="numeric"
+            maxLength={6}
+            value={inviteCode}
+            onChange={(event) => {
+              setInviteCode(event.target.value.replace(/\D/g, "").slice(0, 6));
+              setError("");
+            }}
+            placeholder="123456"
+            aria-label="6桁の入室コード"
+            required
+          />
 
-        <div style={{ marginTop: "20px" }}>
-          <button type="submit">入室する</button>
-        </div>
-      </form>
+          {error && (
+            <p className="project-join-error" role="alert">
+              {error}
+            </p>
+          )}
 
-      <button onClick={() => navigate("/mypage")} style={{ marginTop: "15px" }}>
-        マイページに戻る
-      </button>
-    </div>
+          <button
+            className="project-join-button project-join-button-primary"
+            type="submit"
+            disabled={inviteCode.length !== 6}
+          >
+            入室する
+          </button>
+        </form>
+
+        <button
+          className="project-join-button project-join-button-text"
+          type="button"
+          onClick={() => navigate("/mypage")}
+        >
+          マイページに戻る
+        </button>
+      </section>
+    </main>
   );
 };
 

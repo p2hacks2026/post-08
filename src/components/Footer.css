@@ -10,14 +10,14 @@
   display: flex;
   justify-content: center;
   align-items: stretch;
+  gap: 0;
 
   background: rgba(242, 241, 239, 0.94);
   border-top: 1px solid rgba(50, 43, 40, 0.18);
   backdrop-filter: blur(12px);
 }
 
-.footer a,
-.footer button {
+.footer-item {
   width: min(50%, 220px);
   min-height: 68px;
 
@@ -28,11 +28,28 @@
   border: 0;
   background: transparent;
   color: #554d4a;
+  text-decoration: none;
 
-  font-family: "Kaisei Decol", "Shippori Mincho", serif;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
 }
 
-.footer a.active {
+.footer-item:hover {
+  background: rgba(101, 89, 86, 0.08);
+}
+
+.footer-item.active {
   color: #3985d6;
-  font-weight: bold;
+}
+
+.footer-icon {
+  width: 26px;
+  height: 26px;
+  display: block;
+}
+
+.footer-item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -4px;
 }

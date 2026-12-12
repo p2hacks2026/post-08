@@ -7,8 +7,6 @@ import "./MyPage.css";
 
 const MEMBER_COLORS = ["#ef3340", "#f2c500", "#35b83b", "#2638df", "#a719d2"];
 
-// メンバーIDから色を決定する
-// 同じメンバーは、どのルームでも同じ色になる
 const getMemberColor = (memberId) => {
   const id = String(memberId);
   const hash = [...id].reduce((total, char) => total + char.charCodeAt(0), 0);
@@ -52,18 +50,14 @@ const MyPage = () => {
 
       {/* プロフィール */}
       <section className="mypage-profile">
-        <button
-          type="button"
-          className="mypage-avatar"
-          onClick={() => setIsEditOpen(true)}
-          aria-label="プロフィールを編集"
-        >
+        {/* プロフィール画像：クリック不可 */}
+        <div className="mypage-avatar">
           {profile.imageUrl ? (
             <img src={profile.imageUrl} alt="プロフィール画像" />
           ) : (
             <span>{profile.userName.slice(0, 1) || "?"}</span>
           )}
-        </button>
+        </div>
 
         <div className="mypage-profile-info">
           <div className="mypage-name-row">
