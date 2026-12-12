@@ -175,14 +175,12 @@ const MyPage = () => {
       {/* プロフィール */}
       <section className="mypage-profile">
         <div className="mypage-avatar">
-          {profile.avatarNo ? (
-            <img
-              src={`/zamu/zamu${profile.avatarNo}.jpg`}
-              alt="プロフィール画像"
-            />
-          ) : (
-            <span>{profile.userName.slice(0, 1) || "?"}</span>
-          )}
+          <MemberAvatar
+            className="mypage-profile-avatar"
+            memberId={userId}
+            name={profile.userName}
+            avatarNo={profile.avatarNo}
+          />
         </div>
 
         <div className="mypage-profile-info">

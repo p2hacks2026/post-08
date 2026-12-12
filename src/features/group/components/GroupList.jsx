@@ -40,11 +40,38 @@ const GroupList = () => {
     }
 
     //画面で使う形に変換
+    // グループID一覧
+    const groupIds = (data ?? [])
+      .filter((row) => row.groups)
+      .map((row) => row.groups.group_id);
+
+    // グループのメンバーを取得
+    let allMembers = [];
+
+    if (groupIds.length > 0) {
+      const { data: memberData, error: memberError } = await supabase
+        .from("group_members")
+        .select("group_id, member_id")
+        .in("group_id", groupIds);
+
+      if (memberError) {
+        setError(memberError.message);
+        setLoading(false);
+        return;
+      }
+
+      allMembers = memberData ?? [];
+    }
+
+    // 画面で使う形に変換
     const list = (data ?? [])
       .filter((row) => row.groups)
       .map((row) => ({
         groupId: row.groups.group_id,
         title: row.groups.group_name,
+        memberIds: allMembers
+          .filter((member) => member.group_id === row.groups.group_id)
+          .map((member) => member.member_id),
       }));
 
     setGroups(list);
@@ -75,7 +102,11 @@ const GroupList = () => {
         <Grid container rowSpacing={1} columnSpacing={2}>
           {groups.map((group) => (
             <Grid size={6} key={group.groupId}>
-              <GroupCard id={group.groupId} title={group.title} />
+              <GroupCard
+                id={group.groupId}
+                title={group.title}
+                memberIds={group.memberIds}
+              />
             </Grid>
           ))}
 

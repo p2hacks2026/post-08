@@ -26,7 +26,13 @@ const TaskList = () => {
     //タスク取得
     const { data, error: taskError } = await supabase
       .from("task")
-      .select("*, assignee:member!task_assignee_id_fkey(member_name)")
+      .select(
+        `
+    *,
+    assignee:member!task_assignee_id_fkey(member_name),
+    creator:member!task_created_by_fkey(member_name)
+  `,
+      )
       .order("due_date", { ascending: true });
 
     if (taskError) {
@@ -40,7 +46,9 @@ const TaskList = () => {
       taskId: t.task_id,
       groupId: t.group_id,
       assigneeId: t.assignee_id,
-      assigneeName: t.assignee?.member_name ?? "", 
+      assigneeName: t.assignee?.member_name ?? "",
+      createdById: t.created_by,
+      createdByName: t.creator?.member_name ?? "依頼者不明",
       importance: t.priority ?? 0,
       hours: Math.floor((t.estimated_minutes ?? 0) / 60),
       minutes: (t.estimated_minutes ?? 0) % 60,

@@ -1,20 +1,54 @@
-import { CURRENT_USER_ID, useAppData } from "../contexts/AppDataContext";
+import { useEffect, useState } from "react";
+import { supabase } from "../lib/supabase";
 import "./MemberAvatar.css";
 
 const MemberAvatar = ({
   memberId,
   name = "",
-  imageUrl: suppliedImageUrl,
+  avatarNo,
   className = "",
   title,
 }) => {
-  const { profile } = useAppData();
+  const [loadedAvatarNo, setLoadedAvatarNo] = useState(avatarNo ?? null);
+  const [displayName, setDisplayName] = useState(name);
 
-  const isCurrentUser = memberId === CURRENT_USER_ID;
+  useEffect(() => {
+    // avatarNoが直接渡されている場合は取得不要
+    if (avatarNo !== undefined) {
+      setLoadedAvatarNo(avatarNo);
+      setDisplayName(name);
+      return;
+    }
 
-  const imageUrl = suppliedImageUrl || (isCurrentUser ? profile.imageUrl : "");
+    if (!memberId) return;
 
-  const displayName = isCurrentUser ? profile.userName : name;
+    let cancelled = false;
+
+    const loadMember = async () => {
+      const { data, error } = await supabase
+        .from("member")
+        .select("member_name, avatar_no")
+        .eq("member_id", memberId)
+        .maybeSingle();
+
+      if (error) {
+        console.error("プロフィール取得エラー:", error);
+        return;
+      }
+
+      if (!cancelled && data) {
+        setLoadedAvatarNo(data.avatar_no);
+        setDisplayName(data.member_name || name);
+      }
+    };
+
+    loadMember();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [memberId, avatarNo, name]);
+
   const initial = displayName?.trim()?.charAt(0) || "?";
 
   return (
@@ -23,8 +57,11 @@ const MemberAvatar = ({
       title={title || displayName || "メンバー"}
       aria-label={displayName || "メンバー"}
     >
-      {imageUrl ? (
-        <img src={imageUrl} alt={`${displayName}のプロフィール画像`} />
+      {loadedAvatarNo ? (
+        <img
+          src={`/zamu/zamu${loadedAvatarNo}.jpg`}
+          alt={`${displayName}のプロフィール画像`}
+        />
       ) : (
         <span>{initial}</span>
       )}
