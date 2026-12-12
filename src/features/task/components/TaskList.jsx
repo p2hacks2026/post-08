@@ -13,20 +13,20 @@ const TaskList = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  //タスクの読み込み
+  // タスクの読み込み
   const loadTasks = async () => {
     setLoading(true);
     setError("");
 
-    //ログイン中のユーザーを取得
+    // ログイン中のユーザーを取得
     const { data: userData } = await supabase.auth.getUser();
     const uid = userData?.user?.id ?? null;
     setCurrentUserId(uid);
 
-    //自分が参加しているグループのタスクだけが返す
+    //タスク取得
     const { data, error: taskError } = await supabase
       .from("task")
-      .select("*")
+      .select("*, assignee:member!task_assignee_id_fkey(member_name)")
       .order("due_date", { ascending: true });
 
     if (taskError) {
@@ -40,6 +40,7 @@ const TaskList = () => {
       taskId: t.task_id,
       groupId: t.group_id,
       assigneeId: t.assignee_id,
+      assigneeName: t.assignee?.member_name ?? "", 
       importance: t.priority ?? 0,
       hours: Math.floor((t.estimated_minutes ?? 0) / 60),
       minutes: (t.estimated_minutes ?? 0) % 60,
@@ -54,7 +55,7 @@ const TaskList = () => {
     loadTasks();
   }, []);
 
-  //読み込み中・エラーの表示
+  // 読み込み中・エラーの表示
   if (loading) {
     return <div>読み込み中...</div>;
   }

@@ -24,7 +24,7 @@ const TaskDetail = ({ taskId, onClose }) => {
 
     const { data, error: taskError } = await supabase
       .from("task")
-      .select("*, creator:member!task_created_by_fkey(member_name)")
+      .select("*, creator:member!task_created_by_fkey(member_name), assignee:member!task_assignee_id_fkey(member_name)",)
       .eq("task_id", taskId)
       .maybeSingle();
 
@@ -263,9 +263,12 @@ const TaskDetail = ({ taskId, onClose }) => {
             </button>
           )
         ) : (
-          <p>他のメンバーが遂行中</p>
+          <h2>
+            {task.assignee?.member_name ?? "他のメンバー"}が
+            {task.status === "in_progress" ? "遂行中" : "担当中"}
+          </h2>
         )}
-        {/* 【追加】掲載者だけ、未着手のタスクを削除できる */}
+        {/*掲載者だけ、未着手のタスクを削除できる */}
         {task.created_by === currentUserId && task.status === "not_started" && (
           <button
             className="task-delete-button"
