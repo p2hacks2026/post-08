@@ -12,7 +12,7 @@ const GroupDetail = () => {
   const { groupId } = useParams();
   const navigate = useNavigate();
 
-  //ログイン中のユーザーID、グループ情報、メンバー一覧、タスク一覧などの状態を管理する
+  // ログイン中のユーザーID、グループ情報、メンバー一覧、タスク一覧などの状態を管理する
   const [currentUserId, setCurrentUserId] = useState(null);
   const [group, setGroup] = useState(null);
   const [members, setMembers] = useState([]);
@@ -28,19 +28,19 @@ const GroupDetail = () => {
   const [showMemberList, setShowMemberList] = useState(false);
   const [selectedMember, setSelectedMember] = useState(null);
 
-  //データの読み込み
+  // データの読み込み
   const loadData = async () => {
     setLoading(true);
     setError("");
 
-    //ログイン中のユーザーIDを取得
+    // ログイン中のユーザーIDを取得
     const { data: userData } = await supabase.auth.getUser();
     setCurrentUserId(userData?.user?.id ?? null);
 
-    // グループを1件取得
+    // グループを1件取得（owner_id を含む：削除ボタンの表示判定に使う）
     const { data: groupData, error: groupError } = await supabase
       .from("groups")
-      .select("group_id, group_name, invite_code")
+      .select("group_id, group_name, invite_code, owner_id")
       .eq("group_id", groupId)
       .maybeSingle();
 
@@ -63,7 +63,7 @@ const GroupDetail = () => {
       return;
     }
 
-    //画面で使いやすい形に変換する
+    // 画面で使いやすい形に変換する
     const memberList = (memberData ?? []).map((row) => ({
       memberId: row.member_id,
       name: row.member?.member_name || "メンバー",
@@ -83,7 +83,7 @@ const GroupDetail = () => {
       return;
     }
 
-    // メンバーIDから名前を取得するためのマップを作成
+    // メンバーIDから名前を引くためのマップを作成
     const nameById = Object.fromEntries(
       memberList.map((m) => [m.memberId, m.name]),
     );
@@ -101,10 +101,30 @@ const GroupDetail = () => {
     setLoading(false);
   };
 
-  //groupId が変わったら読み込み直す
+  // groupId が変わったら読み込み直す
   useEffect(() => {
     loadData();
   }, [groupId]);
+
+  // 【追加】グループを削除する（作成者だけがボタンを押せる）
+  const handleDeleteGroup = async () => {
+    const ok = window.confirm(
+      `「${group.group_name}」を削除します。タスクやメンバー情報もすべて消え、元に戻せません。よろしいですか？`,
+    );
+    if (!ok) return;
+
+    const { error: deleteError } = await supabase
+      .from("groups")
+      .delete()
+      .eq("group_id", groupId);
+
+    if (deleteError) {
+      window.alert(deleteError.message);
+      return;
+    }
+
+    navigate("/mypage");
+  };
 
   // 読み込み中・見つからない場合の表示
   if (loading) {
@@ -123,7 +143,8 @@ const GroupDetail = () => {
   if (!group) {
     return (
       <div className="group-detail">
-        <h2>ルームが見つかりません</h2>
+        {/* 【変更】ルーム → グループ */}
+        <h2>グループが見つかりません</h2>
         <button onClick={() => navigate("/mypage")}>マイページに戻る</button>
       </div>
     );
@@ -150,16 +171,13 @@ const GroupDetail = () => {
     mine: myTasks,
   };
 
-  //メンバーの情報の取得
-  const memberIds = members.map((m) => m.memberId);
-
-  //メンバーごとの合計ポイント（完了したタスクの points の合計）
+  // メンバーごとの合計ポイント（完了したタスクの points の合計）
   const pointsOf = (memberId) =>
     groupTasks
       .filter((task) => task.assigneeId === memberId && task.status === "done")
       .reduce((total, task) => total + Number(task.points || 0), 0);
 
-  // ランキング用データをの作成
+  // ランキング用データの作成
   const ranking = members
     .map((member, index) => {
       const completedTasks = groupTasks.filter(
@@ -208,6 +226,17 @@ const GroupDetail = () => {
             </button>
           ))}
         </div>
+
+        {/* 【追加】グループ削除ボタン（作成者だけに表示） */}
+        {group.owner_id === currentUserId && (
+          <button
+            type="button"
+            className="group-delete-button"
+            onClick={handleDeleteGroup}
+          >
+            グループを削除
+          </button>
+        )}
 
         {/* メンバー一覧 */}
         {showMemberList && (
@@ -392,7 +421,7 @@ const GroupDetail = () => {
               taskId={selectedTaskId}
               onClose={() => {
                 setSelectedTaskId(null);
-                loadData(); 
+                loadData();
               }}
             />
           </div>

@@ -1,58 +1,72 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useAppData } from "../../../contexts/AppDataContext";
+import { supabase } from "../../../lib/supabase";
 import "./GroupJoin.css";
 
 const GroupJoin = () => {
   const [inviteCode, setInviteCode] = useState("");
   const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
-  const { joingroupByCode } = useAppData();
   const navigate = useNavigate();
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
     setError("");
 
-    if (!/^\d{6}$/.test(inviteCode)) {
-      setError("6桁の数字を入力してください。");
+    //招待コード：英大文字＋数字の8文字
+    if (!/^[A-Z0-9]{8}$/.test(inviteCode)) {
+      setError("8文字の招待コードを入力してください。");
       return;
     }
 
-    const result = joingroupByCode(inviteCode);
+    setSubmitting(true);
 
-    if (!result.success) {
-      setError(result.message);
+    //グループ参加の関数を呼び出す
+    const { data, error: rpcError } = await supabase.rpc("join_group", {
+      p_code: inviteCode,
+    });
+
+    setSubmitting(false);
+
+    if (rpcError) {
+      setError(rpcError.message);
       return;
     }
 
-    navigate(`/group/${result.group.groupId}`);
+    //参加成功したら、グループページに遷移
+    navigate(`/group/${data}`);
   };
 
   return (
     <main className="group-join-page">
       <section className="group-join-card">
-        <p className="group-join-eyebrow">JOIN group</p>
+        <p className="group-join-eyebrow">JOIN GROUP</p>
 
-        <h1 className="group-join-title">ルーム入室</h1>
+        {/* supabaseではグループ、テキストはルーム*/}
+        <h1 className="group-join-title">ルームに参加</h1>
 
         <p className="group-join-description">
-          共有された6桁の入室コードを入力してください。
+          共有された8文字の招待コードを入力してください。
         </p>
 
         <form className="group-join-form" onSubmit={handleSubmit}>
           <input
             className="group-join-input"
             type="text"
-            inputMode="numeric"
-            maxLength={6}
+            maxLength={8}
             value={inviteCode}
             onChange={(event) => {
-              setInviteCode(event.target.value.replace(/\D/g, "").slice(0, 6));
+              //英数字だけ・大文字にそろえ、8文字まで
+              const cleaned = event.target.value
+                .replace(/[^a-zA-Z0-9]/g, "")
+                .toUpperCase()
+                .slice(0, 8);
+              setInviteCode(cleaned);
               setError("");
             }}
-            placeholder="123456"
-            aria-label="6桁の入室コード"
+            placeholder="A1B2C3D4"
+            aria-label="8文字の招待コード"
             required
           />
 
@@ -65,9 +79,9 @@ const GroupJoin = () => {
           <button
             className="group-join-button group-join-button-primary"
             type="submit"
-            disabled={inviteCode.length !== 6}
+            disabled={inviteCode.length !== 8 || submitting}
           >
-            いざ！
+            {submitting ? "確認中..." : "参加する"}
           </button>
         </form>
 
