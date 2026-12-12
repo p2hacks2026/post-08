@@ -1,13 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./TaskAdd.css";
 import { supabase } from "../../../lib/supabase";
 
-const MAX_POINT_HOURS = 24; // ポイント計算の上限（時間）
 
 const HOURS = Array.from({ length: 24 }, (_, i) => String(i).padStart(2, "0"));
 const MINUTES = ["00", "15", "30", "45"];
-
 const TaskAdd = ({ groupId, onClose }) => {
   const navigate = useNavigate();
 
@@ -15,22 +13,55 @@ const TaskAdd = ({ groupId, onClose }) => {
   const [description, setDescription] = useState("");
   const [hours, setHours] = useState("");
   const [minutes, setMinutes] = useState("");
-  const [dueDate, setDueDate] = useState(""); // 日付（カレンダー）
-  const [dueHour, setDueHour] = useState(""); // 時（空なら時刻なし）
-  const [dueMinute, setDueMinute] = useState("00"); // 分
+  const [dueAt, setDueAt] = useState("");
+  const [dueDate, setDueDate] = useState("");        // 日付（カレンダー）
+  const [dueHour, setDueHour] = useState("");        // 時（空なら時刻なし）
+  const [dueMinute, setDueMinute] = useState("00"); //分
   const [importance, setImportance] = useState(0);
+
+  //担当者の状態とグループメンバーの状態を追加
+  const [assigneeId, setAssigneeId] = useState("");
+  const [members, setMembers] = useState([]); // [{ memberId, name }]
+  const [currentUserId, setCurrentUserId] = useState(null);
 
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
-  // 合計分（estimated_minutes に保存する値）
+  //ログインユーザーと、このグループのメンバーを読み込む
+  useEffect(() => {
+    const load = async () => {
+      const { data: userData } = await supabase.auth.getUser();
+      const uid = userData?.user?.id ?? null;
+      setCurrentUserId(uid);
+      setAssigneeId(""); //担当者なし
+
+      const { data, error: loadError } = await supabase
+        .from("group_members")
+        .select("member_id, member:member_id(member_name)")
+        .eq("group_id", groupId);
+
+      if (loadError) {
+        setError(loadError.message);
+        return;
+      }
+
+      setMembers(
+        (data ?? []).map((row) => ({
+          memberId: row.member_id,
+          name: row.member?.member_name || "メンバー",
+        })),
+      );
+    };
+
+    if (groupId) load();
+  }, [groupId]);
+
+  //合計分（estimated_minutes に保存する値）
   const totalMinutes = (Number(hours) || 0) * 60 + (Number(minutes) || 0);
 
-  // ポイントを自動計算（1時間単位で切り上げ・上限24時間・時間 × 重要度）
-  const pointHours = Math.min(Math.ceil(totalMinutes / 60), MAX_POINT_HOURS);
+  // ポイントを自動計算
   const points =
     totalMinutes > 0 && importance > 0 ? pointHours * importance : 0;
-
   if (!groupId) {
     return (
       <div className="task-add-page">
@@ -49,9 +80,8 @@ const TaskAdd = ({ groupId, onClose }) => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
-
     const trimmedTitle = title.trim();
-    // 画面内のエラー表示にする
+    //画面内のエラー表示にする
     if (!trimmedTitle) return setError("タイトルを入力してください。");
     if (totalMinutes <= 0) return setError("作業時間を入力してください。");
     if (Number(minutes) < 0 || Number(minutes) > 59) {
@@ -62,18 +92,16 @@ const TaskAdd = ({ groupId, onClose }) => {
     if (dueHour && !dueDate) {
       return setError("時刻を入れる場合は、日付も入力してください。");
     }
-
-    // ログイン中のユーザーを取得して、taskテーブルに insert
+    //ログイン中のユーザーを取得して、taskテーブルにinsert
     const { data: userData } = await supabase.auth.getUser();
     const user = userData?.user;
     if (!user) return setError("ログインしてください。");
-
     setSubmitting(true);
 
     const { error: insertError } = await supabase.from("task").insert({
       group_id: groupId,
       created_by: user.id,
-      assignee_id: null, // 掲載時は募集中（担当者なし）
+      assignee_id: assigneeId || null,
       title: trimmedTitle,
       description,
       estimated_minutes: totalMinutes,
@@ -164,10 +192,7 @@ const TaskAdd = ({ groupId, onClose }) => {
             />
 
             <div className="task-due-time">
-              <select
-                value={dueHour}
-                onChange={(e) => setDueHour(e.target.value)}
-              >
+              <select value={dueHour} onChange={(e) => setDueHour(e.target.value)}>
                 <option value="">時</option>
                 {HOURS.map((h) => (
                   <option key={h} value={h}>
@@ -221,6 +246,7 @@ const TaskAdd = ({ groupId, onClose }) => {
 
         <div className="task-points-display">
           <span>獲得ポイント</span>
+
           <strong>{points} pt</strong>
         </div>
 
