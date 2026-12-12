@@ -14,7 +14,7 @@ const TaskCard = ({ task }) => {
       {/* 依頼者・タイトル */}
       <div className="task-card-header">
         <MemberAvatar
-          memberId={task.createdById}
+          memberId={task.created_by}
           name={task.createdByName}
           className="room-card-avatar"
         />
