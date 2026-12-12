@@ -1,83 +1,42 @@
-import { useAppData } from "../../../contexts/AppDataContext";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Outlet } from "react-router-dom";
-
 import { supabase } from "../../../lib/supabase";
-
-import "./Auth.css";
-
+import PasswordInput from "./PasswordInput";
 const SignUp = () => {
   const navigate = useNavigate();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [code, setCode] = useState("");
-  const [sent, setSent] = useState(false);
+  const [password, setPassword] = useState("");
   const [error, setError] = useState("");
 
-  // ① 名前とメールを確認して、コードを送る
-  const sendCode = async () => {
+  const signUp = async () => {
     setError("");
-    const { error } = await supabase.auth.signInWithOtp({
-      email,
-      options: { shouldCreateUser: true },
-    });
-    if (error) return setError(error.message);
-    setSent(true);
-  };
+    if (!name.trim() || !email.trim()) {
+      return setError("名前・メールを入力してください");
+    }
+    if(password.length < 8 ||  !/[a-z]/.test(password) || !/[0-9]/.test(password)) {
+      return setError("パスワードは8文字以上で、小文字・数字を含めてください");
+    }
 
-  // ② コードを確認して、member に名前を保存する
-  const verify = async () => {
-    setError("");
-    const { error } = await supabase.auth.verifyOtp({
-      email,
-      token: code,
-      type: "email",
-    });
+    const { data, error } = await supabase.auth.signUp({ email, password });
     if (error) return setError(error.message);
 
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
     const { error: memberError } = await supabase
       .from("member")
-      .upsert({ member_id: user.id, member_name: name });
+      .upsert({ member_id: data.user.id, member_name: name.trim() });
     if (memberError) return setError(memberError.message);
 
-    navigate("/");
+    navigate("/mypage");
   };
-
-  if (!sent) {
-    return (
-      <div>
-        <h1>登録</h1>
-        <input
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          placeholder="ユーザー名"
-        />
-        <input
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          placeholder="メールアドレス"
-        />
-        <button onClick={sendCode}>コードを送る</button>
-        {error && <p>{error}</p>}
-      </div>
-    );
-  }
 
   return (
     <div>
-      <h1>登録</h1>
-      <p>{email} に届いたコードを入力してください</p>
-      <input
-        value={code}
-        onChange={(e) => setCode(e.target.value)}
-        placeholder="確認コード"
-      />
-      <button onClick={verify}>登録する</button>
-      <button onClick={() => setSent(false)}>入れ直す</button>
+      <h1>新規登録</h1>
+      <input value={name} onChange={(e) => setName(e.target.value)} placeholder="ユーザー名" />
+      <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="メールアドレス" />
+      <h3>パスワードは8文字以上で、大文字・小文字・数字を含めてください"</h3>
+      <PasswordInput value={password} onChange={(e) => setPassword(e.target.value)} />
+      <button onClick={signUp}>登録する</button>
       {error && <p>{error}</p>}
     </div>
   );

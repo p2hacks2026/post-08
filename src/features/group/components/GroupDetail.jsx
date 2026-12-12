@@ -390,7 +390,10 @@ const GroupDetail = () => {
 
             <TaskDetail
               taskId={selectedTaskId}
-              onClose={() => setSelectedTaskId(null)}
+              onClose={() => {
+                setSelectedTaskId(null);
+                loadData(); 
+              }}
             />
           </div>
         </div>
