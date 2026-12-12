@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "../../../lib/supabase";
 // CSS ファイルがある場合のみ有効にしてください
-// import "./GroupAdd.css";
+import "./GroupAdd.css";
 
 const GroupAdd = () => {
   const [title, setTitle] = useState("");
@@ -31,7 +31,9 @@ const GroupAdd = () => {
       await navigator.clipboard.writeText(createdGroup.invite_code);
       window.alert("招待コードをコピーしました。");
     } catch {
-      window.alert("コピーできませんでした。招待コードを手動でコピーしてください。");
+      window.alert(
+        "コピーできませんでした。招待コードを手動でコピーしてください。",
+      );
     }
   };
 

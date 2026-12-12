@@ -48,6 +48,11 @@ export const tokens = {
     buttonHover: "#7D7676",
     buttonActive: "#6D6666",
     buttonText: "#FFFEFE",
+
+    // ログインボタン専用カラー
+    loginButton: "#A8331E",
+    loginButtonHover: "#8F2A19",
+    loginButtonActive: "#762316",
   },
 
   // フォント、余白、角丸、影、アニメーションのまとめ
