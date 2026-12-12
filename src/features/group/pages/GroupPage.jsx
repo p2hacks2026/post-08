@@ -6,7 +6,7 @@ const GroupPage = () => {
   const { Groups, addGroup } = useAppData();
 
   return (
-    <div>
+    <div className="group-page-layout">
       <Outlet />
     </div>
   );

@@ -9,9 +9,13 @@
 
 .group-detail {
   width: min(100% - 48px, 1440px);
-  min-height: 100vh;
+  height: 100%;
+  min-height: 0;
   margin: 0 auto;
-  padding: clamp(24px, 3vw, 42px) 0 120px;
+  padding: clamp(24px, 3vw, 42px) 0 16px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   color: var(--ink);
 }
 
@@ -20,6 +24,7 @@
 ============================== */
 
 .group-header {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   gap: 20px;
@@ -176,6 +181,7 @@
 ============================== */
 
 .group-main-tabs {
+  flex-shrink: 0;
   display: flex;
   gap: 12px;
   margin: 30px 0 24px;
@@ -211,16 +217,24 @@
    タスク一覧
 ============================== */
 
+/* タスク一覧全体 */
+
 .group-task-section {
-  padding-bottom: 30px;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding-bottom: 0;
 }
 
 /* タスク状態タブ */
 
 .task-status-tabs {
+  flex-shrink: 0;
   display: flex;
   gap: 10px;
-  margin-bottom: 24px;
+  margin-bottom: 16px;
 }
 
 .task-status-tabs button {
@@ -250,6 +264,50 @@
   background: var(--color-login-button);
   color: white;
   box-shadow: 0 4px 10px rgba(55, 45, 42, 0.15);
+}
+
+/* タスク一覧だけスクロール */
+
+.group-task-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 12px 8px 24px 2px;
+  overscroll-behavior: contain;
+
+  /* 上下のフェードアウト */
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 10px,
+    black calc(100% - 10px),
+    transparent
+  );
+
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 10px,
+    black calc(100% - 10px),
+    transparent
+  );
+
+  scrollbar-width: thin;
+  scrollbar-color: rgba(85, 73, 69, 0.35) transparent;
+}
+
+.group-task-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.group-task-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.group-task-scroll::-webkit-scrollbar-thumb {
+  background: rgba(85, 73, 69, 0.35);
+  border-radius: 10px;
 }
 
 /* タスクカード一覧 */
@@ -420,10 +478,14 @@
 ============================== */
 
 .group-ranking-section {
+  flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   gap: 14px;
-  padding: 5px 0 30px;
+  padding: 5px 8px 30px 2px;
+  overflow-y: auto;
+  scrollbar-width: thin;
 }
 
 .group-ranking-card {
@@ -838,12 +900,16 @@
 
   .task-status-tabs {
     gap: 6px;
-    margin-bottom: 16px;
+    margin-bottom: 12px;
   }
 
   .task-status-tabs button {
     padding: 11px 4px;
     font-size: 12px;
+  }
+
+  .group-task-scroll {
+    padding: 10px 5px 20px 2px;
   }
 
   .group-task-grid {
@@ -853,8 +919,14 @@
   .group-task-card {
     min-height: 190px;
     gap: 10px;
-    padding: 14px;
+    padding: 30px 14px 14px;
     border-radius: 13px;
+  }
+
+  .group-task-syuriken {
+    width: 42px;
+    height: 58px;
+    top: -19px;
   }
 
   .task-card-avatar {
@@ -885,6 +957,10 @@
     bottom: 82px;
     padding: 13px 19px;
     font-size: 14px;
+  }
+
+  .group-ranking-section {
+    padding: 5px 5px 20px 2px;
   }
 
   .group-ranking-card {
@@ -928,20 +1004,6 @@
   .modal-content,
   .member-modal {
     max-height: 90vh;
-  }
-
-  /* スマホ用の手裏剣 */
-  .group-task-syuriken {
-    width: 42px;
-    height: 58px;
-    top: -19px;
-  }
-
-  .group-task-card {
-    min-height: 190px;
-    gap: 10px;
-    padding: 30px 14px 14px;
-    border-radius: 13px;
   }
 }
 

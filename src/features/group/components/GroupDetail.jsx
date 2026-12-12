@@ -370,45 +370,52 @@ const GroupDetail = () => {
             ))}
           </div>
 
-          <div className="group-task-grid">
-            {statusTasks[activeStatus].length > 0 ? (
-              statusTasks[activeStatus].map((task) => (
-                <button
-                  key={task.taskId}
-                  className="group-task-card"
-                  onClick={() => setSelectedTaskId(task.taskId)}
-                >
-                  <img src={syuriken} alt="" className="group-task-syuriken" />
+          {/* スクロールするタスク一覧 */}
+          <div className="group-task-scroll">
+            <div className="group-task-grid">
+              {statusTasks[activeStatus].length > 0 ? (
+                statusTasks[activeStatus].map((task) => (
+                  <button
+                    key={task.taskId}
+                    className="group-task-card"
+                    onClick={() => setSelectedTaskId(task.taskId)}
+                  >
+                    <img
+                      src={syuriken}
+                      alt=""
+                      className="group-task-syuriken"
+                    />
 
-                  <div className="group-task-card-header">
-                    <div className="task-card-avatar">👤</div>
+                    <div className="group-task-card-header">
+                      <div className="task-card-avatar">👤</div>
 
-                    <div className="group-task-card-title">
-                      <span className="group-task-creator">
-                        {task.createdByName}
-                      </span>
+                      <div className="group-task-card-title">
+                        <span className="group-task-creator">
+                          {task.createdByName}
+                        </span>
 
-                      <h3>{task.title}</h3>
+                        <h3>{task.title}</h3>
+                      </div>
                     </div>
-                  </div>
 
-                  <p className="task-description">
-                    {task.description || "説明はありません"}
-                  </p>
+                    <p className="task-description">
+                      {task.description || "説明はありません"}
+                    </p>
 
-                  <div className="task-card-info">
-                    <span>予想所要時間</span>
-                    <span>
-                      {task.hours}時間{task.minutes}分
-                    </span>
-                    <span>獲得ポイント</span>
-                    <span>{task.points} pt</span>
-                  </div>
-                </button>
-              ))
-            ) : (
-              <p className="empty-task">該当するタスクはありません。</p>
-            )}
+                    <div className="task-card-info">
+                      <span>予想所要時間</span>
+                      <span>
+                        {task.hours}時間{task.minutes}分
+                      </span>
+                      <span>獲得ポイント</span>
+                      <span>{task.points} pt</span>
+                    </div>
+                  </button>
+                ))
+              ) : (
+                <p className="empty-task">該当するタスクはありません。</p>
+              )}
+            </div>
           </div>
 
           <button
