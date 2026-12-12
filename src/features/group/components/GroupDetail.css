@@ -929,6 +929,20 @@
   .member-modal {
     max-height: 90vh;
   }
+
+  /* スマホ用の手裏剣 */
+  .group-task-syuriken {
+    width: 42px;
+    height: 58px;
+    top: -19px;
+  }
+
+  .group-task-card {
+    min-height: 190px;
+    gap: 10px;
+    padding: 30px 14px 14px;
+    border-radius: 13px;
+  }
 }
 
 /* ==============================
