@@ -45,7 +45,7 @@ const GroupAdd = () => {
             ✓
           </div>
           <p className="group-add-eyebrow">GROUP CREATED</p>
-          <h1 className="group-add-title">グループを作成しました</h1>
+          <h1 className="group-add-title">ルームを作成しました</h1>
           <p className="group-add-description">
             以下の招待コードを共有すると、他のメンバーが参加できます。
           </p>
@@ -79,14 +79,14 @@ const GroupAdd = () => {
     <main className="group-add-page">
       <section className="group-add-card">
         <p className="group-add-eyebrow">NEW GROUP</p>
-        <h1 className="group-add-title">グループを作成</h1>
+        <h1 className="group-add-title">ルーム作成</h1>
         <p className="group-add-description">
-          一緒に取り組むグループを作成しましょう。
+          一緒に取り組むためのルームを作成しましょう。
         </p>
 
         <form className="group-add-form" onSubmit={handleSubmit}>
           <div className="group-add-field">
-            <label htmlFor="group-title">グループ名</label>
+            <label htmlFor="group-title">ルーム名</label>
             <input
               id="group-title"
               type="text"
@@ -105,7 +105,7 @@ const GroupAdd = () => {
             type="submit"
             disabled={!title.trim()}
           >
-            グループを作成
+            ルーム作成
           </button>
         </form>
 

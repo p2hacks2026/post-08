@@ -13,9 +13,9 @@ const GroupDetail = () => {
   const navigate = useNavigate();
 
   //ログイン中のユーザーID、グループ情報、メンバー一覧、タスク一覧などの状態を管理する
-  const [currentUserId, setCurrentUserId] = useState(null); 
+  const [currentUserId, setCurrentUserId] = useState(null);
   const [group, setGroup] = useState(null);
-  const [members, setMembers] = useState([]); 
+  const [members, setMembers] = useState([]);
   const [groupTasks, setGroupTasks] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -83,7 +83,6 @@ const GroupDetail = () => {
       return;
     }
 
-
     // メンバーIDから名前を取得するためのマップを作成
     const nameById = Object.fromEntries(
       memberList.map((m) => [m.memberId, m.name]),
@@ -124,7 +123,7 @@ const GroupDetail = () => {
   if (!group) {
     return (
       <div className="group-detail">
-        <h2>グループが見つかりません</h2>
+        <h2>ルームが見つかりません</h2>
         <button onClick={() => navigate("/mypage")}>マイページに戻る</button>
       </div>
     );
@@ -164,8 +163,7 @@ const GroupDetail = () => {
   const ranking = members
     .map((member, index) => {
       const completedTasks = groupTasks.filter(
-        (task) =>
-          task.assigneeId === member.memberId && task.status === "done",
+        (task) => task.assigneeId === member.memberId && task.status === "done",
       );
       return {
         id: member.memberId,
@@ -185,9 +183,7 @@ const GroupDetail = () => {
   ];
 
   // 選択中のメンバーの名前とポイント
-  const selectedMemberInfo = members.find(
-    (m) => m.memberId === selectedMember,
-  );
+  const selectedMemberInfo = members.find((m) => m.memberId === selectedMember);
 
   return (
     <div className="group-detail">
@@ -242,7 +238,10 @@ const GroupDetail = () => {
                     key={member.memberId}
                     onClick={() => setSelectedMember(member.memberId)}
                   >
-                    <MemberAvatar memberId={member.memberId} name={member.name} />
+                    <MemberAvatar
+                      memberId={member.memberId}
+                      name={member.name}
+                    />
                     <span>{member.name}</span>
                   </div>
                 ))}
@@ -282,14 +281,14 @@ const GroupDetail = () => {
           className={activeTab === "tasks" ? "active" : ""}
           onClick={() => setActiveTab("tasks")}
         >
-          タスク一覧
+          漢気掲示板
         </button>
 
         <button
           className={activeTab === "ranking" ? "active" : ""}
           onClick={() => setActiveTab("ranking")}
         >
-          ランキング
+          漢気ランキング
         </button>
       </div>
 
@@ -351,7 +350,7 @@ const GroupDetail = () => {
             className="add-task-button"
             onClick={() => setShowTaskAdd(true)}
           >
-            ＋ タスク追加
+            ＋
           </button>
         </section>
       )}
@@ -377,7 +376,7 @@ const GroupDetail = () => {
           </div>
         </div>
       )}
-      
+
       {/* タスク詳細ポップアップ */}
       {selectedTaskId !== null && (
         <div className="modal-overlay" onClick={() => setSelectedTaskId(null)}>

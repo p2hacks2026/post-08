@@ -102,14 +102,14 @@ const TaskDetail = ({ taskId: taskIdProp, onClose }) => {
           <p>完了済み</p>
         ) : isMyTask ? (
           <button className="task-complete-button" onClick={handleComplete}>
-            完了
+            完了！
           </button>
         ) : task.assigneeId === null ? (
           <button className="task-accept-button" onClick={handleAccept}>
-            引き受ける
+            漢気で引き受ける
           </button>
         ) : (
-          <p>他のメンバーが担当しています</p>
+          <p>他のメンバーが遂行中</p>
         )}
 
         <button className="task-detail-close-button" onClick={closeDetail}>

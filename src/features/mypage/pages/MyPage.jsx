@@ -54,8 +54,8 @@ const MyPage = () => {
     //プロフィール情報を state にセット
     setProfile({
       userName: memberRow?.member_name ?? "",
-      introduction: "", 
-      imageUrl: "",     
+      introduction: "",
+      imageUrl: "",
     });
 
     //自分が参加しているグループを取得
@@ -206,14 +206,14 @@ const MyPage = () => {
       {/* 参加グループ*/}
       <section className="mypage-group-section">
         <div className="mypage-section-heading">
-          <h2>参加グループ</h2>
+          <h2>参加ルーム</h2>
           <span>{myGroups.length} groups</span>
         </div>
 
         {myGroups.length === 0 ? (
           <div className="mypage-empty">
-            <p>参加しているグループはありません。</p>
-            <p>グループを作成するか、招待コードで参加しましょう。</p>
+            <p>参加しているルームはありません。</p>
+            <p>ルームを作成するか、招待コードで参加しましょう。</p>
           </div>
         ) : (
           <div className="mypage-group-grid">
@@ -245,7 +245,7 @@ const MyPage = () => {
                   {/* グループ名 */}
                   <span className="mypage-group-title">{group.title}</span>
 
-                  <span className="mypage-group-enter">グループに入る →</span>
+                  <span className="mypage-group-enter">ルームに入る →</span>
                 </button>
               );
             })}
@@ -260,7 +260,7 @@ const MyPage = () => {
           className="mypage-primary-button"
           onClick={() => navigate("/group/join")}
         >
-          グループに参加
+          ルームに入室
         </button>
 
         <button
@@ -268,7 +268,7 @@ const MyPage = () => {
           className="mypage-secondary-button"
           onClick={() => navigate("/group/add")}
         >
-          グループを作成
+          ルームを作成
         </button>
       </section>
 

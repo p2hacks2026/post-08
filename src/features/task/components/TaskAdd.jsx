@@ -119,8 +119,6 @@ const TaskAdd = ({ groupId: groupIdProp, onClose }) => {
     <div className="task-add-page">
       <h1>タスク追加</h1>
 
-      <p>プロジェクト：{group.title}</p>
-
       <form className="task-add-form" onSubmit={handleSubmit}>
         {/* タイトル */}
         <div className="task-add-field">
@@ -179,7 +177,7 @@ const TaskAdd = ({ groupId: groupIdProp, onClose }) => {
 
         {/* 期限（任意） */}
         <div className="task-add-field">
-          <label>期限（任意）</label>
+          <label>期限</label>
 
           <input
             type="date"
@@ -216,11 +214,9 @@ const TaskAdd = ({ groupId: groupIdProp, onClose }) => {
 
         {/* ポイント */}
         <div className="task-points-display">
-          <span>獲得ポイント（自動計算）</span>
+          <span>獲得ポイント</span>
 
           <strong>{points} pt</strong>
-
-          <small>30分ごとの基本ポイント × 重要度</small>
         </div>
 
         {/* ボタン */}

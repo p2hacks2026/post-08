@@ -67,7 +67,7 @@ const GroupJoin = () => {
             type="submit"
             disabled={inviteCode.length !== 6}
           >
-            入室する
+            いざ！
           </button>
         </form>
 
