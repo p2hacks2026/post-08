@@ -1,16 +1,83 @@
-# React + Vite
+# P2HACKS2025 アピールシート
+##プロダクト名
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+漢気
 
-Currently, two official plugins are available:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## コンセプト
 
-## React Compiler
+タスクの投げにくさをタスクを自主的に引き受ける環境を作ることで解決する
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## Expanding the Oxlint configuration
+## 対象ユーザ
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your group.
+現在プロジェクトを進めていて、誰にどれくらいタスクを振っていいのか困っている学生。誰かに振るのが気まずいので、結局自分で無理してやってしまいがち。
+
+
+## 利用の流れ
+
+１　登録/ログイン
+２　ルーム選択/作成
+３　掲示板　　　　　　自分のグループのメンバーが上げたタスクが表示されています。引き受けられているものには引き受けた人のアイコンが表示されています。
+４　タスクの引き受け　掲示板の中から自主的にタスクを引き受けます。達成報告をするとスコアが付与されます。
+５　ランキング　　　　自分たちのグループのメンバーの誰がどのくらいタスクをやったのかスコア方式のランキングで表示されます。最初に登録した周期で、そのプロジェクト内のランキング表彰があります。
+
+
+## 推しポイント
+
+私たちは多くのタスク管理アプリの中から、自分たちができなそうなタスク、助けてほしいタスクを解決するフォーカスを当てたタスク管理アプリをつくりました。ランキングを実装することで、自主的にやるようにしました。
+
+
+チャットを廃止：誰かにお願いすることをなくすことで、自由にタスクを貼りやすく
+ランキング機能：誰がどれだけグループのタスクを引き受けてるかわかるようにすることで、競争を煽ります。
+わかりやすいUI：ボタン配置や繊維にこだわり、直観的に理解しやすいものを目指しました。
+
+## スクリーンショット(任意)
+
+
+### 開発体制
+役割分担
+
+　　・あかりさん　バックエンド
+　　・あやかさん　フロントエンド
+　　・兼城　天馬　　　デザイン
+　　・櫻井　智也　　　デザイン
+　　・大塚　望然　　　デザイン
+
+
+## 開発における工夫した点
+
+私たちのチームは二年生三人、四年生二人かつ、初対面のメンバーもいること、二年生の多くはチーム開発未経験だったこともあり、ハッカソン開催前からに進め方の大枠について議論したり、事前に食事会の開催、期間中は基本的に対面での作業を中心にして、すぐに質問できたり、話す機会を増やすことを心掛けました。
+また、アイデアや画面構成などを考えるときも、全員に伝わるよう、それぞれが頭の中のイメージを図や言葉に書き表して協議できるようにしました。
+
+
+###（技術的な工夫）
+アプリ内の連携が簡単にできる点からwebアプリをメインに考えていきました。
+個性豊かなメンバーの発想を十分に活かすためにより自由度のたかいwebアプリを開発
+個性豊かな私たちだけが作れる自慢のwebアプリです
+招待コードを6桁のランダムで発行
+MUIを使用したまとまりのあるデザイン
+
+
+## 開発技術
+### 利用したプログラミング言語
+
+JavaScript 
+
+### 利用したフレームワーク・ライブラリ
+
+フレームワーク フロントエンド　react
+データベース・バックエンド Supabase
+
+
+ライブラリー:MUI,authAPI?,reactrouter
+
+
+### その他開発に使用したツール・サービス
+
+コード共有:Github
+コード支援:Claudecode,gemini
+ツール:googleドライブ、googleドキュメント、
+スライド資料作成:Canva
+イラスト:procreate
+UI設計:Figma
