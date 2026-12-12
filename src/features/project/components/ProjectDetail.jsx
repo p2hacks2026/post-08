@@ -14,6 +14,8 @@ const ProjectDetail = () => {
   const [activeStatus, setActiveStatus] = useState("not_started");
   const [showTaskAdd, setShowTaskAdd] = useState(false);
   const [selectedTaskId, setSelectedTaskId] = useState(null);
+  const [showMemberList, setShowMemberList] = useState(false);
+  const [selectedMember, setSelectedMember] = useState(null);
 
   const project = projects.find((item) => item.projectId === Number(projectId));
 
@@ -99,16 +101,73 @@ const ProjectDetail = () => {
 
         <div className="project-members">
           {memberNames.map((name, index) => (
-            <div
+            <button
               key={index}
               className="member-avatar"
               style={{ backgroundColor: colors[index % colors.length] }}
               title={name}
+              onClick={() => setShowMemberList(true)}
             >
               {name === "自分" ? "自" : name.charAt(0)}
-            </div>
+            </button>
           ))}
         </div>
+
+        {showMemberList && (
+          <div
+            className="member-modal-overlay"
+            onClick={() => setShowMemberList(false)}
+          >
+            <div className="member-modal" onClick={(e) => e.stopPropagation()}>
+              <div className="member-modal-header">
+                <h3>メンバー一覧</h3>
+                <button onClick={() => setShowMemberList(false)}>×</button>
+              </div>
+
+              <div className="member-modal-list">
+                {memberNames.map((name, index) => (
+                  <div
+                    className="member-modal-item"
+                    key={index}
+                    onClick={() => setSelectedMember(name)}
+                  >
+                    <div
+                      className="member-avatar"
+                      style={{ backgroundColor: colors[index % colors.length] }}
+                    >
+                      {name === "自分" ? "自" : name.charAt(0)}
+                    </div>
+                    <span>{name}</span>
+                  </div>
+                ))}
+              </div>
+
+              {selectedMember && (
+                <div className="member-detail">
+                  <button
+                    className="member-detail-back"
+                    onClick={() => setSelectedMember(null)}
+                  >
+                    ← メンバー一覧に戻る
+                  </button>
+
+                  <div className="member-detail-avatar">
+                    {selectedMember === "自分"
+                      ? "自"
+                      : selectedMember.charAt(0)}
+                  </div>
+
+                  <h3>{selectedMember}</h3>
+
+                  <div className="member-total-points">
+                    <span>合計ポイント</span>
+                    <strong>125 pt</strong>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
       </header>
 
       {/* メインタブ */}

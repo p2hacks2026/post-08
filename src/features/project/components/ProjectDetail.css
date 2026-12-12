@@ -402,3 +402,124 @@
   font-size: 16px;
   overflow-wrap: anywhere;
 }
+
+.member-avatar {
+  padding: 0;
+  cursor: pointer;
+}
+
+.member-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.member-modal {
+  width: 320px;
+  max-width: calc(100% - 40px);
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.member-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.member-modal-header h3 {
+  margin: 0;
+  color: #333;
+}
+
+.member-modal-header button {
+  border: none;
+  background: none;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.member-modal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.member-modal-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.member-modal-item {
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+}
+
+.member-modal-item {
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  color: #333;
+}
+
+.member-modal-item:hover {
+  background-color: #f3f4f6;
+}
+
+.member-detail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 12px;
+}
+
+.member-detail-back {
+  align-self: flex-start;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: #555;
+  margin-bottom: 24px;
+}
+
+.member-detail-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background-color: #7c9acb;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.member-detail h3 {
+  margin: 0 0 24px;
+  color: #333;
+}
+
+.member-total-points {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 16px;
+  background: #f3f4f6;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+.member-total-points strong {
+  color: #e09b36;
+}
