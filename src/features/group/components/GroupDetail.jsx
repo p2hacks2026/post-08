@@ -161,8 +161,26 @@ const GroupDetail = () => {
 
   // groupId が変わったら読み込み直す
   useEffect(() => {
-    loadData();
-  }, [groupId]);
+  const channel = supabase
+    .channel(`task-${groupId}`)
+    .on(
+      "postgres_changes",
+      {
+        event: "*",
+        schema: "public",
+        table: "task",
+        filter: `group_id=eq.${groupId}`,
+      },
+      () => {
+        loadData();
+      },
+    )
+    .subscribe();
+
+  return () => {
+    supabase.removeChannel(channel);
+  };
+}, [groupId]);
 
   // 招待コードをコピーする
   const handleCopyInviteCode = async () => {
