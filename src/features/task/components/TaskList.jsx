@@ -1,23 +1,77 @@
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { useAppData } from "../../../contexts/AppDataContext";
+import { supabase } from "../../../lib/supabase";
 import Grid from "@mui/material/Grid";
 import TaskCard from "./TaskCard";
 import "./TaskList.css";
 
 const TaskList = () => {
-  const { tasks } = useAppData();
   const navigate = useNavigate();
 
-  const currentUserId = "user-001";
+  const [currentUserId, setCurrentUserId] = useState(null);
+  const [tasks, setTasks] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  //タスクの読み込み
+  const loadTasks = async () => {
+    setLoading(true);
+    setError("");
+
+    //ログイン中のユーザーを取得
+    const { data: userData } = await supabase.auth.getUser();
+    const uid = userData?.user?.id ?? null;
+    setCurrentUserId(uid);
+
+    //自分が参加しているグループのタスクだけが返す
+    const { data, error: taskError } = await supabase
+      .from("task")
+      .select("*")
+      .order("due_date", { ascending: true });
+
+    if (taskError) {
+      setError(taskError.message);
+      setLoading(false);
+      return;
+    }
+
+    const converted = (data ?? []).map((t) => ({
+      ...t,
+      taskId: t.task_id,
+      groupId: t.group_id,
+      assigneeId: t.assignee_id,
+      importance: t.priority ?? 0,
+      hours: Math.floor((t.estimated_minutes ?? 0) / 60),
+      minutes: (t.estimated_minutes ?? 0) % 60,
+      dueDate: t.due_date,
+    }));
+
+    setTasks(converted);
+    setLoading(false);
+  };
+
+  useEffect(() => {
+    loadTasks();
+  }, []);
+
+  //読み込み中・エラーの表示
+  if (loading) {
+    return <div>読み込み中...</div>;
+  }
+  if (error) {
+    return <p>{error}</p>;
+  }
 
   // 自分が担当しているタスク
   const myTasks = tasks.filter((task) => task.assigneeId === currentUserId);
-
-  // 募集中のタスク
+  // 募集中のタスク（担当者がいない）
   const availableTasks = tasks.filter((task) => task.assigneeId === null);
-
-  // 完了済みタスク
-  const completedTasks = tasks.filter((task) => task.status === "done");
+  // 完了済みタスク（自分が完了したもの）
+  const completedTasks = tasks.filter(
+    (task) => task.status === "done" && task.assigneeId === currentUserId,
+  );
+  // 進行中のタスク（自分の担当で、完了していないもの）
+  const myActiveTasks = myTasks.filter((task) => task.status !== "done");
 
   return (
     <div>
@@ -29,19 +83,15 @@ const TaskList = () => {
 
         <div className="task-grid">
           <Grid container rowSpacing={1} columnSpacing={2}>
-            {myTasks
-              .filter((task) => task.status !== "done")
-              .map((task) => (
-                <Grid size={6} key={task.taskId}>
-                  <TaskCard task={task} />
-                </Grid>
-              ))}
+            {myActiveTasks.map((task) => (
+              <Grid size={6} key={task.taskId}>
+                <TaskCard task={task} />
+              </Grid>
+            ))}
           </Grid>
         </div>
 
-        {myTasks.filter((task) => task.status !== "done").length === 0 && (
-          <p>引き受けたタスクはありません。</p>
-        )}
+        {myActiveTasks.length === 0 && <p>引き受けたタスクはありません。</p>}
       </section>
 
       {/* 完了済みタスク */}
@@ -50,18 +100,15 @@ const TaskList = () => {
 
         <div className="task-grid">
           <Grid container rowSpacing={1} columnSpacing={2}>
-            {completedTasks
-              .filter((task) => task.assigneeId === currentUserId)
-              .map((task) => (
-                <Grid size={6} key={task.taskId}>
-                  <TaskCard task={task} />
-                </Grid>
-              ))}
+            {completedTasks.map((task) => (
+              <Grid size={6} key={task.taskId}>
+                <TaskCard task={task} />
+              </Grid>
+            ))}
           </Grid>
         </div>
 
-        {completedTasks.filter((task) => task.assigneeId === currentUserId)
-          .length === 0 && <p>完了したタスクはありません。</p>}
+        {completedTasks.length === 0 && <p>完了したタスクはありません。</p>}
       </section>
 
       {/* 募集中のタスク */}

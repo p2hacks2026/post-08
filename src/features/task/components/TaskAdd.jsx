@@ -1,13 +1,10 @@
-import { useState } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
-import { useAppData } from "../../../contexts/AppDataContext";
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import "./TaskAdd.css";
 import { supabase } from "../../../lib/supabase";
 
-const TaskAdd = ({ groupId: groupIdProp, onClose }) => {
-  const [searchParams] = useSearchParams();
-
-  const groupId = groupIdProp ?? searchParams.get("groupId");
+const TaskAdd = ({ groupId, onClose }) => {
+  const navigate = useNavigate();
 
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
@@ -16,26 +13,56 @@ const TaskAdd = ({ groupId: groupIdProp, onClose }) => {
   const [dueDate, setDueDate] = useState("");
   const [importance, setImportance] = useState(0);
 
-  const { Groups, addTask } = useAppData();
-  const navigate = useNavigate();
+  //担当者の状態とグループメンバーの状態を追加
+  const [assigneeId, setAssigneeId] = useState("");
+  const [members, setMembers] = useState([]); // [{ memberId, name }]
+  const [currentUserId, setCurrentUserId] = useState(null);
 
-  // 対象プロジェクトを確認
-  const group = Groups.find((item) => item.groupId === Number(groupId));
+  const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
-  // ポイントを自動計算
+  //ログインユーザーと、このグループのメンバーを読み込む
+  useEffect(() => {
+    const load = async () => {
+      const { data: userData } = await supabase.auth.getUser();
+      const uid = userData?.user?.id ?? null;
+      setCurrentUserId(uid);
+      setAssigneeId(uid ?? ""); // 初期値：自分
+
+      const { data, error: loadError } = await supabase
+        .from("group_members")
+        .select("member_id, member:member_id(member_name)")
+        .eq("group_id", groupId);
+
+      if (loadError) {
+        setError(loadError.message);
+        return;
+      }
+
+      setMembers(
+        (data ?? []).map((row) => ({
+          memberId: row.member_id,
+          name: row.member?.member_name || "メンバー",
+        })),
+      );
+    };
+
+    if (groupId) load();
+  }, [groupId]);
+
+  //合計分（estimated_minutes に保存する値）
   const totalMinutes = (Number(hours) || 0) * 60 + (Number(minutes) || 0);
 
+  // ポイントを自動計算
   const points =
     totalMinutes > 0 && importance > 0
       ? Math.ceil(totalMinutes / 30) * importance
       : 0;
-
-  // プロジェクトが指定されていない場合
-  if (!group) {
+  if (!groupId) {
     return (
       <div className="task-add-page">
         <h1>タスク追加</h1>
-        <p>プロジェクトが指定されていません。</p>
+        <p>グループが指定されていません。</p>
         <button
           onClick={() => navigate("/mypage")}
           className="task-cancel-button"
@@ -48,65 +75,39 @@ const TaskAdd = ({ groupId: groupIdProp, onClose }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
+    setError("");
     const trimmedTitle = title.trim();
-
-    if (!trimmedTitle) {
-      alert("タイトルを入力してください。");
-      return;
-    }
-
-    if (totalMinutes <= 0) {
-      alert("作業時間を入力してください。");
-      return;
-    }
-
+    //画面内のエラー表示にする
+    if (!trimmedTitle) return setError("タイトルを入力してください。");
+    if (totalMinutes <= 0) return setError("作業時間を入力してください。");
     if (Number(minutes) < 0 || Number(minutes) > 59) {
-      alert("分は0〜59の範囲で入力してください。");
-      return;
+      return setError("分は0〜59の範囲で入力してください。");
     }
+    if (importance === 0) return setError("重要度を選択してください。");
+    if (!assigneeId) return setError("担当者を選択してください。");
 
-    if (importance === 0) {
-      alert("重要度を選択してください。");
-      return;
-    }
+    //ログイン中のユーザーを取得して、taskテーブルにinsert
+    const { data: userData } = await supabase.auth.getUser();
+    const user = userData?.user;
+    if (!user) return setError("ログインしてください。");
+    setSubmitting(true);
 
-    // ログイン中のユーザー情報を取得
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-
-    let createdBy = "user-001";
-    let createdByName = "ユーザー名";
-
-    if (user) {
-      createdBy = user.id;
-
-      const { data: member } = await supabase
-        .from("member")
-        .select("member_name")
-        .eq("member_id", user.id)
-        .maybeSingle();
-
-      if (member) {
-        createdByName = member.member_name;
-      }
-    }
-
-    const newTask = {
-      groupId: Number(groupId),
-      createdBy,
-      createdByName,
+    const { error: insertError } = await supabase.from("task").insert({
+      group_id: groupId,
+      created_by: user.id,
+      assignee_id: assigneeId,
       title: trimmedTitle,
       description,
-      hours: Number(hours) || 0,
-      minutes: Number(minutes) || 0,
-      dueDate: dueDate || null,
-      importance,
+      estimated_minutes: totalMinutes,
+      due_date: dueDate || null,//締め切り
+      priority: importance,   // 重要度（1〜5）
       points,
-    };
+      status: "not_started",
+    });
 
-    addTask(newTask);
+    setSubmitting(false);
+
+    if (insertError) return setError(insertError.message);
 
     if (onClose) {
       onClose();
@@ -119,10 +120,7 @@ const TaskAdd = ({ groupId: groupIdProp, onClose }) => {
     <div className="task-add-page">
       <h1>タスク追加</h1>
 
-      <p>プロジェクト：{group.title}</p>
-
       <form className="task-add-form" onSubmit={handleSubmit}>
-        {/* タイトル */}
         <div className="task-add-field">
           <label>タイトル</label>
 
@@ -135,7 +133,6 @@ const TaskAdd = ({ groupId: groupIdProp, onClose }) => {
           />
         </div>
 
-        {/* 内容 */}
         <div className="task-add-field">
           <label>内容</label>
 
@@ -147,7 +144,22 @@ const TaskAdd = ({ groupId: groupIdProp, onClose }) => {
           />
         </div>
 
-        {/* 作業時間 */}
+        <div className="task-add-field">
+          <label>担当者</label>
+
+          <select
+            value={assigneeId}
+            onChange={(e) => setAssigneeId(e.target.value)}
+          >
+            {members.map((member) => (
+              <option key={member.memberId} value={member.memberId}>
+                {member.name}
+                {member.memberId === currentUserId ? "（自分）" : ""}
+              </option>
+            ))}
+          </select>
+        </div>
+
         <div className="task-add-field">
           <label>作業にかかる目安時間</label>
 
@@ -177,7 +189,6 @@ const TaskAdd = ({ groupId: groupIdProp, onClose }) => {
           </div>
         </div>
 
-        {/* 期限（任意） */}
         <div className="task-add-field">
           <label>期限（任意）</label>
 
@@ -188,7 +199,6 @@ const TaskAdd = ({ groupId: groupIdProp, onClose }) => {
           />
         </div>
 
-        {/* 重要度 */}
         <div className="task-add-field">
           <label>重要度</label>
 
@@ -214,7 +224,6 @@ const TaskAdd = ({ groupId: groupIdProp, onClose }) => {
           </p>
         </div>
 
-        {/* ポイント */}
         <div className="task-points-display">
           <span>獲得ポイント（自動計算）</span>
 
@@ -223,9 +232,14 @@ const TaskAdd = ({ groupId: groupIdProp, onClose }) => {
           <small>30分ごとの基本ポイント × 重要度</small>
         </div>
 
-        {/* ボタン */}
+        {error && <p className="task-add-error">{error}</p>}
+
         <div className="task-add-buttons">
-          <button type="submit" className="task-submit-button">
+          <button
+            type="submit"
+            className="task-submit-button"
+            disabled={submitting}
+          >
             タスクを追加
           </button>
 
