@@ -215,12 +215,10 @@
 }
 
 .group-invite-code {
-  margin: 8px 0 20px;
-  color: var(--accent-dark);
-  font-size: clamp(28px, 7vw, 40px);
+  font-family: "Arial", "Noto Sans JP", "Meiryo", sans-serif;
+  font-size: 28px;
   font-weight: 700;
-  letter-spacing: 0.18em;
-  overflow-wrap: anywhere;
+  letter-spacing: 0.12em;
 }
 
 .group-add-period-note {

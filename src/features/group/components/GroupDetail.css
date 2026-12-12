@@ -246,8 +246,8 @@
 }
 
 .task-status-tabs button.active {
-  border-color: var(--color-button-active);
-  background: var(--color-button-active);
+  border-color: var(--color-login-bbutton);
+  background: var(--color-login-button);
   color: white;
   box-shadow: 0 4px 10px rgba(55, 45, 42, 0.15);
 }
