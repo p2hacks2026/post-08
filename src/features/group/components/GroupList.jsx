@@ -1,5 +1,6 @@
-import { useAppData } from "../../../contexts/AppDataContext";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { supabase } from "../../../lib/supabase";
 import Grid from "@mui/material/Grid";
 import GroupCard from "./GroupCard";
 import "./GroupList.css";
@@ -7,12 +8,64 @@ import "./GroupList.css";
 const GroupList = () => {
   const navigate = useNavigate();
 
+  //自分が参加しているグループの一覧を表示する
+  const [groups, setGroups] = useState([]); // [{ groupId, title }]
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  //自分が参加しているグループを読み込む
+  const loadGroups = async () => {
+    setLoading(true);
+    setError("");
+
+    const { data: userData } = await supabase.auth.getUser();
+    const uid = userData?.user?.id;
+
+    if (!uid) {
+      setLoading(false);
+      navigate("/auth/login");
+      return;
+    }
+
+    //自分が参加しているグループを取得
+    const { data, error: loadError } = await supabase
+      .from("group_members")
+      .select("groups(group_id, group_name)")
+      .eq("member_id", uid);
+
+    if (loadError) {
+      setError(loadError.message);
+      setLoading(false);
+      return;
+    }
+
+    //画面で使う形に変換
+    const list = (data ?? [])
+      .filter((row) => row.groups)
+      .map((row) => ({
+        groupId: row.groups.group_id,
+        title: row.groups.group_name,
+      }));
+
+    setGroups(list);
+    setLoading(false);
+  };
+
+  useEffect(() => {
+    loadGroups();
+  }, []);
+
   const changePage = () => {
     navigate("/");
   };
 
-  // プロジェクト情報
-  const { Groups } = useAppData();
+  //読み込み中・エラーの表示
+  if (loading) {
+    return <div>読み込み中...</div>;
+  }
+  if (error) {
+    return <p>{error}</p>;
+  }
 
   return (
     <div>
@@ -20,20 +73,16 @@ const GroupList = () => {
 
       <div className="group-grid">
         <Grid container rowSpacing={1} columnSpacing={2}>
-          {Groups.map((group) => (
+          {groups.map((group) => (
             <Grid size={6} key={group.groupId}>
-              <groupCard
-                id={group.groupId}
-                title={group.title}
-                description={group.description}
-              />
+              <GroupCard id={group.groupId} title={group.title} />
             </Grid>
           ))}
 
           <Grid size={6}>
             <div className="group-add" onClick={() => navigate("/group/add")}>
               <span>＋</span>
-              <p>新しいルーム</p>
+              <p>新しいグループ</p>
             </div>
           </Grid>
         </Grid>
