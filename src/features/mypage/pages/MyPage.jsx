@@ -273,7 +273,7 @@ const MyPage = () => {
           className="mypage-primary-button"
           onClick={() => navigate("/group/join")}
         >
-          グループに参加
+          新しいグループに参加
         </button>
 
         <button
