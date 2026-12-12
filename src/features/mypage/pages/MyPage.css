@@ -252,10 +252,15 @@
 }
 
 .mypage-primary-button {
-  border: 1px solid var(--accent);
-  background: var(--accent);
-  color: #fff;
+  border: 1px solid var(--color-button);
+  background: var(--color-button);
+  color: var(--color-button-text);
   box-shadow: 0 5px 12px rgba(55, 45, 42, 0.18);
+}
+
+.mypage-primary-button:hover {
+  background: var(--color-button-hover);
+  border-color: var(--color-button-hover);
 }
 
 .mypage-secondary-button {
