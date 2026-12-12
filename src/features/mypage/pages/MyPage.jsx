@@ -8,11 +8,12 @@ import "./MyPage.css";
 const MyPage = () => {
   const navigate = useNavigate();
 
+  //Supabaseからデータを取得
   const [userId, setUserId] = useState(null);
   const [profile, setProfile] = useState({
     userName: "",
-    introduction: "",
-    imageUrl: "",
+    avatarNo: null,   // アイコンの番号（1〜5）
+    introduction: "", // 自己紹介
   });
   const [myGroups, setMyGroups] = useState([]); // [{ groupId, title, memberIds }]
   const [totalPoints, setTotalPoints] = useState(0);
@@ -22,6 +23,7 @@ const MyPage = () => {
 
   const [isEditOpen, setIsEditOpen] = useState(false);
 
+  //データの読み込み
   const loadData = async () => {
     setLoading(true);
     setError("");
@@ -38,10 +40,10 @@ const MyPage = () => {
     }
     setUserId(uid);
 
-    // プロフィール（member テーブルの名前）
+    // プロフィールを取得
     const { data: memberRow, error: memberError } = await supabase
       .from("member")
-      .select("member_name")
+      .select("member_name, avatar_no, introduction")
       .eq("member_id", uid)
       .maybeSingle();
 
@@ -51,14 +53,13 @@ const MyPage = () => {
       return;
     }
 
-    //プロフィール情報を state にセット
     setProfile({
       userName: memberRow?.member_name ?? "",
-      introduction: "",
-      imageUrl: "",
+      avatarNo: memberRow?.avatar_no ?? null,
+      introduction: memberRow?.introduction ?? "",
     });
 
-    //自分が参加しているグループを取得
+    // 自分が参加しているグループを取得
     const { data: myRows, error: myError } = await supabase
       .from("group_members")
       .select("group_id, groups(group_id, group_name)")
@@ -70,7 +71,7 @@ const MyPage = () => {
       return;
     }
 
-    // 各グループのメンバーをまとめて取得（アイコン表示用）
+    // 各グループのメンバーをまとめて取得
     const groupIds = (myRows ?? []).map((row) => row.group_id);
     let allMembers = [];
 
@@ -89,16 +90,18 @@ const MyPage = () => {
     }
 
     // 画面で使う形に変換
-    const groups = (myRows ?? []).map((row) => ({
-      groupId: row.group_id,
-      title: row.groups?.group_name ?? "",
-      memberIds: allMembers
-        .filter((m) => m.group_id === row.group_id)
-        .map((m) => m.member_id),
-    }));
+    const groups = (myRows ?? [])
+      .filter((row) => row.groups)
+      .map((row) => ({
+        groupId: row.group_id,
+        title: row.groups.group_name ?? "",
+        memberIds: allMembers
+          .filter((m) => m.group_id === row.group_id)
+          .map((m) => m.member_id),
+      }));
     setMyGroups(groups);
 
-    //自分が完了したタスクから、累計ポイントと件数を計算
+    // 自分が完了したタスクから、累計ポイントと件数を計算
     const { data: doneTasks, error: taskError } = await supabase
       .from("task")
       .select("points")
@@ -120,16 +123,20 @@ const MyPage = () => {
     setLoading(false);
   };
 
-  //画面を開いたときに読み込む
+  // 画面を開いたときに読み込む
   useEffect(() => {
     loadData();
   }, []);
 
-  //プロフィール保存
+  // プロフィールを保存
   const handleProfileSave = async (newProfile) => {
     const { error: updateError } = await supabase
       .from("member")
-      .update({ member_name: newProfile.userName })
+      .update({
+        member_name: newProfile.userName,
+        avatar_no: newProfile.avatarNo,
+        introduction: newProfile.introduction,
+      })
       .eq("member_id", userId);
 
     if (updateError) {
@@ -137,15 +144,19 @@ const MyPage = () => {
       return;
     }
 
-    setProfile((prev) => ({ ...prev, userName: newProfile.userName }));
+    // 保存した内容を画面に反映
+    setProfile({
+      userName: newProfile.userName,
+      avatarNo: newProfile.avatarNo,
+      introduction: newProfile.introduction,
+    });
     setIsEditOpen(false);
   };
 
-  //読み込み中・エラーの表示
+  // 読み込み中・エラーの表示
   if (loading) {
     return <div className="mypage-page">読み込み中...</div>;
   }
-
   if (error) {
     return (
       <div className="mypage-page">
@@ -163,10 +174,12 @@ const MyPage = () => {
 
       {/* プロフィール */}
       <section className="mypage-profile">
-        {/* プロフィール画像：クリック不可 */}
         <div className="mypage-avatar">
-          {profile.imageUrl ? (
-            <img src={profile.imageUrl} alt="プロフィール画像" />
+          {profile.avatarNo ? (
+            <img
+              src={`/zamu/zamu${profile.avatarNo}.jpg`}
+              alt="プロフィール画像"
+            />
           ) : (
             <span>{profile.userName.slice(0, 1) || "?"}</span>
           )}
@@ -191,7 +204,6 @@ const MyPage = () => {
           <div className="mypage-stats-inline">
             <span>
               累計貢献：
-              {/* トータルのポイント */}
               <strong>{totalPoints}pt</strong>
             </span>
 
@@ -203,17 +215,17 @@ const MyPage = () => {
         </div>
       </section>
 
-      {/* 参加グループ*/}
+      {/* 参加グループ */}
       <section className="mypage-group-section">
         <div className="mypage-section-heading">
-          <h2>参加ルーム</h2>
+          <h2>参加グループ</h2>
           <span>{myGroups.length} groups</span>
         </div>
 
         {myGroups.length === 0 ? (
           <div className="mypage-empty">
-            <p>参加しているルームはありません。</p>
-            <p>ルームを作成するか、招待コードで参加しましょう。</p>
+            <p>参加しているグループはありません。</p>
+            <p>グループを作成するか、招待コードで参加しましょう。</p>
           </div>
         ) : (
           <div className="mypage-group-grid">
@@ -245,7 +257,7 @@ const MyPage = () => {
                   {/* グループ名 */}
                   <span className="mypage-group-title">{group.title}</span>
 
-                  <span className="mypage-group-enter">ルームに入る →</span>
+                  <span className="mypage-group-enter">グループに入る →</span>
                 </button>
               );
             })}
@@ -260,7 +272,7 @@ const MyPage = () => {
           className="mypage-primary-button"
           onClick={() => navigate("/group/join")}
         >
-          ルームに入室
+          グループに参加
         </button>
 
         <button
@@ -268,7 +280,7 @@ const MyPage = () => {
           className="mypage-secondary-button"
           onClick={() => navigate("/group/add")}
         >
-          ルームを作成
+          グループを作成
         </button>
       </section>
 

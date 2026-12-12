@@ -1,52 +1,26 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import "./MyPageEdit.css";
+
+// 画像の番号（public/zamu/zamu1.jpg 〜 zamu5.jpg）
+const AVATAR_NUMBERS = [1, 2, 3, 4, 5];
 
 const MyPageEdit = ({ profile, onSave, onClose }) => {
   const [userName, setUserName] = useState(profile.userName);
-  const [introduction, setIntroduction] = useState(profile.introduction);
-  const [imageUrl, setImageUrl] = useState(profile.imageUrl || "");
-  const [error, setError] = useState("");
+  const [introduction, setIntroduction] = useState(profile.introduction ?? "");
+  const [avatarNo, setAvatarNo] = useState(profile.avatarNo ?? null);
 
-  const fileInputRef = useRef(null);
-
-  const handleImageChange = (e) => {
-    const file = e.target.files?.[0];
-
-    if (!file) return;
-
-    if (!file.type.startsWith("image/")) {
-      setError("画像ファイルを選択してください。");
-      return;
-    }
-
-    if (file.size > 2 * 1024 * 1024) {
-      setError("画像サイズは2MB以下にしてください。");
-      e.target.value = "";
-      return;
-    }
-
-    const reader = new FileReader();
-
-    reader.onload = () => {
-      setImageUrl(reader.result);
-      setError("");
-    };
-
-    reader.onerror = () => {
-      setError("画像の読み込みに失敗しました。");
-    };
-
-    reader.readAsDataURL(file);
-  };
+  //アイコン候補を開いているかどうか
+  const [isIconPickerOpen, setIsIconPickerOpen] = useState(false);
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    onSave({ userName, introduction, avatarNo });
+  };
 
-    onSave({
-      userName,
-      introduction,
-      imageUrl,
-    });
+  //候補を選んだら、そのアイコンにして一覧を閉じる
+  const handleSelectAvatar = (no) => {
+    setAvatarNo(no);
+    setIsIconPickerOpen(false);
   };
 
   return (
@@ -60,28 +34,44 @@ const MyPageEdit = ({ profile, onSave, onClose }) => {
         </div>
 
         <form onSubmit={handleSubmit}>
-          <div className="mypage-edit-image">
-            <div className="mypage-edit-avatar">
-              {imageUrl ? <img src={imageUrl} alt="プロフィール画像" /> : "👤"}
+          <div className="mypage-edit-field">
+            <label>アイコン</label>
+            <div className="avatar-current">
+              <button
+                type="button"
+                className="avatar-current-button"
+                onClick={() => setIsIconPickerOpen((prev) => !prev)}
+                aria-label="アイコンを変更"
+                aria-expanded={isIconPickerOpen}
+              >
+                {avatarNo ? (
+                  <img src={`/zamu/zamu${avatarNo}.jpg`} alt="現在のアイコン" />
+                ) : (
+                  <span className="avatar-current-empty">未設定</span>
+                )}
+                <span className="avatar-current-plus">＋</span>
+              </button>
             </div>
 
-            <button
-              type="button"
-              className="image-change-button"
-              onClick={() => fileInputRef.current?.click()}
-            >
-              画像を変更
-            </button>
-
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept="image/*"
-              onChange={handleImageChange}
-              hidden
-            />
-
-            {error && <p className="image-error">{error}</p>}
+            {/*5つの候補を表示 */}
+            {isIconPickerOpen && (
+              <div className="avatar-options">
+                {AVATAR_NUMBERS.map((no) => (
+                  <button
+                    key={no}
+                    type="button"
+                    className={
+                      avatarNo === no ? "avatar-option selected" : "avatar-option"
+                    }
+                    onClick={() => handleSelectAvatar(no)}
+                    aria-label={`アイコン ${no}`}
+                    aria-pressed={avatarNo === no}
+                  >
+                    <img src={`/zamu/zamu${no}.jpg`} alt={`アイコン ${no}`} />
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           <div className="mypage-edit-field">
