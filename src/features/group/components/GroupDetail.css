@@ -284,8 +284,9 @@
   padding: 15px 26px;
   border: 1px solid var(--accent-dark);
   border-radius: 12px;
-  background: var(--accent);
-  color: white;
+  background: var(--color-button);
+  border-color: var(--color-button);
+  color: var(--color-button-text);
   font-size: 16px;
   font-weight: 600;
   box-shadow: 0 5px 16px rgba(34, 28, 25, 0.2);
@@ -297,7 +298,8 @@
 
 .add-task-button:hover {
   transform: translateY(-3px);
-  background: var(--accent-dark);
+  background: var(--color-button-hover);
+  border-color: var(--color-button-hover);
 }
 
 /* ==============================
@@ -492,8 +494,13 @@
 
 .task-accept-button,
 .task-complete-button {
-  background: var(--accent);
-  color: white;
+  background: var(--color-button);
+  color: var(--color-button-text);
+}
+
+.task-accept-button:hover,
+.task-complete-button:hover {
+  background: var(--color-button-hover);
 }
 
 .task-detail-close-button {

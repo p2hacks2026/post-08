@@ -87,14 +87,14 @@
 }
 
 .group-join-button-primary {
-  width: min(100%, 280px);
-  background: var(--accent-dark);
-  color: #fff;
+  background: var(--color-button);
+  border: 1px solid var(--color-button);
+  color: var(--color-button-text);
 }
 
 .group-join-button-primary:hover:not(:disabled) {
-  background: #574a46;
-  transform: translateY(-2px);
+  background: var(--color-button-hover);
+  border-color: var(--color-button-hover);
 }
 
 .group-join-button:disabled {

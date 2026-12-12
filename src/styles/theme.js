@@ -1,13 +1,13 @@
 //全てのまとめのスタイルから作るMUIのテーマ
-import { createTheme } from '@mui/material/styles'
-import { tokens } from './tokens'
+import { createTheme } from "@mui/material/styles";
+import { tokens } from "./tokens";
 
 export const theme = createTheme({
   palette: {
     primary: {
-      main: tokens.color.accent,
-      dark: tokens.color.accentDark,
-      contrastText: '#ffffff',
+      main: tokens.color.button,
+      dark: tokens.color.buttonHover,
+      contrastText: tokens.color.buttonText,
     },
     success: { main: tokens.color.success },
     error: { main: tokens.color.error },
@@ -26,15 +26,15 @@ export const theme = createTheme({
 
   typography: {
     fontFamily: tokens.font.base,
-    body1: { fontSize: '16px', lineHeight: 1.5 },
+    body1: { fontSize: "16px", lineHeight: 1.5 },
     h1: {
-      fontSize: 'clamp(30px, 5vw, 44px)',
+      fontSize: "clamp(30px, 5vw, 44px)",
       fontWeight: 500,
       lineHeight: 1.2,
-      letterSpacing: '-0.04em',
+      letterSpacing: "-0.04em",
     },
-    h2: { fontSize: '24px', fontWeight: 500, lineHeight: 1.3 },
+    h2: { fontSize: "24px", fontWeight: 500, lineHeight: 1.3 },
   },
 
   custom: { tokens },
-})
+});
