@@ -195,7 +195,7 @@ const TaskDetail = ({ taskId, onClose }) => {
                 onClick={handleStart}
                 disabled={submitting}
               >
-                着手する
+                いざ、成敗！
               </button>
             )}
 
@@ -205,7 +205,7 @@ const TaskDetail = ({ taskId, onClose }) => {
               onClick={handleComplete}
               disabled={submitting}
             >
-              完了
+              完了！
             </button>
           </>
         ) : task.assignee_id === null ? (
@@ -214,7 +214,7 @@ const TaskDetail = ({ taskId, onClose }) => {
             onClick={handleAccept}
             disabled={submitting}
           >
-            引き受ける
+            漢気で引き受ける
           </button>
         ) : (
           <p>他のメンバーが遂行中</p>

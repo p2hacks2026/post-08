@@ -16,7 +16,7 @@ const GroupList = () => {
 
   return (
     <div>
-      <h1>プロジェクト一覧</h1>
+      <h1>ルーム一覧</h1>
 
       <div className="group-grid">
         <Grid container rowSpacing={1} columnSpacing={2}>
@@ -33,7 +33,7 @@ const GroupList = () => {
           <Grid size={6}>
             <div className="group-add" onClick={() => navigate("/group/add")}>
               <span>＋</span>
-              <p>新しいプロジェクト</p>
+              <p>新しいルーム</p>
             </div>
           </Grid>
         </Grid>

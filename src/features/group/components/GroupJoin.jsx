@@ -34,7 +34,7 @@ const GroupJoin = () => {
       <section className="group-join-card">
         <p className="group-join-eyebrow">JOIN group</p>
 
-        <h1 className="group-join-title">プロジェクト入室</h1>
+        <h1 className="group-join-title">ルーム入室</h1>
 
         <p className="group-join-description">
           共有された6桁の入室コードを入力してください。

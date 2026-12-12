@@ -99,8 +99,8 @@ const TaskAdd = ({ groupId, onClose }) => {
       title: trimmedTitle,
       description,
       estimated_minutes: totalMinutes,
-      due_date: dueDate || null,//締め切り
-      priority: importance,   // 重要度（1〜5）
+      due_date: dueDate || null, //締め切り
+      priority: importance, // 重要度（1〜5）
       points,
       status: "not_started",
     });
@@ -238,7 +238,7 @@ const TaskAdd = ({ groupId, onClose }) => {
             className="task-submit-button"
             disabled={submitting}
           >
-            タスクを追加
+            掲載する！
           </button>
 
           <button
