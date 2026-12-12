@@ -27,7 +27,7 @@ const TaskAdd = ({ groupId, onClose }) => {
       const { data: userData } = await supabase.auth.getUser();
       const uid = userData?.user?.id ?? null;
       setCurrentUserId(uid);
-      setAssigneeId(uid ?? ""); // 初期値：自分
+      setAssigneeId(""); //担当者なし
 
       const { data, error: loadError } = await supabase
         .from("group_members")
@@ -84,7 +84,6 @@ const TaskAdd = ({ groupId, onClose }) => {
       return setError("分は0〜59の範囲で入力してください。");
     }
     if (importance === 0) return setError("重要度を選択してください。");
-    if (!assigneeId) return setError("担当者を選択してください。");
 
     //ログイン中のユーザーを取得して、taskテーブルにinsert
     const { data: userData } = await supabase.auth.getUser();
@@ -95,7 +94,7 @@ const TaskAdd = ({ groupId, onClose }) => {
     const { error: insertError } = await supabase.from("task").insert({
       group_id: groupId,
       created_by: user.id,
-      assignee_id: assigneeId,
+      assignee_id: assigneeId || null,
       title: trimmedTitle,
       description,
       estimated_minutes: totalMinutes,
@@ -151,6 +150,8 @@ const TaskAdd = ({ groupId, onClose }) => {
             value={assigneeId}
             onChange={(e) => setAssigneeId(e.target.value)}
           >
+            <option value="">募集中（担当者なし）</option>
+
             {members.map((member) => (
               <option key={member.memberId} value={member.memberId}>
                 {member.name}
