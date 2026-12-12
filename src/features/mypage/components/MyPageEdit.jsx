@@ -6,7 +6,6 @@ const AVATAR_NUMBERS = [1,2,3,4,5,6,7,8,9,10,11,12];
 
 const MyPageEdit = ({ profile, onSave, onClose }) => {
   const [userName, setUserName] = useState(profile.userName);
-  const [introduction, setIntroduction] = useState(profile.introduction ?? "");
   const [avatarNo, setAvatarNo] = useState(profile.avatarNo ?? null);
 
   //アイコン候補を開いているかどうか
@@ -14,7 +13,7 @@ const MyPageEdit = ({ profile, onSave, onClose }) => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    onSave({ userName, introduction, avatarNo });
+    onSave({ userName, avatarNo });
   };
 
   //候補を選んだら、そのアイコンにして一覧を閉じる
@@ -83,18 +82,6 @@ const MyPageEdit = ({ profile, onSave, onClose }) => {
               onChange={(e) => setUserName(e.target.value)}
               required
               maxLength={20}
-            />
-          </div>
-
-          <div className="mypage-edit-field">
-            <label htmlFor="introduction">自己紹介</label>
-            <textarea
-              id="introduction"
-              value={introduction}
-              onChange={(e) => setIntroduction(e.target.value)}
-              placeholder="自己紹介を入力してください"
-              rows={4}
-              maxLength={200}
             />
           </div>
 

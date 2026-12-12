@@ -100,6 +100,7 @@ const GroupDetail = () => {
       minutes: (t.estimated_minutes ?? 0) % 60,
     }));
 
+    setGroupTasks(tasks);
     setLoading(false);
   };
 
