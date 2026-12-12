@@ -47,6 +47,16 @@ const TaskCard = ({ task }) => {
           <strong>{task.points} pt</strong>
         </div>
       </div>
+    {task.assigneeId && (
+        <div className="task-card-assignee">
+          <MemberAvatar
+            memberId={task.assigneeId}
+            name={task.assigneeName || "担当者"}
+            className="task-card-assignee-avatar"
+          />
+          <span>{task.assigneeName}</span>
+        </div>
+    )}
     </div>
   );
 };
