@@ -105,7 +105,7 @@ const GroupAdd = () => {
             type="submit"
             disabled={!title.trim()}
           >
-            ルーム作成
+            いざ！
           </button>
         </form>
 
