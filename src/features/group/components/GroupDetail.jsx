@@ -94,11 +94,11 @@ const GroupDetail = () => {
       ...t,
       taskId: t.task_id,
       assigneeId: t.assignee_id,
+      createdById: t.created_by,
       createdByName: nameById[t.created_by] || "依頼者不明",
       hours: Math.floor((t.estimated_minutes ?? 0) / 60),
       minutes: (t.estimated_minutes ?? 0) % 60,
     }));
-    setGroupTasks(tasks);
 
     setLoading(false);
   };
@@ -302,6 +302,7 @@ const GroupDetail = () => {
                     onClick={() => setSelectedMember(member.memberId)}
                   >
                     <MemberAvatar
+                      className="task-creator-avatar"
                       memberId={member.memberId}
                       name={member.name}
                     />
@@ -387,7 +388,11 @@ const GroupDetail = () => {
                     />
 
                     <div className="group-task-card-header">
-                      <div className="task-card-avatar">👤</div>
+                      <MemberAvatar
+                        memberId={task.createdById}
+                        name={task.createdByName}
+                        className="group-detail-avatar"
+                      />
 
                       <div className="group-task-card-title">
                         <span className="group-task-creator">

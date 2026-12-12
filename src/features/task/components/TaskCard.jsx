@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import "./TaskCard.css";
+import MemberAvatar from "../../../components/MemberAvatar";
 
 const TaskCard = ({ task }) => {
   const navigate = useNavigate();
@@ -12,7 +13,11 @@ const TaskCard = ({ task }) => {
     <div className="task-card" onClick={changePage}>
       {/* 依頼者・タイトル */}
       <div className="task-card-header">
-        <div className="task-card-avatar">👤</div>
+        <MemberAvatar
+          memberId={task.createdById}
+          name={task.createdByName}
+          className="room-card-avatar"
+        />
 
         <div className="task-card-title">
           <span className="task-card-creator">
