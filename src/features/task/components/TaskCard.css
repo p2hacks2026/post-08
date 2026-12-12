@@ -77,3 +77,15 @@
 .task-card-info strong {
   font-weight: bold;
 }
+
+.task-card-assignee {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.task-card-assignee .member-avatar {
+  width: 32px;
+  height: 32px;
+}
