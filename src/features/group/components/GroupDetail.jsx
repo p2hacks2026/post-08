@@ -10,6 +10,60 @@ import syuriken from "../../../assets/syuriken.png";
 
 const colors = ["#9675A5", "#397BAA", "#568A79", "#C69B4C", "#B65F65"];
 
+// 日付だけを比較して経過日数を計算する
+const getDaysBetween = (start, end) => {
+  const startUTC = Date.UTC(
+    start.getFullYear(),
+    start.getMonth(),
+    start.getDate(),
+  );
+
+  const endUTC = Date.UTC(end.getFullYear(), end.getMonth(), end.getDate());
+
+  return Math.floor((endUTC - startUTC) / 86400000);
+};
+
+// グループ作成日を基準にランキング期間を取得する
+const getRankingPeriod = (createdAt) => {
+  const createdDate = new Date(createdAt);
+
+  const startDate = new Date(
+    createdDate.getFullYear(),
+    createdDate.getMonth(),
+    createdDate.getDate(),
+  );
+
+  const today = new Date();
+
+  const elapsedDays = getDaysBetween(startDate, today);
+
+  const periodNumber = Math.floor(elapsedDays / 7);
+
+  // 現在のランキング期間
+  const currentStart = new Date(startDate);
+  currentStart.setDate(currentStart.getDate() + periodNumber * 7);
+
+  const currentEnd = new Date(currentStart);
+  currentEnd.setDate(currentEnd.getDate() + 7);
+
+  // 前回のランキング期間
+  const previousStart = new Date(currentStart);
+  previousStart.setDate(previousStart.getDate() - 7);
+
+  return {
+    periodNumber: periodNumber + 1,
+    currentStart,
+    currentEnd,
+    previousStart,
+    hasPrevious: periodNumber > 0,
+  };
+};
+
+// 日付表示用
+const formatDate = (date) => {
+  return `${date.getMonth() + 1}/${date.getDate()}`;
+};
+
 const GroupDetail = () => {
   const { groupId } = useParams();
   const navigate = useNavigate();
@@ -42,7 +96,7 @@ const GroupDetail = () => {
     // グループを1件取得（owner_id を含む：削除ボタンの表示判定に使う）
     const { data: groupData, error: groupError } = await supabase
       .from("groups")
-      .select("group_id, group_name, invite_code, owner_id")
+      .select("group_id, group_name, invite_code, owner_id, created_at")
       .eq("group_id", groupId)
       .maybeSingle();
 
@@ -184,28 +238,64 @@ const GroupDetail = () => {
     mine: myTasks,
   };
 
-  // メンバーごとの合計ポイント（完了したタスクの points の合計）
+  // メンバーごとの累計ポイント
   const pointsOf = (memberId) =>
     groupTasks
       .filter((task) => task.assigneeId === memberId && task.status === "done")
       .reduce((total, task) => total + Number(task.points || 0), 0);
 
-  // ランキング用データの作成
-  const ranking = members
-    .map((member, index) => {
-      const completedTasks = groupTasks.filter(
-        (task) => task.assigneeId === member.memberId && task.status === "done",
+  // ランキング期間を取得
+  const rankingPeriod = getRankingPeriod(group.created_at);
+
+  // 指定期間のランキングを作成する
+  const createRanking = (startDate, endDate) => {
+    return members
+      .map((member, index) => {
+        const completedTasks = groupTasks.filter((task) => {
+          if (
+            task.assigneeId !== member.memberId ||
+            task.status !== "done" ||
+            !task.completed_at
+          ) {
+            return false;
+          }
+
+          const completedAt = new Date(task.completed_at);
+
+          return completedAt >= startDate && completedAt < endDate;
+        });
+
+        const points = completedTasks.reduce(
+          (total, task) => total + Number(task.points || 0),
+          0,
+        );
+
+        return {
+          id: member.memberId,
+          name: member.name,
+          points,
+          completedCount: completedTasks.length,
+          color: colors[index % colors.length],
+        };
+      })
+      .sort(
+        (a, b) => b.points - a.points || b.completedCount - a.completedCount,
       );
-      return {
-        id: member.memberId,
-        name: member.name,
-        points: pointsOf(member.memberId),
-        completedCount: completedTasks.length,
-        color: colors[index % colors.length],
-      };
-    })
-    .sort((a, b) => b.points - a.points || b.completedCount - a.completedCount)
-    .slice(0, 3);
+  };
+
+  // 今期のランキング
+  const ranking = createRanking(
+    rankingPeriod.currentStart,
+    rankingPeriod.currentEnd,
+  );
+
+  // 前期のランキング（表彰用）
+  // 前期のランキング（表彰用）
+  const previousRanking = rankingPeriod.hasPrevious
+    ? createRanking(rankingPeriod.previousStart, rankingPeriod.currentStart)
+        .filter((member) => member.points > 0)
+        .slice(0, 3)
+    : [];
 
   const statusOptions = [
     { id: "not_started", label: "未着手" },
@@ -478,39 +568,130 @@ const GroupDetail = () => {
       )}
 
       {/* ランキング */}
+
+      {/* ランキング */}
       {activeTab === "ranking" && (
         <section className="group-ranking-section">
-          {ranking.map((member, index) => (
-            <div className="group-ranking-card" key={member.id}>
-              <div className="ranking-position">{index + 1}位</div>
+          {/* 前期の表彰 */}
+          <div className="ranking-award-section">
+            <div className="ranking-award-heading">
+              <span>🏆</span>
+              <h2>前期の表彰</h2>
+            </div>
 
-              <div className="ranking-avatar">
-                <MemberAvatar
-                  memberId={member.id}
-                  name={member.name}
-                  className="ranking-avatar-icon"
-                />
-              </div>
+            {rankingPeriod.hasPrevious ? (
+              <>
+                <p className="ranking-award-period">
+                  第{rankingPeriod.periodNumber - 1}期{" ｜ "}
+                  {formatDate(rankingPeriod.previousStart)}
+                  {" ～ "}
+                  {formatDate(
+                    new Date(rankingPeriod.currentStart.getTime() - 86400000),
+                  )}
+                </p>
 
-              <div className="ranking-member-info">
-                <h3>{member.name}</h3>
+                {previousRanking.length > 0 ? (
+                  <>
+                    <p className="ranking-award-message">
+                      おめでとうございます！
+                    </p>
 
-                <div className="ranking-stats">
-                  <div>
-                    <strong>{member.points}</strong>
-                    <span>pt</span>
-                  </div>
+                    <div className="ranking-podium">
+                      {previousRanking.map((member, index) => (
+                        <div
+                          key={member.id}
+                          className={`ranking-award-card ranking-award-card-${index + 1}`}
+                        >
+                          <div className="ranking-award-medal">
+                            {["🥇", "🥈", "🥉"][index]}
+                          </div>
 
-                  <div>
-                    <strong>{member.completedCount}</strong>
-                    <span>件</span>
+                          <MemberAvatar
+                            memberId={member.id}
+                            name={member.name}
+                            className="ranking-award-avatar"
+                          />
+
+                          <div className="ranking-award-rank">
+                            {index + 1}位
+                          </div>
+
+                          <h3>{member.name}</h3>
+
+                          <p className="ranking-award-points">
+                            {member.points}
+                            <span> pt</span>
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+
+                    <p className="ranking-award-footer">
+                      次の期間も頑張りましょう！
+                    </p>
+                  </>
+                ) : (
+                  <p className="ranking-award-empty">
+                    前期は表彰対象者がいませんでした。
+                  </p>
+                )}
+              </>
+            ) : (
+              <p className="ranking-award-empty">
+                最初のランキング集計期間です。
+                <br />
+                1週間後の表彰をお楽しみに！
+              </p>
+            )}
+          </div>
+
+          {/* 今期のランキング */}
+          <div className="ranking-current-section">
+            <div className="ranking-current-heading">
+              <h2>今期のランキング</h2>
+              <span>第{rankingPeriod.periodNumber}期</span>
+            </div>
+
+            <p className="ranking-current-period">
+              {formatDate(rankingPeriod.currentStart)}
+              {" ～ "}
+              {formatDate(
+                new Date(rankingPeriod.currentEnd.getTime() - 86400000),
+              )}
+            </p>
+
+            {ranking.map((member, index) => (
+              <div className="group-ranking-card" key={member.id}>
+                <div className="ranking-position">{index + 1}位</div>
+
+                <div className="ranking-avatar">
+                  <MemberAvatar
+                    memberId={member.id}
+                    name={member.name}
+                    className="ranking-avatar-icon"
+                  />
+                </div>
+
+                <div className="ranking-member-info">
+                  <h3>{member.name}</h3>
+
+                  <div className="ranking-stats">
+                    <div>
+                      <strong>{member.points}</strong>
+                      <span>pt</span>
+                    </div>
+
+                    <div>
+                      <strong>{member.completedCount}</strong>
+                      <span>件</span>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          ))}
+            ))}
 
-          {ranking.length === 0 && <p>ランキングデータがありません。</p>}
+            {ranking.length === 0 && <p>ランキングデータがありません。</p>}
+          </div>
         </section>
       )}
     </div>
