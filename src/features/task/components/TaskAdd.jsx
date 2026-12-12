@@ -144,24 +144,6 @@ const TaskAdd = ({ groupId, onClose }) => {
         </div>
 
         <div className="task-add-field">
-          <label>担当者</label>
-
-          <select
-            value={assigneeId}
-            onChange={(e) => setAssigneeId(e.target.value)}
-          >
-            <option value="">募集中（担当者なし）</option>
-
-            {members.map((member) => (
-              <option key={member.memberId} value={member.memberId}>
-                {member.name}
-                {member.memberId === currentUserId ? "（自分）" : ""}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div className="task-add-field">
           <label>作業にかかる目安時間</label>
 
           <div className="task-time-inputs">
