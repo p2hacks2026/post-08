@@ -93,7 +93,7 @@
 
 .mypage-edit-link:hover {
   background: var(--accent);
-  color: #fff;
+  color: cav(--color-paper);
   transform: translateY(-2px);
   box-shadow: 0 4px 10px rgba(55, 45, 42, 0.18);
 }
@@ -283,27 +283,6 @@
     gap: 16px;
     padding: 18px;
     border-radius: 17px;
-  }
-
-  .mypage-avatar {
-    flex: 0 0 auto;
-    width: clamp(88px, 11vw, 136px);
-    aspect-ratio: 1;
-    display: grid;
-    place-items: center;
-    overflow: hidden;
-    padding: 0;
-    border: 0;
-    border-radius: 28%;
-    background: #241c1a;
-    color: #fff;
-    font-size: clamp(32px, 5vw, 52px);
-  }
-
-  .mypage-avatar img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
   }
 
   .mypage-name-row {

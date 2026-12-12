@@ -5,6 +5,7 @@ import "./GroupDetail.css";
 import TaskAdd from "../../task/components/TaskAdd";
 import TaskDetail from "../../task/components/TaskDetail";
 import MemberAvatar from "../../../components/MemberAvatar";
+import syuriken from "../../../assets/syuriken.png";
 
 const colors = ["#9675A5", "#397BAA", "#568A79", "#C69B4C", "#B65F65"];
 
@@ -344,6 +345,8 @@ const GroupDetail = () => {
                   className="group-task-card"
                   onClick={() => setSelectedTaskId(task.taskId)}
                 >
+                  <img src={syuriken} alt="" className="group-task-syuriken" />
+
                   <div className="group-task-card-header">
                     <div className="task-card-avatar">👤</div>
 

@@ -194,31 +194,55 @@
 
 /* タスクカード */
 
+/* タスクカード */
 .group-task-card {
+  position: relative;
   min-width: 0;
   min-height: 220px;
+
   display: flex;
   flex-direction: column;
   align-items: stretch;
   gap: 14px;
-  padding: 22px;
-  border: 1px solid rgba(55, 45, 42, 0.16);
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.82);
-  color: var(--ink);
+
+  padding: 42px 22px 22px;
+
+  border: 1px solid #c9b995;
+  border-radius: 3px;
+
+  background: #fffdf3;
+  color: #403525;
   text-align: left;
-  box-shadow: 0 5px 16px rgba(34, 28, 25, 0.08);
+
+  box-shadow: 2px 4px 8px rgba(65, 48, 25, 0.16);
+
   cursor: pointer;
   transition:
     transform 160ms ease,
-    box-shadow 160ms ease,
-    background 160ms ease;
+    box-shadow 160ms ease;
+}
+
+/* 手裏剣 */
+.group-task-syuriken {
+  position: absolute;
+
+  width: 65px;
+  height: 90px;
+
+  top: -30px;
+  left: 50%;
+
+  transform: translateX(-50%) rotate(12deg);
+
+  object-fit: contain;
+  z-index: 10;
+  pointer-events: none;
 }
 
 .group-task-card:hover {
-  transform: translateY(-3px);
-  background: white;
-  box-shadow: 0 10px 24px rgba(34, 28, 25, 0.13);
+  transform: translateY(-4px);
+  background: #fffbea;
+  box-shadow: 3px 7px 12px rgba(65, 48, 25, 0.2);
 }
 
 /* タスクカード ヘッダー */

@@ -47,17 +47,6 @@
   margin-bottom: 28px;
 }
 
-.mypage-edit-avatar {
-  width: 90px;
-  height: 90px;
-  border-radius: 50%;
-  background: #e5e7eb;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 40px;
-}
-
 .image-change-button {
   border: none;
   background: none;
