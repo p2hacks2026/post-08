@@ -54,7 +54,10 @@ const Home = () => {
         </h1>
         <button onClick={() => navigate("/mypage")}>スタート</button>
         <button onClick={() => navigate("/auth/login")}>ログイン</button>
-        <p style={{ color: "white" }}>{connectionMessage}</p>
+        <button onClick={() => navigate("/auth/signup")}>新規登録</button>
+        
+        {/* データベースとの接続確認
+        <p style={{ color: "white" }}>{connectionMessage}</p> */}
       </div>
     </div>
   );
