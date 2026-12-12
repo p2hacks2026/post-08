@@ -3,6 +3,8 @@ import { useNavigate } from "react-router-dom";
 import "./TaskAdd.css";
 import { supabase } from "../../../lib/supabase";
 
+const HOURS = Array.from({ length: 24 }, (_, i) => String(i).padStart(2, "0"));
+const MINUTES = ["00", "15", "30", "45"];
 const TaskAdd = ({ groupId, onClose }) => {
   const navigate = useNavigate();
 
@@ -10,7 +12,10 @@ const TaskAdd = ({ groupId, onClose }) => {
   const [description, setDescription] = useState("");
   const [hours, setHours] = useState("");
   const [minutes, setMinutes] = useState("");
-  const [dueDate, setDueDate] = useState("");
+  const [dueAt, setDueAt] = useState("");
+  const [dueDate, setDueDate] = useState("");        // 日付（カレンダー）
+  const [dueHour, setDueHour] = useState("");        // 時（空なら時刻なし）
+  const [dueMinute, setDueMinute] = useState("00"); //分
   const [importance, setImportance] = useState(0);
 
   //担当者の状態とグループメンバーの状態を追加
@@ -85,6 +90,9 @@ const TaskAdd = ({ groupId, onClose }) => {
     }
     if (importance === 0) return setError("重要度を選択してください。");
 
+    if (dueHour && !dueDate) {
+      return setError("時刻を入れる場合は、日付も入力してください。");
+    }
     //ログイン中のユーザーを取得して、taskテーブルにinsert
     const { data: userData } = await supabase.auth.getUser();
     const user = userData?.user;
@@ -98,7 +106,8 @@ const TaskAdd = ({ groupId, onClose }) => {
       title: trimmedTitle,
       description,
       estimated_minutes: totalMinutes,
-      due_date: dueDate || null, //締め切り
+      due_date: dueDate || null,
+      due_time: dueHour ? `${dueHour}:${dueMinute}` : null,
       priority: importance, // 重要度（1〜5）
       points,
       status: "not_started",
@@ -172,16 +181,45 @@ const TaskAdd = ({ groupId, onClose }) => {
           </div>
         </div>
 
+        //期限
         <div className="task-add-field">
-          <label>期限</label>
+          <label>期限（任意）</label>
 
-          <input
-            type="date"
-            value={dueDate}
-            onChange={(e) => setDueDate(e.target.value)}
-          />
+          <div className="task-due-inputs">
+            <input
+              type="date"
+              value={dueDate}
+              onChange={(e) => setDueDate(e.target.value)}
+            />
+
+            <div className="task-due-time">
+              <select value={dueHour} onChange={(e) => setDueHour(e.target.value)}>
+                <option value="">時</option>
+                {HOURS.map((h) => (
+                  <option key={h} value={h}>
+                    {h}
+                  </option>
+                ))}
+              </select>
+
+              <span>：</span>
+
+              <select
+                value={dueMinute}
+                onChange={(e) => setDueMinute(e.target.value)}
+                disabled={!dueHour}
+              >
+                {MINUTES.map((m) => (
+                  <option key={m} value={m}>
+                    {m}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
         </div>
 
+        //重要度
         <div className="task-add-field">
           <label>重要度</label>
 
