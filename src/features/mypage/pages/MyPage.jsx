@@ -145,11 +145,20 @@ const MyPage = () => {
     }
 
     // 保存した内容を画面に反映
+    // 保存した内容を画面に反映
     setProfile({
       userName: newProfile.userName,
       avatarNo: newProfile.avatarNo,
       introduction: newProfile.introduction,
     });
+
+    // 他の画面のプロフィール画像にも更新を通知
+    window.dispatchEvent(
+      new CustomEvent("member-profile-updated", {
+        detail: { memberId: userId },
+      }),
+    );
+
     setIsEditOpen(false);
   };
 

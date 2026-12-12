@@ -13,7 +13,6 @@ const MemberAvatar = ({
   const [displayName, setDisplayName] = useState(name);
 
   useEffect(() => {
-    // avatarNoが直接渡されている場合は取得不要
     if (avatarNo !== undefined) {
       setLoadedAvatarNo(avatarNo);
       setDisplayName(name);
@@ -42,10 +41,21 @@ const MemberAvatar = ({
       }
     };
 
+    // 初回表示時に取得
     loadMember();
+
+    // プロフィール更新イベントを受け取る
+    const handleProfileUpdate = (event) => {
+      if (event.detail?.memberId === memberId) {
+        loadMember();
+      }
+    };
+
+    window.addEventListener("member-profile-updated", handleProfileUpdate);
 
     return () => {
       cancelled = true;
+      window.removeEventListener("member-profile-updated", handleProfileUpdate);
     };
   }, [memberId, avatarNo, name]);
 
