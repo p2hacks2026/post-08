@@ -1,7 +1,7 @@
 export const rankingHistory = [
   {
     id: 1,
-    projectId: 1,
+    groupId: 1,
     rankings: [
       { id: 1, name: "Tanaka", score: 1200 },
       { id: 2, name: "You", score: 950 },
@@ -11,7 +11,7 @@ export const rankingHistory = [
   },
   {
     id: 2,
-    projectId: 2,
+    groupId: 2,
     rankings: [
       { id: 1, name: "Sato", score: 1500 },
       { id: 2, name: "You", score: 1100 },

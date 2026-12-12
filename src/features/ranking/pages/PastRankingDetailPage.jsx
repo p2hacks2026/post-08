@@ -3,11 +3,11 @@ import RankingItem from "../components/RankingItem";
 import { rankingHistory } from "../data/rankingHistory";
 
 const PastRankingDetailPage = () => {
-  const { projectId } = useParams();
+  const { groupId } = useParams();
   const navigate = useNavigate();
 
   const history = rankingHistory.find(
-    (item) => item.projectId === Number(projectId),
+    (item) => item.groupId === Number(groupId),
   );
 
   if (!history) {

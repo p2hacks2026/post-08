@@ -2,8 +2,8 @@ import { useAppData } from "../../../contexts/AppDataContext";
 import { useState } from "react";
 import { Outlet } from "react-router-dom";
 
-const ProjectPage = () => {
-  const { projects, addProject } = useAppData();
+const GroupPage = () => {
+  const { Groups, addGroup } = useAppData();
 
   return (
     <div>
@@ -12,4 +12,4 @@ const ProjectPage = () => {
   );
 };
 
-export default ProjectPage;
+export default GroupPage;

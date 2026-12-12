@@ -1,14 +1,14 @@
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useAppData, CURRENT_USER_ID } from "../../../contexts/AppDataContext";
-import "./ProjectDetail.css";
+import "./GroupDetail.css";
 import TaskAdd from "../../task/components/TaskAdd";
 import TaskDetail from "../../task/components/TaskDetail";
 import MemberAvatar from "../../../components/MemberAvatar";
 
-const ProjectDetail = () => {
-  const { projectId } = useParams();
-  const { projects, tasks, profile } = useAppData();
+const GroupDetail = () => {
+  const { groupId } = useParams();
+  const { Groups, tasks, profile } = useAppData();
   const navigate = useNavigate();
 
   const [activeTab, setActiveTab] = useState("tasks");
@@ -18,11 +18,11 @@ const ProjectDetail = () => {
   const [showMemberList, setShowMemberList] = useState(false);
   const [selectedMember, setSelectedMember] = useState(null);
 
-  const project = projects.find((item) => item.projectId === Number(projectId));
+  const group = Groups.find((item) => item.groupId === Number(groupId));
 
-  if (!project) {
+  if (!group) {
     return (
-      <div className="project-detail">
+      <div className="group-detail">
         <h2>プロジェクトが見つかりません</h2>
         <button onClick={() => navigate("/mypage")}>マイページに戻る</button>
       </div>
@@ -30,21 +30,19 @@ const ProjectDetail = () => {
   }
 
   // このプロジェクトのタスク
-  const projectTasks = tasks.filter(
-    (task) => task.projectId === Number(projectId),
-  );
+  const groupTasks = tasks.filter((task) => task.groupId === Number(groupId));
 
   // タスクの状態ごとに分類
-  const notStartedTasks = projectTasks.filter(
+  const notStartedTasks = groupTasks.filter(
     (task) => task.status === "not_started",
   );
 
-  const otherMemberTasks = projectTasks.filter(
+  const otherMemberTasks = groupTasks.filter(
     (task) =>
       task.status === "in_progress" && task.assigneeId !== CURRENT_USER_ID,
   );
 
-  const myTasks = projectTasks.filter(
+  const myTasks = groupTasks.filter(
     (task) =>
       task.status === "in_progress" && task.assigneeId === CURRENT_USER_ID,
   );
@@ -57,17 +55,17 @@ const ProjectDetail = () => {
 
   // プロジェクトのメンバーIDを基準に一覧を作成
   // memberIds がない場合は自分だけを表示
-  const projectMemberIds = project.memberIds?.length
-    ? project.memberIds
+  const groupMemberIds = group.memberIds?.length
+    ? group.memberIds
     : [CURRENT_USER_ID];
 
   // メンバー名を取得
-  const memberNames = projectMemberIds.map((memberId, index) => {
+  const memberNames = groupMemberIds.map((memberId, index) => {
     if (memberId === CURRENT_USER_ID) {
       return profile.userName || "自分";
     }
 
-    return project.members?.[index] || `メンバー${index + 1}`;
+    return group.members?.[index] || `メンバー${index + 1}`;
   });
 
   const colors = ["#9675A5", "#397BAA", "#568A79", "#C69B4C", "#B65F65"];
@@ -76,11 +74,11 @@ const ProjectDetail = () => {
   const ranking = memberNames
     .map((name, index) => {
       const memberId =
-        projectMemberIds[index] === CURRENT_USER_ID
+        groupMemberIds[index] === CURRENT_USER_ID
           ? CURRENT_USER_ID
-          : projectMemberIds[index];
+          : groupMemberIds[index];
 
-      const completedTasks = projectTasks.filter(
+      const completedTasks = groupTasks.filter(
         (task) => task.assigneeId === memberId && task.status === "done",
       );
 
@@ -107,13 +105,13 @@ const ProjectDetail = () => {
   ];
 
   return (
-    <div className="project-detail">
+    <div className="group-detail">
       {/* プロジェクトヘッダー */}
-      <header className="project-header">
-        <h1>{project.title}</h1>
+      <header className="group-header">
+        <h1>{group.title}</h1>
 
-        <div className="project-members">
-          {projectMemberIds.map((memberId, index) => (
+        <div className="group-members">
+          {groupMemberIds.map((memberId, index) => (
             <button
               key={memberId}
               type="button"
@@ -124,7 +122,7 @@ const ProjectDetail = () => {
               <MemberAvatar
                 memberId={memberId}
                 name={memberNames[index]}
-                className="project-detail-avatar"
+                className="group-detail-avatar"
               />
             </button>
           ))}
@@ -153,7 +151,7 @@ const ProjectDetail = () => {
               </div>
 
               <div className="member-modal-list">
-                {projectMemberIds.map((memberId, index) => (
+                {groupMemberIds.map((memberId, index) => (
                   <div
                     className="member-modal-item"
                     key={memberId}
@@ -180,13 +178,11 @@ const ProjectDetail = () => {
 
                   <MemberAvatar
                     memberId={selectedMember}
-                    name={memberNames[projectMemberIds.indexOf(selectedMember)]}
+                    name={memberNames[groupMemberIds.indexOf(selectedMember)]}
                     className="member-detail-avatar"
                   />
 
-                  <h3>
-                    {memberNames[projectMemberIds.indexOf(selectedMember)]}
-                  </h3>
+                  <h3>{memberNames[groupMemberIds.indexOf(selectedMember)]}</h3>
 
                   <div className="member-total-points">
                     <span>合計ポイント</span>
@@ -200,7 +196,7 @@ const ProjectDetail = () => {
       </header>
 
       {/* メインタブ */}
-      <div className="project-main-tabs">
+      <div className="group-main-tabs">
         <button
           className={activeTab === "tasks" ? "active" : ""}
           onClick={() => setActiveTab("tasks")}
@@ -218,7 +214,7 @@ const ProjectDetail = () => {
 
       {/* タスク一覧 */}
       {activeTab === "tasks" && (
-        <section className="project-task-section">
+        <section className="group-task-section">
           <div className="task-status-tabs">
             {statusOptions.map((status) => (
               <button
@@ -231,19 +227,19 @@ const ProjectDetail = () => {
             ))}
           </div>
 
-          <div className="project-task-grid">
+          <div className="group-task-grid">
             {statusTasks[activeStatus].length > 0 ? (
               statusTasks[activeStatus].map((task) => (
                 <button
                   key={task.taskId}
-                  className="project-task-card"
+                  className="group-task-card"
                   onClick={() => setSelectedTaskId(task.taskId)}
                 >
-                  <div className="project-task-card-header">
+                  <div className="group-task-card-header">
                     <div className="task-card-avatar">👤</div>
 
-                    <div className="project-task-card-title">
-                      <span className="project-task-creator">
+                    <div className="group-task-card-title">
+                      <span className="group-task-creator">
                         {task.createdByName || "依頼者不明"}
                       </span>
 
@@ -291,7 +287,7 @@ const ProjectDetail = () => {
             </button>
 
             <TaskAdd
-              projectId={project.projectId}
+              groupId={group.groupId}
               onClose={() => setShowTaskAdd(false)}
             />
           </div>
@@ -319,9 +315,9 @@ const ProjectDetail = () => {
 
       {/* ランキング */}
       {activeTab === "ranking" && (
-        <section className="project-ranking-section">
+        <section className="group-ranking-section">
           {ranking.map((member, index) => (
-            <div className="project-ranking-card" key={member.id}>
+            <div className="group-ranking-card" key={member.id}>
               <div className="ranking-position">{index + 1}位</div>
 
               <div className="ranking-avatar">
@@ -357,4 +353,4 @@ const ProjectDetail = () => {
   );
 };
 
-export default ProjectDetail;
+export default GroupDetail;

@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAppData } from "../../../contexts/AppDataContext";
-import "./ProjectJoin.css";
+import "./GroupJoin.css";
 
-const ProjectJoin = () => {
+const GroupJoin = () => {
   const [inviteCode, setInviteCode] = useState("");
   const [error, setError] = useState("");
 
-  const { joinProjectByCode } = useAppData();
+  const { joingroupByCode } = useAppData();
   const navigate = useNavigate();
 
   const handleSubmit = (event) => {
@@ -19,30 +19,30 @@ const ProjectJoin = () => {
       return;
     }
 
-    const result = joinProjectByCode(inviteCode);
+    const result = joingroupByCode(inviteCode);
 
     if (!result.success) {
       setError(result.message);
       return;
     }
 
-    navigate(`/project/${result.project.projectId}`);
+    navigate(`/group/${result.group.groupId}`);
   };
 
   return (
-    <main className="project-join-page">
-      <section className="project-join-card">
-        <p className="project-join-eyebrow">JOIN PROJECT</p>
+    <main className="group-join-page">
+      <section className="group-join-card">
+        <p className="group-join-eyebrow">JOIN group</p>
 
-        <h1 className="project-join-title">プロジェクト入室</h1>
+        <h1 className="group-join-title">プロジェクト入室</h1>
 
-        <p className="project-join-description">
+        <p className="group-join-description">
           共有された6桁の入室コードを入力してください。
         </p>
 
-        <form className="project-join-form" onSubmit={handleSubmit}>
+        <form className="group-join-form" onSubmit={handleSubmit}>
           <input
-            className="project-join-input"
+            className="group-join-input"
             type="text"
             inputMode="numeric"
             maxLength={6}
@@ -57,13 +57,13 @@ const ProjectJoin = () => {
           />
 
           {error && (
-            <p className="project-join-error" role="alert">
+            <p className="group-join-error" role="alert">
               {error}
             </p>
           )}
 
           <button
-            className="project-join-button project-join-button-primary"
+            className="group-join-button group-join-button-primary"
             type="submit"
             disabled={inviteCode.length !== 6}
           >
@@ -72,7 +72,7 @@ const ProjectJoin = () => {
         </form>
 
         <button
-          className="project-join-button project-join-button-text"
+          className="group-join-button group-join-button-text"
           type="button"
           onClick={() => navigate("/mypage")}
         >
@@ -83,4 +83,4 @@ const ProjectJoin = () => {
   );
 };
 
-export default ProjectJoin;
+export default GroupJoin;

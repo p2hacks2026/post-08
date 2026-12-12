@@ -16,7 +16,7 @@ const TaskDetail = ({ taskId: taskIdProp, onClose }) => {
     if (onClose) {
       onClose();
     } else if (task) {
-      navigate(`/project/${task.projectId}`);
+      navigate(`/group/${task.groupId}`);
     } else {
       navigate("/mypage");
     }

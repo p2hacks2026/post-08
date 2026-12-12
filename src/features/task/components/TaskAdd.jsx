@@ -4,10 +4,10 @@ import { useAppData } from "../../../contexts/AppDataContext";
 import "./TaskAdd.css";
 import { supabase } from "../../../lib/supabase";
 
-const TaskAdd = ({ projectId: projectIdProp, onClose }) => {
+const TaskAdd = ({ groupId: groupIdProp, onClose }) => {
   const [searchParams] = useSearchParams();
 
-  const projectId = projectIdProp ?? searchParams.get("projectId");
+  const groupId = groupIdProp ?? searchParams.get("groupId");
 
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
@@ -16,11 +16,11 @@ const TaskAdd = ({ projectId: projectIdProp, onClose }) => {
   const [dueDate, setDueDate] = useState("");
   const [importance, setImportance] = useState(0);
 
-  const { projects, addTask } = useAppData();
+  const { Groups, addTask } = useAppData();
   const navigate = useNavigate();
 
   // 対象プロジェクトを確認
-  const project = projects.find((item) => item.projectId === Number(projectId));
+  const group = Groups.find((item) => item.groupId === Number(groupId));
 
   // ポイントを自動計算
   const totalMinutes = (Number(hours) || 0) * 60 + (Number(minutes) || 0);
@@ -31,7 +31,7 @@ const TaskAdd = ({ projectId: projectIdProp, onClose }) => {
       : 0;
 
   // プロジェクトが指定されていない場合
-  if (!project) {
+  if (!group) {
     return (
       <div className="task-add-page">
         <h1>タスク追加</h1>
@@ -94,7 +94,7 @@ const TaskAdd = ({ projectId: projectIdProp, onClose }) => {
     }
 
     const newTask = {
-      projectId: Number(projectId),
+      groupId: Number(groupId),
       createdBy,
       createdByName,
       title: trimmedTitle,
@@ -111,7 +111,7 @@ const TaskAdd = ({ projectId: projectIdProp, onClose }) => {
     if (onClose) {
       onClose();
     } else {
-      navigate(`/project/${projectId}`);
+      navigate(`/group/${groupId}`);
     }
   };
 
@@ -119,7 +119,7 @@ const TaskAdd = ({ projectId: projectIdProp, onClose }) => {
     <div className="task-add-page">
       <h1>タスク追加</h1>
 
-      <p>プロジェクト：{project.title}</p>
+      <p>プロジェクト：{group.title}</p>
 
       <form className="task-add-form" onSubmit={handleSubmit}>
         {/* タイトル */}
@@ -236,7 +236,7 @@ const TaskAdd = ({ projectId: projectIdProp, onClose }) => {
               if (onClose) {
                 onClose();
               } else {
-                navigate(`/project/${projectId}`);
+                navigate(`/group/${groupId}`);
               }
             }}
           >

@@ -6,7 +6,7 @@ const AppDataContext = createContext(null);
 export const CURRENT_USER_ID = "user-001";
 
 export const AppDataProvider = ({ children }) => {
-  const [projects, setProjects] = useState([]);
+  const [Groups, setGroups] = useState([]);
   const [tasks, setTasks] = useState([]);
 
   // 6桁の入室コードを生成
@@ -15,48 +15,48 @@ export const AppDataProvider = ({ children }) => {
 
     do {
       code = String(Math.floor(Math.random() * 1000000)).padStart(6, "0");
-    } while (projects.some((project) => project.inviteCode === code));
+    } while (Groups.some((group) => group.inviteCode === code));
 
     return code;
   };
 
   // プロジェクト追加
-  const addProject = (project) => {
-    const newProject = {
-      ...project,
-      projectId: Date.now(),
+  const addgroup = (group) => {
+    const newgroup = {
+      ...group,
+      groupId: Date.now(),
       inviteCode: generateInviteCode(),
       memberIds: [CURRENT_USER_ID],
     };
 
-    setProjects((prev) => [...prev, newProject]);
+    setGroups((prev) => [...prev, newgroup]);
 
-    return newProject;
+    return newgroup;
   };
 
   // 入室コードによるプロジェクト参加
-  const joinProjectByCode = (inputCode) => {
+  const joingroupByCode = (inputCode) => {
     const code = inputCode.trim();
 
-    const project = projects.find((project) => project.inviteCode === code);
+    const group = Groups.find((group) => group.inviteCode === code);
 
-    if (!project) {
+    if (!group) {
       return {
         success: false,
         message: "入室コードが見つかりません。",
       };
     }
 
-    if (project.memberIds?.includes(CURRENT_USER_ID)) {
+    if (group.memberIds?.includes(CURRENT_USER_ID)) {
       return {
         success: false,
         message: "すでに参加しているプロジェクトです。",
       };
     }
 
-    setProjects((prev) =>
+    setGroups((prev) =>
       prev.map((item) =>
-        item.projectId === project.projectId
+        item.groupId === group.groupId
           ? {
               ...item,
               memberIds: [...(item.memberIds || []), CURRENT_USER_ID],
@@ -67,7 +67,7 @@ export const AppDataProvider = ({ children }) => {
 
     return {
       success: true,
-      project,
+      group,
     };
   };
 
@@ -128,12 +128,12 @@ export const AppDataProvider = ({ children }) => {
   };
 
   const value = {
-    projects,
+    Groups,
     tasks,
     profile,
     updateProfile,
-    addProject,
-    joinProjectByCode,
+    addgroup,
+    joingroupByCode,
     addTask,
     acceptTask,
     updateTaskStatus,

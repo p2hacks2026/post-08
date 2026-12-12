@@ -81,7 +81,7 @@ const TaskList = () => {
         {availableTasks.length === 0 && <p>募集中のタスクはありません。</p>}
       </section>
 
-      <button onClick={() => navigate("/project/list")}>戻る</button>
+      <button onClick={() => navigate("/group/list")}>戻る</button>
     </div>
   );
 };
