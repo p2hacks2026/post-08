@@ -85,8 +85,8 @@ const GroupDetail = () => {
   const [selectedMember, setSelectedMember] = useState(null);
 
   // データの読み込み
-  const loadData = async () => {
-    setLoading(true);
+  const loadData = async (showLoading = true) => {
+    if (showLoading) setLoading(true);
     setError("");
 
     // ログイン中のユーザーIDを取得
@@ -162,6 +162,12 @@ const GroupDetail = () => {
   // groupId が変わったら読み込み直す
   useEffect(() => {
     loadData();
+
+    const timer = setInterval(() => {
+      loadData(false); // 「読み込み中」を出さずに裏で更新
+    }, 10000);
+
+    return () => clearInterval(timer);
   }, [groupId]);
 
   // 招待コードをコピーする
