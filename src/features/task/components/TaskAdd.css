@@ -1,130 +1,51 @@
-/* ==============================
-   タスク追加：掲示板の依頼書
-============================== */
-
 .task-add-page {
-  position: relative;
-  box-sizing: border-box;
-  width: 100%;
   max-width: 650px;
   margin: 0 auto;
-  padding: 38px 30px 30px;
-  color: #493d35;
-
-  background-color: #fffdf5;
-  background-image: repeating-linear-gradient(
-    transparent,
-    transparent 34px,
-    rgba(170, 151, 119, 0.13) 35px
-  );
-
-  border: 1px solid #e4d9c6;
-  border-radius: 4px;
-  box-shadow: 2px 5px 14px rgba(55, 42, 30, 0.12);
-
-  transform: rotate(-0.3deg);
+  padding: 25px 20px 110px;
+  color: #273640;
 }
 
-/* 画鋲 */
-.task-add-page::before {
-  content: "";
-  position: absolute;
-  top: 12px;
-  left: 50%;
-  transform: translateX(-50%);
-
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-
-  background: radial-gradient(circle at 35% 30%, #e6b9a3, #a65f4b 65%, #784333);
-
-  box-shadow:
-    1px 2px 3px rgba(0, 0, 0, 0.25),
-    0 3px 5px rgba(0, 0, 0, 0.1);
-
-  z-index: 2;
-}
-
-/* 見出し */
 .task-add-page h1 {
-  margin: 0 0 8px;
-  padding-bottom: 14px;
-
-  color: #59483d;
-  font-size: 25px;
-  letter-spacing: 0.12em;
-  text-align: center;
-
-  border-bottom: 2px dashed #c9b9a2;
+  margin-bottom: 25px;
 }
 
-.task-add-page > p {
-  margin: 14px 0 24px;
-  color: #8b7968;
-  font-size: 13px;
-  text-align: center;
-}
-
-/* フォーム */
 .task-add-form {
   display: flex;
   flex-direction: column;
-  gap: 19px;
+  gap: 22px;
 }
 
-/* 入力項目 */
 .task-add-field {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 9px;
 }
-
 .task-add-field label {
-  color: #665347;
-  font-size: 14px;
-  font-weight: 700;
+  font-weight: bold;
+  font-size: 15px;
 }
 
 .task-add-field input,
 .task-add-field textarea,
 .task-add-field select {
-  box-sizing: border-box;
   width: 100%;
-  padding: 10px 12px;
-
-  border: 1px solid #d9cbb8;
-  border-radius: 3px;
-
-  background: rgba(255, 255, 255, 0.72);
-  color: #493d35;
-  font-family: inherit;
-  font-size: 14px;
-
-  outline: none;
-  transition:
-    border-color 150ms ease,
-    background 150ms ease;
-}
-
-.task-add-field input:focus,
-.task-add-field textarea:focus {
-  border-color: #a98b68;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #bdcbd3;
+  border-radius: 7px;
   background: white;
+  font-size: 15px;
+  color: #273640;
 }
 
 .task-add-field textarea {
   resize: vertical;
-  line-height: 1.7;
 }
 
-/* 作業時間 */
 .task-time-inputs {
   display: flex;
-  flex-wrap: wrap;
-  gap: 18px;
+  gap: 20px;
 }
-
 .task-time-inputs div {
   display: flex;
   align-items: center;
@@ -132,131 +53,86 @@
 }
 
 .task-time-inputs input {
-  width: 85px;
+  width: 90px;
 }
-
-.task-time-inputs span {
-  color: #665347;
-  font-size: 14px;
-}
-
-/* 重要度 */
 .importance-stars {
   display: flex;
-  gap: 9px;
+  gap: 10px;
 }
-
 .importance-stars button {
-  padding: 0;
   border: none;
   background: transparent;
-
-  color: #d9d0c3;
-  font-size: 31px;
+  color: #c6cdd1;
+  font-size: 34px;
   cursor: pointer;
-  transition:
-    transform 150ms ease,
-    color 150ms ease;
-}
-
-.importance-stars button:hover {
-  transform: scale(1.15);
+  padding: 0;
 }
 
 .importance-stars button.selected {
-  color: #d5a348;
+  color: #e9ad36;
 }
 
 .importance-description {
   margin: 0;
-  color: #928170;
-  font-size: 12px;
+  font-size: 13px;
+  color: #687780;
 }
 
-/* ポイント表示 */
 .task-points-display {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 7px;
-
-  padding: 17px;
-  border: 1px dashed #c9b99f;
-  border-radius: 4px;
-
-  background: rgba(225, 214, 192, 0.35);
+  gap: 8px;
+  padding: 20px;
+  background: #e3edf2;
+  border-radius: 10px;
 }
 
 .task-points-display span {
-  color: #766554;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .task-points-display strong {
-  color: #9a743d;
-  font-size: 30px;
+  font-size: 32px;
+  color: #16799c;
 }
 
 .task-points-display small {
-  color: #998875;
-  font-size: 11px;
+  color: #687780;
 }
 
-/* ボタン */
 .task-add-buttons {
   display: flex;
-  flex-direction: row-reverse;
-  gap: 12px;
-  margin-top: 4px;
+  flex-direction: column;
+  gap: 10px;
 }
 
 .task-add-buttons button {
-  flex: 1;
   padding: 13px;
 
   border: none;
-  border-radius: 4px;
-
-  font-size: 14px;
-  font-weight: 700;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
   cursor: pointer;
-
-  transition:
-    transform 150ms ease,
-    filter 150ms ease;
-}
-
-.task-add-buttons button:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.05);
 }
 
 .task-submit-button {
-  background: #806b55;
+  background: #159fd0;
   color: white;
-  box-shadow: 0 3px 7px rgba(75, 55, 35, 0.15);
 }
 
 .task-cancel-button {
-  background: #e9e1d5;
-  color: #665347;
+  background: #e1e6e9;
+  color: #354653;
 }
 
-/* スマートフォン */
-@media (max-width: 640px) {
-  .task-add-page {
-    padding: 36px 18px 24px;
+@media (max-width: 400px) {
+  .importance-stars {
+    gap: 7px;
   }
 
-  .task-add-page h1 {
-    font-size: 21px;
-  }
-
-  .task-add-form {
-    gap: 16px;
-  }
-
-  .task-add-buttons {
-    flex-direction: column;
+  .importance-stars button {
+    font-size: 30px;
   }
 }
